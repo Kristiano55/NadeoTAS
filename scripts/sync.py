@@ -46,9 +46,10 @@ def sync_sheet():
     # Hyperlinks only survive in the .xlsx export. Cell links, or =HYPERLINK("url", ...) formulas.
     wb = openpyxl.load_workbook(io.BytesIO(get(f"{base}?format=xlsx")))
     links = {}
-    by_slug = {slug(n): n for n in CFG["tabs"]}  # xlsx sheet titles can't hold "/", so match loosely
+    loose = lambda n: re.sub(r"[^a-z0-9]", "", n.lower())  # xlsx drops "/" from titles: "Demo/Beta" -> "DemoBeta"
+    by_title = {loose(n): n for n in CFG["tabs"]}
     for ws in wb.worksheets:
-        name = by_slug.get(slug(ws.title)) or by_slug.get(slug(ws.title.replace("_", "/")))
+        name = by_title.get(loose(ws.title))
         if not name:
             continue
         found = {}
