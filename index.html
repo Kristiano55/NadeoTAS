@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nadeo TAS · Tool-assisted records on Nadeo tracks</title>
+<meta name="description" content="Tool-assisted (TAS) records on every Nadeo TrackMania track, from TrackMania Original to TrackMania², compared with the best real-time runs.">
+<meta name="theme-color" content="#f7f3ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23a3303b'%3E%3Cpath id='p' d='M0 0C-4-3-4-8-1.6-10.4L0-9 1.6-10.4C4-8 4-3 0 0Z'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="preload" href="data/site.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="masthead">
+  <div class="wrap mast-in">
+    <a class="brand" href="#/" aria-label="Nadeo TAS, overview">
+      <svg class="blossom" viewBox="-12 -12 24 24" aria-hidden="true"><g><path id="petal" d="M0 0C-4-3-4-8-1.6-10.4L0-9 1.6-10.4C4-8 4-3 0 0Z"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g><circle r="1.6"/></svg>
+      <span class="brand-name">Nadeo TAS</span><span class="brand-jp" lang="ja">記録帳</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/records" data-nav="records">Records</a>
+      <a href="#/games" data-nav="games">Games</a>
+      <a href="#/players" data-nav="players">Runners</a>
+      <a href="#/stats" data-nav="stats">Stats</a>
+      <a href="#/about" data-nav="about">About</a>
+    </nav>
+    <form class="site-search" id="site-search" role="search">
+      <label class="visually-hidden" for="q">Search maps and runners</label>
+      <input id="q" name="q" type="search" placeholder="Search maps, runners" autocomplete="off">
+    </form>
+  </div>
+</header>
+<main id="view" tabindex="-1">
+  <section class="wrap loading" aria-busy="true"><p>Loading records…</p></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <p>Data from the community <a id="sheet-link" href="#/about" target="_blank" rel="noopener noreferrer">TAS TrackMania Nadeo</a> sheet and <a href="https://tmtas.exchange/" target="_blank" rel="noopener noreferrer">TMTAS Exchange</a>. Latest record: <span id="as-of">–</span>.</p>
+    <p class="muted">An unofficial fan project, not affiliated with Nadeo or Ubisoft.</p>
+  </div>
+</footer>
+</body>
+</html>

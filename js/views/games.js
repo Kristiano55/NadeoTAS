@@ -1,0 +1,48 @@
+import { fmtTotal, esc, pct } from '../format.js';
+import { summarise } from '../data.js';
+import { heading, progress, recordsTable, href, empty } from '../ui.js';
+import { gameRows } from './home.js';
+
+function list(site) {
+  return { title: 'Games', html: `<section class="wrap">
+    ${heading('Games', '作品')}
+    <p class="intro">Completion counts the standard tracks of each game, plus the No Cut versions of TMNF, as the sheet does. One Lap and alternate runs are listed on each game’s page but not counted.</p>
+    <ul class="game-list wide">${gameRows(site)}</ul></section>` };
+}
+
+export function render(site, args, q, name) {
+  if (name === 'games') return list(site);
+  const g = site.gameById.get(args[0]);
+  if (!g) return { title: 'Not found', html: `<section class="wrap notice"><h1>Game not found</h1>${empty('There is no game with that id.')}<p><a href="#/games">All games</a></p></section>` };
+  const recs = site.records.filter((r) => r.game === g.id);
+  const s = summarise(recs);
+  // sections in sheet order: (group, category), alternates last
+  const keys = [...new Set(recs.map((r) => `${r.alt ? '~' : ''}${r.group}\u0000${r.cat}`))];
+  const sections = keys.map((k) => {
+    const [group, cat] = k.replace(/^~/, '').split('\u0000');
+    const rows = recs.filter((r) => r.group === group && r.cat === cat && (k[0] === '~') === r.alt);
+    const ss = summarise(rows);
+    const title = r0Title(group, cat);
+    const desc = g.groups[group];
+    return `<section class="group">
+      <header class="group-head"><h2>${esc(title)}</h2>
+        <span class="group-stat">${rows.filter((r) => r.tas).length}/${rows.length} TASed${ss.total && ss.saved ? ` · −${fmtTotal(ss.saved)}` : ''}</span></header>
+      ${desc ? `<p class="note">${esc(desc)}</p>` : ''}
+      ${recordsTable(site, rows, { game: true })}</section>`;
+  }).join('');
+  const html = `<section class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/games">Games</a></nav>
+    <header class="game-head"><h1>${esc(g.name)}</h1>
+      <div class="lead-bar">${progress(s.done, s.total)}<span class="lead-pct">${s.done}/${s.total} · ${pct(s.done / s.total)}</span></div>
+      <dl class="figures small">
+        <div><dt>TAS total</dt><dd>${fmtTotal(s.tasSum)}</dd></div>
+        <div><dt>RTA total</dt><dd>${fmtTotal(s.rtaSum)}</dd></div>
+        <div><dt>Saved</dt><dd>${fmtTotal(s.saved)}</dd><dd class="sub">${pct(s.saved / s.rtaSum)}</dd></div>
+      </dl>
+      <p class="note">Totals cover counted maps that have both a TAS and an RTA time. <a href="${href.records({ game: g.id })}">Filter these maps</a></p>
+    </header>
+    ${sections}</section>`;
+  return { html, title: g.short };
+}
+
+const r0Title = (group, cat) => (cat === 'Standard' ? group : group === 'Campaign' ? cat : `${group} · ${cat}`);

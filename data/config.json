@@ -70,13 +70,25 @@
       "id": "demo",
       "tab": "Demo/Beta",
       "short": "Demo/Beta",
-      "name": "Demos, betas and prereleases"
+      "name": "Demos, betas and prereleases",
+      "firstGroup": "TM Demo 1"
     },
     {
       "id": "tm2",
       "tab": "TM2",
       "short": "TM2",
-      "name": "ManiaPlanet / TrackMania\u00b2"
+      "name": "ManiaPlanet / TrackMania\u00b2",
+      "firstGroup": "Canyon Tracks"
     }
-  ]
+  ],
+  "counted": {
+    "_comment": "Categories that count towards completion and the player leaderboard",
+    "default": [
+      "Standard"
+    ],
+    "tmnf": [
+      "Standard",
+      "No Cut"
+    ]
+  }
 }

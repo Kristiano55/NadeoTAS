@@ -1,0 +1,123 @@
+"""python3 -m unittest discover -s tests   (stdlib only)"""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import build  # noqa: E402
+
+
+class Parsing(unittest.TestCase):
+    def test_values(self):
+        self.assertEqual(build.parse_value("17.39"), ("time", 17390))
+        self.assertEqual(build.parse_value("1:22.55"), ("time", 82550))
+        self.assertEqual(build.parse_value("18:29.59"), ("time", 1109590))
+        self.assertEqual(build.parse_value("23.642"), ("time", 23642))
+        self.assertEqual(build.parse_value("-1:10.29"), ("time", -70290))
+        self.assertEqual(build.parse_value("607"), ("score", 607))
+        for bad in ("", "-", "???", "abc"):
+            self.assertIsNone(build.parse_value(bad))
+
+    def test_dates_and_authors(self):
+        self.assertEqual(build.parse_date("29-Nov-26"), "2026-11-29")
+        self.assertEqual(build.parse_date("26-Jan-07"), "2007-01-26")
+        self.assertIsNone(build.parse_date("-"))
+        self.assertEqual(build.split_authors("Alex  + Bice + "), ["Alex", "Bice"])
+
+    def test_links(self):
+        self.assertEqual(build.col(0), "A")
+        self.assertEqual(build.col(26), "AA")
+        self.assertEqual(build.clean_url("https://www.google.com/url?q=https://x.org/a&sa=D"), "https://x.org/a")
+        self.assertIsNone(build.clean_url("not a url"))
+        self.assertEqual(build.tmx_ref("https://tmnforever.tm-exchange.com/trackshow/2245"), ("tmnf", 2245))
+        self.assertIsNone(build.tmx_ref("https://tm.mania-exchange.com/maps/5474/canyon-a01"))
+
+    def test_sections(self):
+        rows = [
+            [],
+            ["", "Nadeo Map", "", "TAS Record", "vs. RTA", "Author(s)", "Date", "Links", "", "", "", "", "RTA Record", "Player", "Date"],
+            ["", "", "A01", "17.39", "-6.38", "a + b", "29-Nov-26", "", "", "", "", "", "23.77", "Axell", "16-Sep-25"],
+            ["", "", "A02", "", "", "", "", "", "", "", "", "", "15.26", "Link", "27-Apr-24"],
+            [],
+            ["", "Pro Tracks:", "", "Some note"],
+            [],
+            ["", "One Lap", "", "TAS Record", "vs. RTA", "Author(s)", "Date", "Links", "", "", "", "", "RTA Record", "Player", "Date"],
+            ["", "", "B01", "9.00", "", "c", "1-Jan-25", "", "", "", "", "", "-", "-", "-"],
+            [],
+            ["", "Noteworthy alternate TAS runs:"],
+            ["", "Nadeo Map", "", "TAS Record", "vs. RTA", "Author(s)", "Date"],
+            ["", "", "A01 (No cut)", "18.00", "", "d", "2-Jan-25"],
+        ]
+        recs, groups = build.parse_game("x", rows, {"C3": "https://tmnf.exchange/trackshow/1", "H3": "https://youtu.be/abc"})
+        self.assertEqual([r["name"] for r in recs], ["A01", "A02", "B01", "A01 (No cut)"])
+        a01 = recs[0]
+        self.assertEqual((a01["group"], a01["cat"], a01["tas"]["v"], a01["tas"]["by"], a01["rta"]["by"]), ("Campaign", "Standard", 17390, ["a", "b"], "Axell"))
+        self.assertEqual(a01["tas"]["links"], {"video": "https://youtu.be/abc"})
+        self.assertEqual(a01["tmx"], "https://tmnf.exchange/trackshow/1")
+        self.assertIsNone(recs[1]["tas"])
+        self.assertEqual((recs[2]["group"], recs[2]["cat"], recs[2]["rta"]), ("Pro Tracks", "One Lap", None))
+        self.assertEqual(groups, {"Pro Tracks": "Some note"})
+        self.assertTrue(recs[3]["alt"])
+
+    def test_players_merge_spelling_only(self):
+        recs = [
+            {"id": "1", "counted": True, "kind": "time", "game": "g", "tas": {"v": 10, "by": ["Fabi", "Kim"]}, "rta": {"v": 20}},
+            {"id": "2", "counted": True, "kind": "time", "game": "g", "tas": {"v": 10, "by": ["fabi "]}, "rta": {"v": 12}},
+            {"id": "3", "counted": False, "kind": "time", "game": "g", "tas": {"v": 1, "by": ["Kim"]}, "rta": None},
+        ]
+        ps = {p["key"]: p for p in build.build_players(recs)}
+        self.assertEqual(set(ps), {"fabi", "kim"})
+        self.assertEqual((ps["fabi"]["tases"], ps["fabi"]["contrib"], ps["fabi"]["saved"]), (2, 1.5, 7))
+        self.assertEqual(ps["kim"]["tases"], 1)
+
+
+class AgainstTheSheet(unittest.TestCase):
+    """The built data must reproduce the figures the sheet's own Main tab shows."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.site = build.build()
+
+    def done_total(self, game):
+        rs = [r for r in self.site["records"] if r["game"] == game and r["counted"]]
+        return sum(1 for r in rs if r["tas"]), len(rs)
+
+    def test_completion_matches_main_tab(self):
+        main = {r[5].strip(): r[8].strip() for r in build.read_csv("Main") if len(r) > 8 and "/" in r[8]}
+        sheet_name = {"tmnf": "TMNF", "eswc": "TMN ESWC", "remakes": "TMN Remakes", "tmuf": "TMUF",
+                      "startrack": "StarTrack", "tms": "TMS", "tmo": "TMO", "tm2": "TM2"}
+        for game, label in sheet_name.items():
+            done, total = (int(x) for x in main[label].split("/"))
+            if game == "tmnf":  # Main lists TMNF standard and No Cut on separate lines
+                nd, nt = (int(x) for x in main["TMNF No Cut"].split("/"))
+                done, total = done + nd, total + nt
+            with self.subTest(game=game):
+                self.assertEqual(self.done_total(game), (done, total))
+
+    def test_every_tas_has_authors_and_a_date(self):
+        for r in self.site["records"]:
+            if r["tas"]:
+                self.assertTrue(r["tas"]["by"], r["id"])
+                self.assertTrue(r["tas"]["date"], r["id"])
+
+    def test_ids_unique(self):
+        ids = [r["id"] for r in self.site["records"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        pids = [p["id"] for p in self.site["players"]]
+        self.assertEqual(len(pids), len(set(pids)))
+
+    def test_leaderboard_matches_main_for_unambiguous_players(self):
+        main = {r[11].strip(): r for r in build.read_csv("Main") if len(r) > 14 and r[12].strip().isdigit()}
+        ps = {p["name"]: p for p in self.site["players"]}
+        for name in ("Kimura", "DELETE_CLUB", "Arkes", "MidnightEuphoria"):
+            row = main[name]
+            with self.subTest(player=name):
+                self.assertEqual(ps[name]["tases"], int(row[12]))
+                self.assertAlmostEqual(ps[name]["contrib"], float(row[13]), places=2)
+                self.assertEqual(build.parse_value(row[14])[1], round(ps[name]["saved"] / 10) * 10)
+
+
+if __name__ == "__main__":
+    unittest.main()

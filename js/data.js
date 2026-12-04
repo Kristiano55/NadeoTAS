@@ -1,0 +1,96 @@
+// Loads data/site.json and derives what the views need. Everything except load() is pure.
+
+export async function load(url = 'data/site.json') {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Could not load the data (HTTP ${res.status}).`);
+  return index(await res.json());
+}
+
+/** Adds lookups to the raw site object. */
+export function index(site) {
+  site.recordById = new Map(site.records.map((r) => [r.id, r]));
+  site.gameById = new Map(site.games.map((g) => [g.id, g]));
+  site.playerById = new Map(site.players.map((p) => [p.id, p]));
+  site.playerByKey = new Map(site.players.map((p) => [p.key, p]));
+  return site;
+}
+
+/** Share of the RTA time removed by the TAS (time maps only). */
+export const savedPct = (r) => (r.saved != null && r.rta?.v ? r.saved / r.rta.v : null);
+
+/** The player profile for a credited name, or undefined (alternate runs, unknown names). */
+export const playerFor = (site, name) => site.playerByKey.get(name.trim().toLowerCase());
+
+/** TMTAS has an upload more than 10 ms faster than the sheet's record (±10 ms is storage rounding). */
+export const tmtasAhead = (r) =>
+  !!(r.tmtas?.v && r.kind === 'time' && (r.tas ? r.tas.v - r.tmtas.v > 10 : true));
+
+/** Completion and time saved over a set of records (only those that count). */
+export function summarise(records) {
+  const counted = records.filter((r) => r.counted);
+  const done = counted.filter((r) => r.tas);
+  const timed = done.filter((r) => r.saved != null);
+  const tasSum = timed.reduce((s, r) => s + r.tas.v, 0);
+  const rtaSum = timed.reduce((s, r) => s + r.rta.v, 0);
+  return { total: counted.length, done: done.length, saved: rtaSum - tasSum, tasSum, rtaSum };
+}
+
+const STATUS = {
+  tased: (r) => !!r.tas,
+  open: (r) => !r.tas,
+  tmtas: tmtasAhead,
+  video: (r) => !!r.tas?.links.video,
+};
+
+export const SORTS = {
+  recent: (a, b) => (b.tas?.date || '').localeCompare(a.tas?.date || ''),
+  saved: (a, b) => (b.saved ?? -Infinity) - (a.saved ?? -Infinity),
+  pct: (a, b) => (savedPct(b) ?? -Infinity) - (savedPct(a) ?? -Infinity),
+  sheet: () => 0, // keep the sheet's own order
+};
+
+/** Filter + sort used by the Records view; `f` mirrors the URL query. */
+export function filterRecords(records, f) {
+  const q = (f.q || '').trim().toLowerCase();
+  const out = records.filter((r) =>
+    (!f.game || r.game === f.game) &&
+    (!f.cat || r.cat === f.cat) &&
+    (!f.group || r.group === f.group) &&
+    (f.alt === '1' || !r.alt) &&
+    (!f.status || STATUS[f.status]?.(r)) &&
+    (!q || r.name.toLowerCase().includes(q) || r.tas?.by.some((a) => a.toLowerCase().includes(q))));
+  return f.sort && SORTS[f.sort] ? out.slice().sort(SORTS[f.sort]) : out;
+}
+
+/** Search maps and players by name. */
+export function search(site, query, limit = 50) {
+  const q = query.trim().toLowerCase();
+  if (q.length < 2) return { maps: [], players: [] };
+  const score = (name) => (name.toLowerCase() === q ? 0 : name.toLowerCase().startsWith(q) ? 1 : 2);
+  const maps = site.records.filter((r) => r.name.toLowerCase().includes(q))
+    .sort((a, b) => score(a.name) - score(b.name)).slice(0, limit);
+  const players = site.players.filter((p) => [p.name, ...p.aka].some((n) => n.toLowerCase().includes(q)))
+    .sort((a, b) => score(a.name) - score(b.name)).slice(0, limit);
+  return { maps, players };
+}
+
+/** Counted records per calendar year of the TAS date. */
+export function perYear(records) {
+  const n = {};
+  for (const r of records) if (r.counted && r.tas?.date) n[r.tas.date.slice(0, 4)] = (n[r.tas.date.slice(0, 4)] || 0) + 1;
+  return Object.entries(n).sort(([a], [b]) => a.localeCompare(b));
+}
+
+/** Most frequent co-author pairs over counted records. */
+export function topPairs(site, limit = 10) {
+  const n = new Map();
+  for (const r of site.records) {
+    if (!r.counted || !r.tas) continue;
+    const by = [...new Set(r.tas.by.map((a) => playerFor(site, a)?.name || a))].sort();
+    for (let i = 0; i < by.length; i++) for (let j = i + 1; j < by.length; j++) {
+      const k = `${by[i]}\u0000${by[j]}`;
+      n.set(k, (n.get(k) || 0) + 1);
+    }
+  }
+  return [...n].sort((a, b) => b[1] - a[1]).slice(0, limit).map(([k, c]) => [...k.split('\u0000'), c]);
+}

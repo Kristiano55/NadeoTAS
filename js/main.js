@@ -1,0 +1,69 @@
+// Entry point: loads the data once, then renders the view named by the URL hash.
+import { load } from './data.js';
+import { esc, fmtDate } from './format.js';
+import * as home from './views/home.js';
+import * as records from './views/records.js';
+import * as map from './views/map.js';
+import * as games from './views/games.js';
+import * as players from './views/players.js';
+import * as stats from './views/stats.js';
+import * as search from './views/search.js';
+import * as about from './views/about.js';
+
+// route -> [view, nav item]; views export render(site, args, query) and optionally mount(el, site, args, query)
+const ROUTES = {
+  '': [home, ''], records: [records, 'records'], map: [map, 'records'], games: [games, 'games'], game: [games, 'games'],
+  players: [players, 'players'], player: [players, 'players'], stats: [stats, 'stats'], search: [search, ''], about: [about, 'about'],
+};
+
+const view = document.getElementById('view');
+let site;
+
+function parse() {
+  const [path, qs] = location.hash.replace(/^#\/?/, '').split('?');
+  const [name, ...args] = path.split('/').map(decodeURIComponent);
+  return { name, args, query: Object.fromEntries(new URLSearchParams(qs || '')) };
+}
+
+function render() {
+  const { name, args, query } = parse();
+  const [mod, nav] = ROUTES[name] || [];
+  document.querySelectorAll('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === nav && !!mod));
+  if (!mod) {
+    view.innerHTML = `<section class="wrap notice"><h1>Page not found</h1><p>Nothing lives at <code>${esc(location.hash)}</code>. <a href="#/">Back to the overview</a>.</p></section>`;
+    document.title = 'Page not found · Nadeo TAS';
+    return;
+  }
+  const out = mod.render(site, args, query, name);
+  view.innerHTML = out.html;
+  document.title = out.title ? `${out.title} · Nadeo TAS` : 'Nadeo TAS · Tool-assisted records on Nadeo tracks';
+  mod.mount?.(view, site, args, query, name);
+}
+
+/** Keep the header search box in step with the page and send it to #/search. */
+document.getElementById('site-search').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const q = e.target.q.value.trim();
+  if (q) location.hash = `#/search?${new URLSearchParams({ q })}`;
+});
+
+let lastPath = null;
+window.addEventListener('hashchange', () => {
+  const path = location.hash.split('?')[0];
+  render();
+  if (path !== lastPath) window.scrollTo(0, 0); // new page: top; same page with new filters: stay put
+  lastPath = path;
+});
+
+load()
+  .then((s) => {
+    site = s;
+    document.getElementById('sheet-link').href = s.sheetUrl;
+    document.getElementById('as-of').textContent = fmtDate(s.asOf);
+    lastPath = location.hash.split('?')[0];
+    render();
+  })
+  .catch((err) => {
+    view.innerHTML = `<section class="wrap notice" role="alert"><h1>The records could not be loaded</h1>
+      <p>${esc(err.message)} Check your connection and <a href="">reload the page</a>.</p></section>`;
+  });

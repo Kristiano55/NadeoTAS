@@ -1,0 +1,13 @@
+{
+  "name": "nadeo-tas",
+  "private": true,
+  "type": "module",
+  "description": "Nadeo TAS records website: static site built from the TAS TrackMania Nadeo sheet and TMTAS Exchange.",
+  "scripts": {
+    "test": "node --test tests/*.test.js && python3 -m unittest discover -s tests",
+    "build": "python3 scripts/build.py",
+    "sync": "python3 scripts/sync.py",
+    "serve": "python3 -m http.server 8000"
+  },
+  "engines": { "node": ">=20" }
+}

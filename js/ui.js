@@ -1,0 +1,83 @@
+// Shared HTML building blocks. Every outside string goes through esc().
+import { esc, fmtValue, fmtDiff, fmtDate, pct, fmtNum } from './format.js';
+import { savedPct, playerFor, tmtasAhead } from './data.js';
+
+export const href = {
+  map: (r) => `#/map/${r.id}`,
+  player: (p) => `#/player/${encodeURIComponent(p.id)}`,
+  game: (g) => `#/game/${g}`,
+  records: (q) => `#/records${q && Object.keys(q).length ? '?' + new URLSearchParams(q) : ''}`,
+};
+
+export const ext = (url, label, cls = '') =>
+  `<a class="ext ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+
+export const heading = (en, jp, aside = '') =>
+  `<header class="sec-head"><h2>${esc(en)}<span class="jp" lang="ja">${jp}</span></h2>${aside}</header>`;
+
+export const progress = (done, total) =>
+  `<span class="rule-bar" role="img" aria-label="${done} of ${total}"><span style="width:${total ? (100 * done) / total : 0}%"></span></span>`;
+
+/** Author names, each linked to a profile when one exists. */
+export function people(site, names) {
+  if (!names?.length) return '<span class="muted">–</span>';
+  return names.map((n) => {
+    const p = playerFor(site, n);
+    return p ? `<a href="${href.player(p)}">${esc(n)}</a>` : esc(n);
+  }).join('<span class="amp"> + </span>');
+}
+
+const LINK_LABELS = { video: 'Video', replay: 'Replay', inputs: 'Inputs', viewer: '3D' };
+
+/** External links of a TAS (or RTA) entry, as compact text links. */
+export const linkSet = (links = {}) =>
+  Object.entries(LINK_LABELS).filter(([k]) => links[k]).map(([k, l]) => ext(links[k], l)).join('') || '';
+
+export const gameName = (site, id) => esc(site.gameById.get(id)?.short || id);
+
+export function recordMeta(site, r) {
+  const bits = [gameName(site, r.game)];
+  if (r.group !== 'Campaign') bits.push(esc(r.group));
+  if (r.cat !== 'Standard') bits.push(esc(r.cat));
+  return bits.join(' · ');
+}
+
+/** The main records table. opts.game hides the game column; opts.date shows the date first. */
+export function recordsTable(site, rows, opts = {}) {
+  if (!rows.length) return empty(opts.empty || 'No maps match these filters.');
+  const body = rows.map((r) => {
+    const p = savedPct(r);
+    return `<tr${r.tas ? '' : ' class="open"'}>
+      <td class="c-map"><a class="map-name" href="${href.map(r)}">${esc(r.name)}</a>${opts.game ? (r.cat !== 'Standard' || r.alt ? `<small>${esc(r.alt ? 'Alternate run' : r.cat)}</small>` : '') : `<small>${recordMeta(site, r)}</small>`}</td>
+      <td class="c-num c-tas">${r.tas ? fmtValue(r.tas.v, r.kind) : '<span class="muted">No TAS yet</span>'}${tmtasAhead(r) ? '<span class="flag" title="TMTAS Exchange has a faster upload">TMTAS</span>' : ''}</td>
+      <td class="c-num c-rta">${r.rta ? fmtValue(r.rta.v, r.kind) : '–'}</td>
+      <td class="c-num c-saved">${r.saved != null ? `${fmtDiff(-r.saved)}<small>${pct(p)}</small>` : r.kind === 'score' && r.tas && r.rta ? `+${fmtNum(r.tas.v - r.rta.v)} pts` : '–'}</td>
+      <td class="c-by">${r.tas ? people(site, r.tas.by) : ''}</td>
+      <td class="c-date">${r.tas ? fmtDate(r.tas.date) : ''}</td>
+    </tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table class="records">
+    <thead><tr><th scope="col">Map</th><th scope="col" class="c-num">TAS</th><th scope="col" class="c-num">RTA</th><th scope="col" class="c-num">vs RTA</th><th scope="col">TAS by</th><th scope="col">Date</th></tr></thead>
+    <tbody>${body}</tbody></table></div>`;
+}
+
+export const empty = (msg) => `<p class="empty">${esc(msg)}</p>`;
+
+/** Horizontal bars; rows = [[labelHtml, value, valueText]]. */
+export function bars(rows, { max } = {}) {
+  const top = max ?? Math.max(...rows.map((r) => r[1]), 1);
+  return `<div class="bars">${rows.map(([label, v, text]) => `
+    <div class="bar-row"><span class="bar-label">${label}</span>
+      <span class="bar-track"><span class="bar-fill" style="width:${(100 * v) / top}%"></span></span>
+      <span class="bar-val">${text ?? fmtNum(v)}</span></div>`).join('')}</div>`;
+}
+
+/** Vertical column chart for a time series; rows = [[label, value]]. */
+export function columns(rows, caption) {
+  const top = Math.max(...rows.map((r) => r[1]), 1);
+  const w = 100 / rows.length;
+  return `<figure class="columns"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true">
+    ${rows.map(([, v], i) => `<rect x="${i * w + w * 0.18}" y="${50 - (46 * v) / top}" width="${w * 0.64}" height="${(46 * v) / top}"/>`).join('')}
+  </svg><div class="col-labels">${rows.map(([l, v]) => `<span><b>${fmtNum(v)}</b>${esc(l)}</span>`).join('')}</div>
+  <figcaption>${esc(caption)}</figcaption></figure>`;
+}
