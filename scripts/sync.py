@@ -63,7 +63,7 @@ def sync_sheet():
         links[name] = found
     (out / "links.json").write_text(json.dumps(links, indent=0, sort_keys=True), encoding="utf-8")
     missing = set(CFG["tabs"]) - set(links)
-    print(f"links: {sum(map(len, links.values()))}" + (f" (no xlsx sheet for {sorted(missing)})" if missing else ""))
+    print(f"links: {sum(map(len, links.values()))}" + (f" (no xlsx sheet for {sorted(missing)}; xlsx has {wb.sheetnames})" if missing else ""))
 
 
 def sync_tmtas():
