@@ -1,10 +1,82 @@
 {
   "sheetId": "1R1N4mQkRyQemJgDAGh54v9_n4fLW4Z3EGp71xrIBRIY",
   "tabs": {
-    "Main": 1316565519, "Inputs": 510879829, "Highlight": 1857299770, "TMNF": 0, "TMNF Hist.": 97926325,
-    "TMN ESWC": 2116063048, "TMN Remakes": 1671456981, "TMUF": 1059470523, "StarTrack": 519542164,
-    "Sheet124": 1902339161, "TMS": 725585106, "TMO": 2110513883, "Demo/Beta": 225359388, "TM2": 50368096,
-    "E05": 168780668, "TMNF List": 1798296878, "TAS List": 1348463115
+    "Main": 1316565519,
+    "Inputs": 510879829,
+    "Highlight": 1857299770,
+    "TMNF": 0,
+    "TMNF Hist.": 97926325,
+    "TMN ESWC": 2116063048,
+    "TMN Remakes": 1671456981,
+    "TMUF": 1059470523,
+    "StarTrack": 519542164,
+    "Sheet124": 1902339161,
+    "TMS": 725585106,
+    "TMO": 2110513883,
+    "Demo/Beta": 225359388,
+    "TM2": 50368096,
+    "E05": 168780668,
+    "TMNF List": 1798296878,
+    "TAS List": 1348463115
   },
-  "tmtasExchanges": ["tmnf", "tmuf"]
+  "tmtasExchanges": [
+    "tmnf",
+    "tmuf"
+  ],
+  "games": [
+    {
+      "id": "tmnf",
+      "tab": "TMNF",
+      "short": "TMNF",
+      "name": "TrackMania Nations Forever"
+    },
+    {
+      "id": "eswc",
+      "tab": "TMN ESWC",
+      "short": "TMN ESWC",
+      "name": "TrackMania Nations ESWC"
+    },
+    {
+      "id": "remakes",
+      "tab": "TMN Remakes",
+      "short": "TMN Remakes",
+      "name": "TrackMania Nations remakes"
+    },
+    {
+      "id": "tmuf",
+      "tab": "TMUF",
+      "short": "TMUF",
+      "name": "TrackMania United Forever"
+    },
+    {
+      "id": "startrack",
+      "tab": "StarTrack",
+      "short": "StarTrack",
+      "name": "StarTrack"
+    },
+    {
+      "id": "tms",
+      "tab": "TMS",
+      "short": "TMS",
+      "name": "TrackMania Sunrise"
+    },
+    {
+      "id": "tmo",
+      "tab": "TMO",
+      "short": "TMO",
+      "name": "TrackMania Original"
+    },
+    {
+      "id": "demo",
+      "tab": "Demo/Beta",
+      "short": "Demo/Beta",
+      "name": "Demos, betas and prereleases"
+    },
+    {
+      "id": "tm2",
+      "tab": "TM2",
+      "short": "TM2",
+      "name": "ManiaPlanet / TrackMania\u00b2"
+    }
+  ]
 }

@@ -46,8 +46,10 @@ def sync_sheet():
     # Hyperlinks only survive in the .xlsx export. Cell links, or =HYPERLINK("url", ...) formulas.
     wb = openpyxl.load_workbook(io.BytesIO(get(f"{base}?format=xlsx")))
     links = {}
+    by_slug = {slug(n): n for n in CFG["tabs"]}  # xlsx sheet titles can't hold "/", so match loosely
     for ws in wb.worksheets:
-        if ws.title not in CFG["tabs"]:
+        name = by_slug.get(slug(ws.title)) or by_slug.get(slug(ws.title.replace("_", "/")))
+        if not name:
             continue
         found = {}
         for row in ws.iter_rows():
@@ -58,9 +60,10 @@ def sync_sheet():
                     url = m and m.group(1)
                 if url:
                     found[c.coordinate] = url
-        links[ws.title] = found
+        links[name] = found
     (out / "links.json").write_text(json.dumps(links, indent=0, sort_keys=True), encoding="utf-8")
-    print(f"links: {sum(map(len, links.values()))}")
+    missing = set(CFG["tabs"]) - set(links)
+    print(f"links: {sum(map(len, links.values()))}" + (f" (no xlsx sheet for {sorted(missing)})" if missing else ""))
 
 
 def sync_tmtas():
