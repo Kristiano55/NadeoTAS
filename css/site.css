@@ -166,6 +166,7 @@ table.plain td.muted { font-size: 13px; }
 .related li span { color: var(--ink-3); font-size: 14px; }
 .related li a { flex: 1; }
 a.ext::after { content: "↗"; font-size: .8em; margin-left: 2px; color: var(--ink-3); }
+a.own[download]::after { content: "↓"; font-size: .8em; margin-left: 2px; color: var(--ink-3); }
 .sub-head { font-family: var(--sans); font-size: 15px; font-weight: 500; margin: var(--s4) 0 var(--s2); }
 
 /* Map page */

@@ -1,7 +1,7 @@
 """Downloads the source data into data/raw/ (no credentials needed).
 
   - Google Sheet: every tab as CSV (displayed values) + all cell hyperlinks from the .xlsx export
-  - TMTAS Exchange: every Nadeo-authored track on the configured exchanges
+  - TMTAS Exchange: Nadeo-authored tracks, re-read only when new replays were uploaded (see sync_tmtas)
 
 Run: python3 scripts/sync.py   (needs openpyxl)
 """
@@ -67,22 +67,52 @@ def sync_sheet():
     print(f"links: {sum(map(len, links.values()))}" + (f" (no xlsx sheet for {sorted(missing)}; xlsx has {wb.sheetnames})" if missing else ""))
 
 
+def tmtas(path, **q):
+    return json.loads(get(f"https://tmtas.exchange/api/{path}?{urllib.parse.urlencode(q)}"))
+
+
+def nadeo(tracks):
+    return [t for t in tracks if (t.get("track_author") or "").strip().lower() == "nadeo" and t.get("tmx_exchange") in CFG["tmtasExchanges"]]
+
+
 def sync_tmtas():
-    tracks = []
-    for ex in CFG["tmtasExchanges"]:
-        start = 0
-        while True:
-            q = urllib.parse.urlencode({"exchange": ex, "amount": 50, "fromResultIndex": start})
-            j = json.loads(get(f"https://tmtas.exchange/api/tracks?{q}"))
-            res = j.get("results") or []
-            tracks += [t for t in res if (t.get("track_author") or "").strip().lower() == "nadeo"]
-            start += len(res)
-            if not res or start >= (j.get("total") or 0):
-                break
-            time.sleep(0.3)
-    tracks = sorted({t["track_id"]: t for t in tracks}.values(), key=lambda t: (t["tmx_exchange"], t["track_id"]))
-    (RAW / "tmtas.json").write_text(json.dumps(tracks, indent=0), encoding="utf-8")
-    print(f"tmtas: {len(tracks)} Nadeo tracks")
+    """Incremental: one /replays call per run lists uploads since the newest one we know of; only the
+    tracks those uploads belong to are re-read. A full sweep of every track runs once a week as a safety net (it also
+    catches uploads whose date was set in the past, which the date cursor can't see)."""
+    state_file, tracks_file = RAW / "tmtas_state.json", RAW / "tmtas.json"
+    state = json.loads(state_file.read_text()) if state_file.exists() else {"cursor": 0, "lastFull": 0}
+    tracks = {t["track_id"]: t for t in json.loads(tracks_file.read_text())} if tracks_file.exists() else {}
+    now, requests = int(time.time()), 0
+    if not tracks or now - state["lastFull"] > 7 * 86400:
+        tracks, start = {}, 0
+        for ex in CFG["tmtasExchanges"]:
+            start = 0
+            while True:
+                j = tmtas("tracks", exchange=ex, amount=50, fromResultIndex=start)
+                requests += 1
+                res = j.get("results") or []
+                tracks.update({t["track_id"]: t for t in nadeo(res)})
+                start += len(res)
+                if not res or start >= (j.get("total") or 0):
+                    break
+                time.sleep(0.3)
+        state["lastFull"] = now
+        newest = tmtas("replays", minDate=now - 86400)  # set the cursor without re-reading tracks
+        requests += 1
+        state["cursor"] = max([r.get("date") or 0 for r in newest] + [now - 86400])
+        print(f"tmtas: full sweep, {len(tracks)} Nadeo tracks")
+    else:
+        fresh = [r for r in tmtas("replays", minDate=state["cursor"] + 1) if (r.get("date") or 0) > state["cursor"]]
+        requests += 1
+        for tmx_id in sorted({r["tmx_id"] for r in fresh if r.get("tmx_id")}):
+            tracks.update({t["track_id"]: t for t in nadeo(tmtas("tracks", tmx_id=tmx_id).get("results") or [])})
+            requests += 1
+        state["cursor"] = max([r.get("date") or 0 for r in fresh] + [state["cursor"]])
+        print(f"tmtas: {len(fresh)} new uploads since last run")
+    out = sorted(tracks.values(), key=lambda t: (t["tmx_exchange"], t["track_id"]))
+    tracks_file.write_text(json.dumps(out, indent=0), encoding="utf-8")
+    state_file.write_text(json.dumps(state), encoding="utf-8")
+    print(f"tmtas: {len(out)} Nadeo tracks, {requests} requests this run")
 
 
 if __name__ == "__main__":

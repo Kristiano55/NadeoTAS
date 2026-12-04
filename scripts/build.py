@@ -269,6 +269,18 @@ def match_tmtas(records, tracks):
         }
 
 
+def attach_mirror(records):
+    """Point replay/inputs links at the copies scripts/mirror.py stored in files/, where there is one."""
+    f = RAW / "mirror.json"
+    mirror = json.loads(f.read_text()) if f.exists() else {}
+    for rec in records:
+        for e in [e for e in (rec["tas"], rec["rta"]) if e] + rec.get("history", []):
+            for kind in ("replay", "inputs"):
+                m = mirror.get(e["links"].get(kind))
+                if m and m.get("path") and (ROOT / m["path"]).exists():
+                    e["links"][kind + "File"] = m["path"]
+
+
 def build():
     cfg = json.loads((ROOT / "data" / "config.json").read_text())
     links = json.loads((RAW / "sheet" / "links.json").read_text())
@@ -290,6 +302,7 @@ def build():
             rec["history"] = hist[rec["name"]]
             rec["cats"] = cats.get(rec["name"])
 
+    attach_mirror(records)
     tmtas_file = RAW / "tmtas.json"
     match_tmtas(records, json.loads(tmtas_file.read_text()) if tmtas_file.exists() else [])
     off = []

@@ -29,9 +29,14 @@ export function people(site, names) {
 
 const LINK_LABELS = { video: 'Video', replay: 'Replay', inputs: 'Inputs', viewer: '3D' };
 
-/** External links of a TAS (or RTA) entry, as compact text links. */
+/** External links of a TAS (or RTA) entry. Replays and inputs come from this site's own copy when it has one. */
 export const linkSet = (links = {}) =>
-  Object.entries(LINK_LABELS).filter(([k]) => links[k]).map(([k, l]) => ext(links[k], l)).join('') || '';
+  Object.entries(LINK_LABELS).filter(([k]) => links[k]).map(([k, l]) => {
+    const own = links[`${k}File`];
+    return own
+      ? `<a class="own" href="${esc(own)}"${k === 'replay' ? ' download' : ''} title="Stored copy. Original: ${esc(links[k])}">${l}</a>`
+      : ext(links[k], l);
+  }).join('');
 
 export const gameName = (site, id) => esc(site.gameById.get(id)?.short || id);
 

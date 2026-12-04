@@ -119,5 +119,25 @@ class AgainstTheSheet(unittest.TestCase):
                 self.assertEqual(build.parse_value(row[14])[1], round(ps[name]["saved"] / 10) * 10)
 
 
+
+class Mirror(unittest.TestCase):
+    def test_sources(self):
+        import mirror
+        self.assertEqual(mirror.source("https://drive.google.com/file/d/1nKM-x_y/view?usp=drive_link", "replay"),
+                         "https://drive.usercontent.google.com/download?id=1nKM-x_y&export=download&confirm=t")
+        self.assertEqual(mirror.source("https://pastebin.com/HXjKc9uS", "inputs"), "https://pastebin.com/raw/HXjKc9uS")
+        self.assertEqual(mirror.source("https://pastebin.com/raw/xsqbFbXq", "inputs"), "https://pastebin.com/raw/xsqbFbXq")
+        self.assertEqual(mirror.source("https://tmnf.exchange/recordgbx/12847157", "replay"), "https://tmnf.exchange/recordgbx/12847157")
+        self.assertIsNone(mirror.source("https://discord.com/channels/1/2/3", "inputs"))
+
+    def test_validation(self):
+        import mirror
+        self.assertTrue(mirror.looks_valid(b"GBX\x06\x00", "replay"))
+        self.assertFalse(mirror.looks_valid(b"<!DOCTYPE html><html>", "replay"))
+        self.assertFalse(mirror.looks_valid(b"PK\x03\x04", "replay"))
+        self.assertTrue(mirror.looks_valid(b"0 press up\n", "inputs"))
+        self.assertEqual(mirror.local_path("u", "replay")[:14], "files/replays/")
+
+
 if __name__ == "__main__":
     unittest.main()
