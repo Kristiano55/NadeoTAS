@@ -19,7 +19,7 @@ Written before the site was built, from the data as synced on 4 December 2026. N
 | `Inputs` | Start trick input notes for 5 environments, free text. | No: reference text, not records |
 | `E05` | Lap-by-lap breakdown of the E05 record. | No (possible later addition) |
 
-**Columns in a game section.** `Nadeo Map | TAS Record | vs. RTA | Author(s) | Date | Links ×4 | … | RTA Record | Player | Date | Links ×2`. TM2 is shifted one column left, so the parser finds columns from the header row instead of fixed letters. The TAS links are, in order, video, replay (Drive), inputs (Pastebin or Discord) and a 3D viewer (3d.gbx.tools). The RTA links are video and replay. These are icon cells: the URLs exist only as hyperlinks, which the CSV export drops. They are read from the XLSX export (16,358 links).
+**Columns in a game section.** `Nadeo Map | TAS Record | vs. RTA | Author(s) | Date | Links ×4 | … | RTA Record | Player | Date | Links ×2`. TM2 is shifted one column left, so the parser finds columns from the header row instead of fixed letters. The TAS links are, in order, video, replay (Drive), inputs (Pastebin or Discord) and a 3D viewer (3d.gbx.tools). The RTA links are video and replay. These are icon cells: the URLs exist only as hyperlinks, which the CSV export drops. They are read from the XLSX export (16,809 links).
 
 **Entities.**
 - *Map*: identified by game tab + displayed name. The name cell links to its TMX page (1,467 of 1,599 rows). That TMX id is the only stable key, and it is what links a map to TMTAS Exchange.
