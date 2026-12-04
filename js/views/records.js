@@ -18,9 +18,9 @@ export function render(site, args, q) {
   const groups = Object.fromEntries([['', 'All groups'], ...uniq(scope.filter((r) => !r.alt).map((r) => r.group)).map((g) => [g, g])]);
 
   const html = `<section class="wrap">
-    ${heading('Records', '記録')}
-    <form class="filters" id="filters" role="search" aria-label="Filter records">
-      <label class="f-q"><span>Map or runner</span><input type="search" name="q" value="${esc(q.q || '')}" placeholder="e.g. A08, Kimura" autocomplete="off"></label>
+    ${heading('TASes')}
+    <form class="filters" id="filters" role="search" aria-label="Filter TASes">
+      <label class="f-q"><span>Map or TASer</span><input type="search" name="q" value="${esc(q.q || '')}" placeholder="e.g. A08, Kimura" autocomplete="off"></label>
       <label><span>Game</span><select name="game">${options(games, q.game)}</select></label>
       <label><span>Category</span><select name="cat">${options(cats, q.cat)}</select></label>
       <label><span>Group</span><select name="group">${options(groups, q.group)}</select></label>
@@ -32,7 +32,7 @@ export function render(site, args, q) {
     ${recordsTable(site, rows.slice(0, shown))}
     ${rows.length > shown ? `<p class="more-row"><a class="button" href="#/records?${new URLSearchParams({ ...q, n: shown + PAGE })}">Show ${Math.min(PAGE, rows.length - shown)} more</a></p>` : ''}
   </section>`;
-  return { html, title: 'Records' };
+  return { html, title: 'TASes' };
 }
 
 export function mount(el) {

@@ -5,7 +5,7 @@ import { gameRows } from './home.js';
 
 function list(site) {
   return { title: 'Games', html: `<section class="wrap">
-    ${heading('Games', '作品')}
+    ${heading('Games')}
     <p class="intro">Completion counts the standard tracks of each game, plus the No Cut versions of TMNF, as the sheet does. One Lap and alternate runs are listed on each game’s page but not counted.</p>
     <ul class="game-list wide">${gameRows(site)}</ul></section>` };
 }

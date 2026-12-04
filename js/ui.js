@@ -12,8 +12,8 @@ export const href = {
 export const ext = (url, label, cls = '') =>
   `<a class="ext ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 
-export const heading = (en, jp, aside = '') =>
-  `<header class="sec-head"><h2>${esc(en)}<span class="jp" lang="ja">${jp}</span></h2>${aside}</header>`;
+export const heading = (title, aside = '') =>
+  `<header class="sec-head"><h2>${esc(title)}</h2>${aside}</header>`;
 
 export const progress = (done, total) =>
   `<span class="rule-bar" role="img" aria-label="${done} of ${total}"><span style="width:${total ? (100 * done) / total : 0}%"></span></span>`;

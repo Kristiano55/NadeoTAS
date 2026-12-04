@@ -19,17 +19,17 @@ function video(url) {
 }
 
 function ledger(site, r) {
-  const side = (label, jp, e, who) => `<div class="side">
-    <p class="side-label">${label}<span class="jp" lang="ja">${jp}</span></p>
+  const side = (label, e, who) => `<div class="side">
+    <p class="side-label">${label}</p>
     ${e ? `<p class="side-value">${fmtValue(e.v, r.kind)}</p>
       <p class="side-by">${who}</p><p class="side-date">${fmtDate(e.date)}</p>
       <p class="links">${linkSet(e.links)}</p>` : `<p class="side-value muted">–</p><p class="side-by muted">${label === 'TAS' ? 'No TAS yet' : 'No RTA record listed'}</p>`}
   </div>`;
   const p = savedPct(r);
   return `<div class="ledger">
-    ${side('TAS', '記録', r.tas, r.tas ? people(site, r.tas.by) : '')}
+    ${side('TAS', r.tas, r.tas ? people(site, r.tas.by) : '')}
     <div class="gap">${r.saved != null ? `<span class="gap-v">${fmtDiff(-r.saved)}</span><span class="gap-p">${p > 0 ? pct(p) + ' faster than RTA' : 'slower than RTA'}</span>` : r.kind === 'score' && r.tas && r.rta ? `<span class="gap-v">+${r.tas.v - r.rta.v}</span><span class="gap-p">points over RTA</span>` : ''}</div>
-    ${side('RTA', '人間', r.rta, r.rta ? esc(r.rta.by) : '')}
+    ${side('RTA', r.rta, r.rta ? esc(r.rta.by) : '')}
   </div>`;
 }
 
@@ -45,7 +45,7 @@ function tmtas(r) {
 
 function cats(site, r) {
   if (!r.cats) return '';
-  return `<section>${heading('Category records', '部門')}
+  return `<section>${heading('Category records')}
     <table class="plain"><tbody>${Object.entries(r.cats).map(([c, v]) => `<tr><th scope="row">${esc(c)}</th>
       <td class="c-num">${fmtValue(v, r.kind)}</td><td class="muted">${esc(site.categoryDefs[c] || '')}</td></tr>`).join('')}</tbody></table></section>`;
 }
@@ -75,7 +75,7 @@ function progressionChart(hist) {
 
 function history(site, r) {
   if (!r.history?.length) return '';
-  return `<section>${heading('Progression', '推移', `<span class="aside">${r.history.length} runs in the sheet’s history, fastest first per category</span>`)}
+  return `<section>${heading('Progression', `<span class="aside">${r.history.length} runs in the sheet’s history, fastest first per category</span>`)}
     ${progressionChart(r.history)}
     <div class="table-wrap"><table class="plain hist"><thead><tr><th scope="col">Date</th><th scope="col" class="c-num">Time</th><th scope="col">Category</th><th scope="col">By</th><th scope="col">Links</th></tr></thead>
     <tbody>${r.history.map((h) => `<tr><td>${fmtDate(h.date)}</td><td class="c-num">${fmtTime(h.v)}</td><td>${esc(h.cat)}</td><td>${people(site, h.by)}</td><td class="links">${linkSet(h.links)}</td></tr>`).join('')}</tbody></table></div></section>`;
@@ -85,13 +85,13 @@ function related(site, r) {
   const b = base(r.name);
   const rel = site.records.filter((x) => x !== r && x.game === r.game && base(x.name) === b);
   if (!rel.length) return '';
-  return `<section>${heading('Same track, other runs', '関連')}
+  return `<section>${heading('Same track, other runs')}
     <ul class="related">${rel.map((x) => `<li><a href="${href.map(x)}">${esc(x.name)}</a><span>${esc(x.alt ? 'Alternate run' : x.cat)}</span><span class="c-num">${x.tas ? fmtValue(x.tas.v, x.kind) : 'No TAS yet'}</span></li>`).join('')}</ul></section>`;
 }
 
 export function render(site, args) {
   const r = site.recordById.get(args.join('/'));
-  if (!r) return { html: `<section class="wrap notice"><h1>Map not found</h1>${empty('This map is not in the records. It may have been renamed in the sheet.')}<p><a href="#/records">Browse all records</a></p></section>`, title: 'Map not found' };
+  if (!r) return { html: `<section class="wrap notice"><h1>Map not found</h1>${empty('This map is not in the sheet. It may have been renamed in the sheet.')}<p><a href="#/records">Browse all TASes</a></p></section>`, title: 'Map not found' };
   const g = site.gameById.get(r.game);
   const html = `<article class="wrap map-page">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="${href.game(r.game)}">${gameName(site, r.game)}</a><span>${esc(r.alt ? 'Alternate runs' : r.group)}</span></nav>

@@ -17,28 +17,28 @@ function list(site, q) {
   const rows = ranked.filter((p) => !query || [p.name, ...p.aka].some((n) => n.toLowerCase().includes(query)));
   const th = (k) => `<th scope="col" class="c-num"${k === sort ? ' aria-sort="descending"' : ''}><a href="#/players?${new URLSearchParams({ ...q, sort: k })}">${SORT_LABELS[k]}</a></th>`;
   const html = `<section class="wrap">
-    ${heading('Runners', '走者')}
-    <p class="intro">Every runner credited on a current record. A TAS made by N people counts 1 TAS for each of them, a contribution of 1/N, and 1/N of its time saved against RTA. Names that differ only in capitals or spaces are merged.</p>
-    <form class="filters" id="pfilter" role="search"><label class="f-q"><span>Find a runner</span><input type="search" name="q" value="${esc(q.q || '')}" autocomplete="off"></label></form>
+    ${heading('TASers')}
+    <p class="intro">Every TASer credited on a current record. A TAS made by N people counts 1 TAS for each of them, a contribution of 1/N, and 1/N of its time saved against RTA. Names that differ only in capitals or spaces are merged.</p>
+    <form class="filters" id="pfilter" role="search"><label class="f-q"><span>Find a TASer</span><input type="search" name="q" value="${esc(q.q || '')}" autocomplete="off"></label></form>
     ${rows.length ? `<div class="table-wrap"><table class="board">
-      <thead><tr><th scope="col" class="c-rank">#</th><th scope="col">Runner</th>${th('tases')}${th('contrib')}${th('saved')}<th scope="col">Games</th></tr></thead>
+      <thead><tr><th scope="col" class="c-rank">#</th><th scope="col">TASer</th>${th('tases')}${th('contrib')}${th('saved')}<th scope="col">Games</th></tr></thead>
       <tbody>${rows.map((p) => `<tr><td class="c-rank">${rank.get(p)}</td><td><a href="${href.player(p)}">${esc(p.name)}</a></td>
         <td class="c-num">${fmtNum(p.tases)}</td><td class="c-num">${fmtNum(p.contrib, 2)}</td><td class="c-num">${fmtTotal(p.saved)}</td>
-        <td class="c-games">${Object.keys(p.games).map((g) => gameName(site, g)).join(', ')}</td></tr>`).join('')}</tbody></table></div>` : empty('No runner matches that name.')}
+        <td class="c-games">${Object.keys(p.games).map((g) => gameName(site, g)).join(', ')}</td></tr>`).join('')}</tbody></table></div>` : empty('No TASer matches that name.')}
   </section>`;
-  return { html, title: 'Runners' };
+  return { html, title: 'TASers' };
 }
 
 function profile(site, id) {
   const p = site.playerById.get(id);
-  if (!p) return { title: 'Not found', html: `<section class="wrap notice"><h1>Runner not found</h1>${empty('No runner has that name in the current records.')}<p><a href="#/players">All runners</a></p></section>` };
+  if (!p) return { title: 'Not found', html: `<section class="wrap notice"><h1>TASer not found</h1>${empty('No TASer has that name in the current records.')}<p><a href="#/players">All TASers</a></p></section>` };
   const mine = site.records.filter((r) => r.tas?.by.some((n) => playerFor(site, n) === p));
   const counted = mine.filter((r) => r.counted).sort((a, b) => (b.tas.date || '').localeCompare(a.tas.date || ''));
   const other = mine.filter((r) => !r.counted);
   const solo = counted.filter((r) => r.tas.by.length === 1).length;
   const rank = site.players.indexOf(p) + 1;
   const html = `<section class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/players">Runners</a></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/players">TASers</a></nav>
     <header class="player-head"><h1>${esc(p.name)}</h1>
       ${p.aka.length ? `<p class="note">Also written ${p.aka.map((a) => `“${esc(a)}”`).join(', ')} in the sheet.</p>` : ''}
       <dl class="figures small">
@@ -48,14 +48,14 @@ function profile(site, id) {
         <div><dt>Time saved</dt><dd>${fmtTotal(p.saved)}</dd></div>
       </dl></header>
     <div class="cols-2 narrow">
-      <div>${heading('Games', '作品')}
+      <div>${heading('Games')}
         <ul class="kv">${Object.entries(p.games).sort((a, b) => b[1] - a[1]).map(([g, n]) => `<li><a href="${href.records({ game: g, q: p.name })}">${gameName(site, g)}</a><span>${n}</span></li>`).join('')}</ul></div>
-      <div>${heading('Most frequent partners', '相棒')}
+      <div>${heading('Most frequent partners')}
         ${p.partners.length ? `<ul class="kv">${p.partners.map(([n, c]) => { const o = playerFor(site, n); return `<li>${o ? `<a href="${href.player(o)}">${esc(n)}</a>` : esc(n)}<span>${c}</span></li>`; }).join('')}</ul>` : '<p class="note">All of these TASes are solo runs.</p>'}</div>
     </div>
-    ${heading('Records', '記録', `<span class="aside">${counted.length}</span>`)}
+    ${heading('TASes', `<span class="aside">${counted.length}</span>`)}
     ${recordsTable(site, counted, { empty: 'No counted records.' })}
-    ${other.length ? `${heading('Other runs', '他', `<span class="aside">${other.length}</span>`)}<p class="note">One Lap, alternate and other category runs. They are not counted in the leaderboard.</p>${recordsTable(site, other)}` : ''}
+    ${other.length ? `${heading('Other runs', `<span class="aside">${other.length}</span>`)}<p class="note">One Lap, alternate and other category runs. They are not counted in the leaderboard.</p>${recordsTable(site, other)}` : ''}
   </section>`;
   return { html, title: p.name };
 }

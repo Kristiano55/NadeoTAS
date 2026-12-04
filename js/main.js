@@ -64,6 +64,6 @@ load()
     render();
   })
   .catch((err) => {
-    view.innerHTML = `<section class="wrap notice" role="alert"><h1>The records could not be loaded</h1>
+    view.innerHTML = `<section class="wrap notice" role="alert"><h1>The TASes could not be loaded</h1>
       <p>${esc(err.message)} Check your connection and <a href="">reload the page</a>.</p></section>`;
   });

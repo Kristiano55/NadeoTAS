@@ -10,21 +10,21 @@ export function render(site) {
   const link = (n) => { const p = playerFor(site, n); return p ? `<a href="${href.player(p)}">${esc(n)}</a>` : esc(n); };
 
   const html = `<section class="wrap">
-    ${heading('Statistics', '統計')}
+    ${heading('Statistics')}
     <p class="intro">Counted maps only (standard tracks, plus TMNF No Cut). Time saved is RTA minus TAS on maps that have both.</p>
     <div class="cols-2">
-      <section>${heading('Records by year', '年別')}
-        ${columns(years, 'Current records, by the year they were set. Older records have since been beaten, so early years look smaller.')}</section>
-      <section>${heading('Completion by game', '完成度')}
+      <section>${heading('TASes by year')}
+        ${columns(years, 'Current TASes, by the year they were set. Older records have since been beaten, so early years look smaller.')}</section>
+      <section>${heading('Completion by game')}
         ${bars(byGame.map(({ g, s }) => [`<a href="${href.game(g.id)}">${esc(g.short)}</a>`, s.done / s.total, `${pct(s.done / s.total, 0)}`]), { max: 1 })}</section>
     </div>
     <div class="cols-2">
-      <section>${heading('Time saved by game', '短縮')}
+      <section>${heading('Time saved by game')}
         ${bars(byGame.filter(({ s }) => s.saved > 0).sort((a, b) => b.s.saved - a.s.saved).map(({ g, s }) => [`<a href="${href.game(g.id)}">${esc(g.short)}</a>`, s.saved, fmtTotal(s.saved)]))}</section>
-      <section>${heading('Most frequent partnerships', '共作')}
+      <section>${heading('Most frequent partnerships')}
         <ol class="kv ranked">${pairs.map(([a, b, n]) => `<li><span>${link(a)} <span class="amp">+</span> ${link(b)}</span><span>${n}</span></li>`).join('')}</ol></section>
     </div>
-    <section>${heading('Largest savings', '最大短縮', `<a class="more" href="${href.records({ sort: 'pct' })}">All, by % saved</a>`)}
+    <section>${heading('Largest savings', `<a class="more" href="${href.records({ sort: 'pct' })}">All, by % saved</a>`)}
       <div class="table-wrap"><table class="plain">
         <thead><tr><th scope="col">Map</th><th scope="col" class="c-num">TAS</th><th scope="col" class="c-num">RTA</th><th scope="col" class="c-num">Saved</th><th scope="col">TAS by</th></tr></thead>
         <tbody>${biggest.map((r) => `<tr><td><a href="${href.map(r)}">${esc(r.name)}</a> <small class="muted">${esc(site.gameById.get(r.game).short)}</small></td>
