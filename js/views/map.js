@@ -1,6 +1,6 @@
 import { esc, fmtValue, fmtTime, fmtDiff, fmtDate, pct } from '../format.js';
 import { savedPct, tmtasAhead } from '../data.js';
-import { heading, people, linkSet, ext, href, empty, gameName } from '../ui.js';
+import { heading, people, linkSet, ext, href, empty, gameName, series, seriesChip, SERIES } from '../ui.js';
 
 const base = (name) => name.replace(/\s+\(.*\)$/, '').split(' - ')[0].replace(/ One Lap$/, '').trim();
 
@@ -99,11 +99,11 @@ export function render(site, args) {
   const r = site.recordById.get(args.join('/'));
   if (!r) return { html: `<section class="wrap notice"><h1>Map not found</h1>${empty('This map is not in the sheet. It may have been renamed in the sheet.')}<p><a href="#/records">Browse all TASes</a></p></section>`, title: 'Map not found' };
   const g = site.gameById.get(r.game);
-  const html = `<article class="wrap map-page">
+  const html = `<article class="wrap map-page${series(r) ? ` ser-${series(r)}` : ''}">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="${href.game(r.game)}">${gameName(site, r.game)}</a><span>${esc(r.alt ? 'Alternate runs' : r.group)}</span></nav>
     <header class="map-head">
-      <h1>${esc(r.name)}</h1>
-      <p class="tags">${[g.name, r.env, r.cat !== 'Standard' && r.cat, r.alt && 'Alternate run', r.kind === 'score' && 'Stunt score'].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('')}</p>
+      <h1>${seriesChip(series(r), ' big')}${esc(r.name)}</h1>
+      <p class="tags">${[g.name, series(r) && `${SERIES[series(r)]} series`, r.env, r.cat !== 'Standard' && r.cat, r.alt && 'Alternate run', r.kind === 'score' && 'Stunt score'].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('')}</p>
       ${r.tmx ? `<p class="map-links">${ext(r.tmx, 'Track on TMX')}</p>` : ''}
     </header>
     ${ledger(site, r)}

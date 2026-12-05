@@ -39,6 +39,11 @@ export const linkSet = (links = {}, label = '') =>
     return ext(links[k], l);
   }).join('');
 
+/** TMNF's colour series: A white, B green, C blue, D red, E black (TMNF only). */
+export const SERIES = { A: 'White', B: 'Green', C: 'Blue', D: 'Red', E: 'Black' };
+export const series = (r) => (r.game === 'tmnf' && /^[A-E]\d/.test(r.name) ? r.name[0] : null);
+export const seriesChip = (s, big = '') => (s ? `<span class="chip chip-${s}${big}" title="${SERIES[s]} series"></span>` : '');
+
 export const gameName = (site, id) => esc(site.gameById.get(id)?.short || id);
 
 export function recordMeta(site, r) {
@@ -53,8 +58,9 @@ export function recordsTable(site, rows, opts = {}) {
   if (!rows.length) return empty(opts.empty || 'No maps match these filters.');
   const body = rows.map((r) => {
     const p = savedPct(r);
-    return `<tr${r.tas ? '' : ' class="open"'}>
-      <td class="c-map"><a class="map-name" href="${href.map(r)}">${esc(r.name)}</a>${opts.game ? (r.cat !== 'Standard' || r.alt ? `<small>${esc(r.alt ? 'Alternate run' : r.cat)}</small>` : '') : `<small>${recordMeta(site, r)}</small>`}</td>
+    const cls = [r.tas ? '' : 'open', series(r) ? `ser ser-${series(r)}` : ''].join(' ').trim();
+    return `<tr${cls ? ` class="${cls}"` : ''}>
+      <td class="c-map">${seriesChip(series(r))}<a class="map-name" href="${href.map(r)}">${esc(r.name)}</a>${opts.game ? (r.cat !== 'Standard' || r.alt ? `<small>${esc(r.alt ? 'Alternate run' : r.cat)}</small>` : '') : `<small>${recordMeta(site, r)}</small>`}</td>
       <td class="c-num c-tas">${r.tas ? fmtValue(r.tas.v, r.kind) : '<span class="muted">No TAS yet</span>'}${tmtasAhead(r) ? '<span class="flag" title="TMTAS Exchange has a faster upload">TMTAS</span>' : ''}</td>
       <td class="c-num c-rta">${r.rta ? fmtValue(r.rta.v, r.kind) : '–'}</td>
       <td class="c-num c-saved">${r.saved != null ? `${fmtDiff(-r.saved)}<small>${pct(p)}</small>` : r.kind === 'score' && r.tas && r.rta ? `+${fmtNum(r.tas.v - r.rta.v)} pts` : '–'}</td>

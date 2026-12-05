@@ -119,6 +119,19 @@ th[aria-sort]::after { content: " ↓"; }
 tbody tr:hover { background: var(--sea-wash); }
 .records td small, .c-saved small { display: block; font-size: 12px; color: var(--ink-3); }
 .records .map-name { font-weight: 500; text-decoration: none; }
+
+/* TMNF colour series: A white, B green, C blue, D red, E black */
+.ser-A { --ser: #eef3f6; } .ser-B { --ser: #3fb862; } .ser-C { --ser: #3d8fe0; } .ser-D { --ser: #e04848; } .ser-E { --ser: #000; }
+.chip { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.chip-A { background: #eef3f6; } .chip-B { background: #3fb862; } .chip-C { background: #3d8fe0; } .chip-D { background: #e04848; }
+.chip-E { background: #000; box-shadow: inset 0 0 0 1px #8095a5; }
+.chip.big { width: .7em; height: .7em; vertical-align: .02em; margin-right: .3em; border-radius: 4px; }
+.records tr.ser td:first-child { box-shadow: inset 3px 0 0 var(--ser); padding-left: var(--s3); }
+.records tr.ser-E td:first-child { box-shadow: inset 3px 0 0 #000, inset 4px 0 0 #4a6577; }
+.group[class*=ser-] .group-head { border-bottom: 2px solid var(--ser); }
+.group.ser-E .group-head { border-bottom-color: #4a6577; }
+.map-page[class*=ser-] .map-head { border-top: 4px solid var(--ser); padding-top: var(--s4); }
+.map-page.ser-E .map-head { border-top-color: #000; box-shadow: 0 -1px 0 #4a6577; }
 .records .map-name:hover { text-decoration: underline; }
 .records tr.open .c-map .map-name { color: var(--ink-2); font-weight: 400; }
 .records .c-tas { font-weight: 500; }

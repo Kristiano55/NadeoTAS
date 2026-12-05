@@ -1,6 +1,6 @@
 import { fmtTotal, esc, pct } from '../format.js';
 import { summarise } from '../data.js';
-import { heading, progress, recordsTable, href, empty } from '../ui.js';
+import { heading, progress, recordsTable, href, empty, series, seriesChip, SERIES } from '../ui.js';
 import { gameTiles } from './home.js';
 
 function list(site) {
@@ -16,16 +16,18 @@ export function render(site, args, q, name) {
   if (!g) return { title: 'Not found', html: `<section class="wrap notice"><h1>Game not found</h1>${empty('There is no game with that id.')}<p><a href="#/games">All games</a></p></section>` };
   const recs = site.records.filter((r) => r.game === g.id && r.counted);
   const s = summarise(recs);
-  // sections in sheet order: (group, category), alternates last
-  const keys = [...new Set(recs.map((r) => `${r.alt ? '~' : ''}${r.group}\u0000${r.cat}`))];
+  // sections in sheet order: (group, category), alternates last; TMNF standard maps split by colour series
+  const ser = (r) => (r.cat === 'Standard' && !r.alt && series(r)) || '';
+  const key = (r) => `${r.alt ? '~' : ''}${r.group}\u0000${r.cat}\u0000${ser(r)}`;
+  const keys = [...new Set(recs.map(key))];
   const sections = keys.map((k) => {
-    const [group, cat] = k.replace(/^~/, '').split('\u0000');
-    const rows = recs.filter((r) => r.group === group && r.cat === cat && (k[0] === '~') === r.alt);
+    const [group, cat, s1] = k.replace(/^~/, '').split('\u0000');
+    const rows = recs.filter((r) => key(r) === k);
     const ss = summarise(rows);
-    const title = r0Title(group, cat);
-    const desc = g.groups[group];
-    return `<section class="group">
-      <header class="group-head"><h2>${esc(title)}</h2>
+    const title = s1 ? `${s1} · ${SERIES[s1]}` : r0Title(group, cat);
+    const desc = s1 ? '' : g.groups[group];
+    return `<section class="group${s1 ? ` ser-${s1}` : ''}">
+      <header class="group-head"><h2>${seriesChip(s1)}${esc(title)}</h2>
         <span class="group-stat">${rows.filter((r) => r.tas).length}/${rows.length} TASed${ss.total && ss.saved ? ` · −${fmtTotal(ss.saved)}` : ''}</span></header>
       ${desc ? `<p class="note">${esc(desc)}</p>` : ''}
       ${recordsTable(site, rows, { game: true })}</section>`;
