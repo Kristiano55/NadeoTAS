@@ -96,12 +96,15 @@ export function bars(rows, { max } = {}) {
       <span class="bar-val">${text ?? fmtNum(v)}</span></div>`).join('')}</div>`;
 }
 
-/** Vertical column chart for a time series; rows = [[label, value]]. */
-export function columns(rows, caption) {
+/** Vertical column chart for a time series; rows = [[label, value]]. With opts.link(label) each column is a link;
+ * opts.current marks the selected one. */
+export function columns(rows, caption, opts = {}) {
   const top = Math.max(...rows.map((r) => r[1]), 1);
-  const w = 100 / rows.length;
-  return `<figure class="columns"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true">
-    ${rows.map(([, v], i) => `<rect x="${i * w + w * 0.18}" y="${50 - (46 * v) / top}" width="${w * 0.64}" height="${(46 * v) / top}"/>`).join('')}
-  </svg><div class="col-labels">${rows.map(([l, v]) => `<span><b>${fmtNum(v)}</b>${esc(l)}</span>`).join('')}</div>
-  <figcaption>${esc(caption)}</figcaption></figure>`;
+  const col = ([l, v]) => {
+    const inner = `<span class="col-bar"><span style="height:${(100 * v) / top}%"></span></span><b>${fmtNum(v)}</b><span class="col-l">${esc(l)}</span>`;
+    return opts.link
+      ? `<a class="col" href="${opts.link(l)}"${String(l) === String(opts.current) ? ' aria-current="true"' : ''} aria-label="${esc(l)}: ${fmtNum(v)} TASes">${inner}</a>`
+      : `<span class="col">${inner}</span>`;
+  };
+  return `<figure class="columns"><div class="cols">${rows.map(col).join('')}</div><figcaption>${esc(caption)}</figcaption></figure>`;
 }
