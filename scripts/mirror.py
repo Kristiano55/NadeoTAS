@@ -3,7 +3,7 @@ from this site instead of Google Drive, TMX or Pastebin.
 
 A file is fetched once, the first time its link appears (i.e. when a new TAS or RTA run is added);
 after that it is never requested again. Links that can't be fetched (Discord messages, private files)
-are remembered in data/raw/mirror.json and retried only after a week (3 months for a 404).
+are remembered in data/raw/mirror.json and retried only after a week; dead links (404) are never requested again.
 
 Run after scripts/sync.py:  python3 scripts/mirror.py
 """
@@ -26,7 +26,6 @@ UA = "NadeoTAS-site/1.0 (github.com/Kristiano55/NadeoTAS-Test)"
 MAX_BYTES = 8 * 1024 * 1024
 PER_RUN = 800  # downloads per run (~10 min); the backlog drains in a few runs, after that only new TASes
 RETRY_AFTER = 7 * 86400
-RETRY_GONE = 90 * 86400  # a 404 (deleted file or replay) almost never comes back: ask again only every 3 months
 
 
 def source(url, kind):
@@ -88,7 +87,9 @@ def main():
         st = state.get(url, {})
         if st.get("path") and (ROOT / st["path"]).exists():
             continue
-        if st.get("failed") and now - st["failed"] < (RETRY_GONE if "404" in st.get("why", "") else RETRY_AFTER):
+        if "404" in st.get("why", ""):
+            continue  # dead link: never back; a replacement is a new URL in the sheet and gets fetched as new
+        if st.get("failed") and now - st["failed"] < RETRY_AFTER:
             continue
         src = source(url, kind)
         if not src:
