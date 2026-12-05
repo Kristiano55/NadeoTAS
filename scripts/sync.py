@@ -12,7 +12,7 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
-UA = "NadeoTAS-site/1.0 (github.com/Kristiano55/NadeoTAS-Test)"
+UA = "NadeoTAS-site/1.0 (github.com/Kristiano55/NadeoTAS)"
 CFG = json.loads((ROOT / "data" / "config.json").read_text())
 
 

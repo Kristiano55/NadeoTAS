@@ -120,7 +120,7 @@ window.addEventListener('hashchange', () => {
 
 /** When the update job last ran (it checks the sheet and TMTAS every 4 h), from GitHub's public API. */
 function lastChecked() {
-  fetch('https://api.github.com/repos/Kristiano55/NadeoTAS-Test/actions/workflows/update.yml/runs?status=success&per_page=1')
+  fetch('https://api.github.com/repos/Kristiano55/NadeoTAS/actions/workflows/update.yml/runs?status=success&per_page=1')
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => {
       const t = Date.parse(j?.workflow_runs?.[0]?.updated_at);
