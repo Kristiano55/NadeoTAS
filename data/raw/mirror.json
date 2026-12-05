@@ -132,6 +132,10 @@
 "bytes": 49645,
 "path": "files/replays/0e70db952846c649.gbx"
 },
+"https://drive.google.com/file/d/10YOOUy9crbTecIQp3ra4jGji6Ync8lu2/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/10ZU7kOeBhpM2BQhzcEaSBFi7RQhDTmpB/view?usp=drive_link": {
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
@@ -162,6 +166,10 @@
 },
 "https://drive.google.com/file/d/10nneoCf9HyokapPT953tZISq_KT_h2wc/view?usp=drive_link": {
 "failed": 1796432136,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/10xy0_cR_pOFCmRjWaqXeetVZSMO03jiY/view?usp=drive_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/111u5boOEwRO5b9Mtc5--u05INgwC71gh/view?usp=drive_link": {
@@ -268,6 +276,10 @@
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/12WhEH2wI5kqEkxdY9FHQftcyUi4jd1zx/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/12Y-cTLhMgjnzTMIpOblXFMuN5Kp-1-7B/view?usp=drive_link": {
 "bytes": 38907,
 "path": "files/replays/3ed2b4454ebcf24d.gbx"
@@ -295,6 +307,10 @@
 "https://drive.google.com/file/d/12i5y5XRsbJQ89uNaVXWkwiAt6s2rhVrc/view?usp=drive_link": {
 "bytes": 22141,
 "path": "files/replays/a9d29ee39b66a021.gbx"
+},
+"https://drive.google.com/file/d/12mWMLi93WZWEl2o8KHM3pEBTkule0BmS/view?usp=sharing": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/12qfBFgt3T7T8wNS3gD7xHUyQDPr0p7FW/view?usp=drive_link": {
 "failed": 1796433225,
@@ -424,6 +440,10 @@
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/13wx4Lz2rV3BCVkoF16CTIm2p1Je_m0n8/view?usp=share_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/140tnKGJVe5VgzQGxSwfylPyZci8AJJrq/view?usp=drive_link": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
@@ -451,6 +471,10 @@
 "https://drive.google.com/file/d/14Mm99MQy3ThsVSrrAcgAmI3dlk4P-5p_/view?usp=drive_link": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/14O5U3xhyEJUTrUpDVbWguoUsMfyT9O-Y/view?usp=drive_link": {
+"bytes": 28282,
+"path": "files/replays/4a6e5a156d731859.gbx"
 },
 "https://drive.google.com/file/d/14PuRHJ_W2RTpiM4jI7_4tZrlQ0u0Cnxd/view?usp=share_link": {
 "failed": 1796429813,
@@ -522,6 +546,10 @@
 },
 "https://drive.google.com/file/d/15Gwbycxmy_oZJ51gbhYEVuz6N8V5MxIN/view?usp=share_link": {
 "failed": 1796433225,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/15KPb-ARTnNr57_r9za_Pof5hYfv9YewR/view?usp=drive_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/15QQtW4PykmBkVhAdFitNh8sMK17NBEHs/view?usp=drive_link": {
@@ -642,6 +670,10 @@
 },
 "https://drive.google.com/file/d/17F3fG3ZPLSVxCKEbG3v1h8biYgtunSrE/view?usp=drive_link": {
 "failed": 1796433225,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/17GyjSXEQGQ-YDHPRYWcszhFQ37eBSnJq/view?usp=drive_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/17HEMV0YUrvtX6XDjSjT9yX2Ew_JdL4Wu/view?usp=drive_link": {
@@ -786,6 +818,10 @@
 },
 "https://drive.google.com/file/d/19F4AHPMrc_xqPGkE-TQgJ8jTF87vKrsp/view?usp=drive_link": {
 "failed": 1796433225,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/19Ff0-RJ6gRKWwXYmvUBH8K7SAe81mDu9/view?usp=drive_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/19I0oiOOPk7r3XT8zTa4bqVwjlyU2JAgv/view?usp=drive_link": {
@@ -1067,6 +1103,10 @@
 "https://drive.google.com/file/d/1DiJ1iYXeROTt6VtrDb_pR6IsPTJRw2GH/view?usp=drive_link": {
 "bytes": 45084,
 "path": "files/replays/14c0d653db4cf8a9.gbx"
+},
+"https://drive.google.com/file/d/1DjGFRYYeBj2WgleFj3BC3f0gCSe4p_oK/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1DkrUzyV_z-5rnkIK5ySt1ytt17R8JL6w/view?usp=drive_link": {
 "failed": 1796433225,
@@ -1432,6 +1472,10 @@
 "bytes": 41878,
 "path": "files/replays/5e565b2120c99551.gbx"
 },
+"https://drive.google.com/file/d/1IyWQzp0xKx1ZEtymaatlHxvZANZdGDy7/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1IzPkSI13B9CeipVUxVF7NhD3gNCfY0Zx/view?usp=drive_link": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
@@ -1604,6 +1648,10 @@
 "bytes": 28893,
 "path": "files/replays/0575482b80f77050.gbx"
 },
+"https://drive.google.com/file/d/1L4eBwLkExdsgkzj_Uwd2MolGKPV5UytO/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1L54XL7rAbM9oyOcpzXm7_S0CMs8K64X8/view?usp=drive_link": {
 "bytes": 39040,
 "path": "files/replays/32a25b68abd6234c.gbx"
@@ -1684,6 +1732,10 @@
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1MJMPfZkfc66Xn_mYu6LyVU00JyLtiiLH/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1MMbSNAA0-O1plN4CFmR7TYycZfZaQExa/view?usp=drive_link": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
@@ -1715,6 +1767,10 @@
 "https://drive.google.com/file/d/1MpNfgBqhhXS4eS4q2HjOChr8NLHLiWLp/view?usp=drive_link": {
 "bytes": 31600,
 "path": "files/replays/7a5f32d3639e839d.gbx"
+},
+"https://drive.google.com/file/d/1MxJtVCbH056kZSDNn9cuhFYEP6M_GbAb/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1MymFgsgaNwG1vR39xkbjP2KGedz6pr1R/view?usp=drive_link": {
 "failed": 1796432136,
@@ -1791,6 +1847,10 @@
 "https://drive.google.com/file/d/1OPeG33YeYa_MzLlRH4mZKq18DQ6ZpWfk/view?usp=drive_link": {
 "bytes": 36505,
 "path": "files/replays/65134573fb2286d4.gbx"
+},
+"https://drive.google.com/file/d/1ORYnFC4pSaduue5wkA6c2po_Z6wYsehd/view?usp=share_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1OUdFAKbAd0SYJ2zxd8ojXeeqn6d5ECF_/view?usp=drive_link": {
 "bytes": 14189,
@@ -1886,6 +1946,10 @@
 },
 "https://drive.google.com/file/d/1PSydLXoW3FJRsTsH8sTDEFZOO14F9BOi/view?usp=drive_link": {
 "failed": 1796433225,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1PUwDWKTCp6R3tkTwhGY-K6UvGR_O-eS2/view?usp=drive_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1PZMo8RBkOkH6ICPa23W8Vic0C4g2Yjm7/view?usp=share_link": {
@@ -2204,6 +2268,10 @@
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1VDOk2GBhi2GVmhIYuYfNuATDdKCP5PVt/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1VLv6ZUzTmBXEIPhe86PSnjAnmmfEXHh9/view?usp=drive_link": {
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
@@ -2260,6 +2328,10 @@
 "bytes": 37744,
 "path": "files/replays/2ac2c2fec1ba0d24.gbx"
 },
+"https://drive.google.com/file/d/1W5RuQ6ifZIgqKLBqetF1e9BsAy9XmaFt/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1W8nSu3Nl9jeb86yApG5QkN5n3FQ6nDnP/view?usp=drive_link": {
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
@@ -2270,6 +2342,10 @@
 },
 "https://drive.google.com/file/d/1WIGP_tzHanh9s_8NFINdD_oY0YEcWRyS/view?usp=share_link": {
 "failed": 1796429813,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1WJBzJDWoos7noZAFYs8IdSQPV4NRGbsI/view?usp=drive_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1WLuqyXPA7_H7TySPKmUeJFZcL_EA_yka/view?usp=drive_link": {
@@ -2302,6 +2378,10 @@
 },
 "https://drive.google.com/file/d/1WfPCSdBVKoLte599isXMrAwyxbE-WoRi/view?usp=drive_link": {
 "failed": 1796433225,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1WnBh_mFYrWEWoApgt-gBbtRVqZyek5WD/view?usp=drive_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1Wuh8ADG2Y-Kq084EMXUXZjUKau-KikXK/view?usp=share_link": {
@@ -2484,6 +2564,10 @@
 "bytes": 29957,
 "path": "files/replays/fb1349d4913619ea.gbx"
 },
+"https://drive.google.com/file/d/1ZJXTbxjC-Oun7BWMD2P95dHg4PxQO9WX/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1ZPU2SCNqX-2cTOZOMysdg_X_0BasG-PY/view?usp=share_link": {
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
@@ -2528,6 +2612,10 @@
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1ZtZATo3t2qXHl7Bai5hpiQhcfbHL7K9r/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1ZwLq-rqpiUYj3GTq9bFGkIBzp41fuMqG/view?usp=drive_link": {
 "bytes": 10964,
 "path": "files/replays/c3bf9fad78edae07.gbx"
@@ -2564,6 +2652,10 @@
 "bytes": 33678,
 "path": "files/replays/b8ffd242fc3e6805.gbx"
 },
+"https://drive.google.com/file/d/1_FtG9oHy_8EtoUKotH1VPU6FHzyVn1Gc/view?usp=share_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1_Ov-c5RETtnfMDd3W48FZFesxytYOD_9/view?usp=drive_link": {
 "bytes": 147378,
 "path": "files/replays/d4f3e64f7406b36e.gbx"
@@ -2571,6 +2663,10 @@
 "https://drive.google.com/file/d/1_Q45Ao0JqyiNSd5gItXS1wMRY19u0dQc/view?usp=drive_link": {
 "bytes": 24395,
 "path": "files/replays/fe0f44fa7f6c8e4a.gbx"
+},
+"https://drive.google.com/file/d/1_cQrfBrT9R0OhdmX7yBNFXOEkVFT5Vgz/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1_crc1xPNtvBTc4xokhknVR0lHOukZtlQ/view?usp=share_link": {
 "failed": 1796429813,
@@ -2616,6 +2712,10 @@
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1aOtFXo7lyoNpF_K4vfPUkbXt2la0N0Je/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1aPF4EUsoJrM9ZkPlw2Yb0y0Y7ZDvXlR6/view?usp=drive_link": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
@@ -2650,6 +2750,10 @@
 },
 "https://drive.google.com/file/d/1ahNKGTevsi79aeDVm96M-Hi0_elBa0Rh/view?usp=drive_link": {
 "failed": 1796433225,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1aiXOcFNEe7hf7C-5fHp8A9Y2AtHQbb-F/view?usp=share_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1alxiRuakcyBzrX-xU4NbQ-esYLDBl-xT/view?usp=drive_link": {
@@ -2744,6 +2848,10 @@
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1c1C-H3BgDbVw187S5VprB42-DklJ1fcc/view?usp=drive_link": {
+"bytes": 25877,
+"path": "files/replays/8a3d1eb1f7462bd6.gbx"
+},
 "https://drive.google.com/file/d/1c3ACXw_gl_lgE7tyN58aNEURGYQ9fGFC/view?usp=drive_link": {
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
@@ -2767,6 +2875,10 @@
 "https://drive.google.com/file/d/1cKMLEw2lLHXizHjf-SeBu8OPDOkQa4h6/view?usp=drive_link": {
 "bytes": 23781,
 "path": "files/replays/ac9fb8f0b87ea6d7.gbx"
+},
+"https://drive.google.com/file/d/1cS7drVLcz2sVChNHAMi6F94gBdOgLEoz/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1cSSNMb_pmj-oD-FcInc9Vl_pYAoP994E/view?usp=drive_link": {
 "bytes": 33027,
@@ -2874,6 +2986,10 @@
 },
 "https://drive.google.com/file/d/1dkdYejQmAc8xJECuXeCcyLiorxGGiBsh/view?usp=drive_link": {
 "failed": 1796433225,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1dtG-qV0BFH59mNuKc-Ajwsc6B0Lj0J3O/view?usp=share_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1dvNKzEH87phrX7y-OOhMkaO1E-1N0gp1/view?usp=drive_link": {
@@ -3076,6 +3192,10 @@
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1gfvMptdY6gV1MdbYM3znOcp2GolkrnNr/view?usp=share_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1ghw9Z4lP3MPP7qxawOypALRPoKfjDxDt/view?usp=drive_link": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
@@ -3232,6 +3352,10 @@
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1ikv8_fkGlTpCEtBFJl6PBNAb2JsJHXZh/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1ikz9UPz1afm_clZAq3F6-gv_Zxukrzku/view?usp=share_link": {
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
@@ -3384,6 +3508,10 @@
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1kTFOxLx1L2AZYsaFvOtnkWWRGnb9v3tP/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1kc7RL_yGcup5uOcXh5MEvyNIhuBPAQT7/view?usp=drive_link": {
 "failed": 1796433225,
 "why": "not a replay/inputs file"
@@ -3424,6 +3552,10 @@
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1l8BCNF8_W9vrDq-vjUqzD2ITsu2mcI8O/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1l9z9PZFkSi4rXKtUybG10ts5ndUPAMs-/view?usp=drive_link": {
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
@@ -3443,6 +3575,10 @@
 "https://drive.google.com/file/d/1lR01Ci5VHfjFKJoeLl4YgL_VjM8GdEwF/view?usp=drive_link": {
 "bytes": 40575,
 "path": "files/replays/c0824c8a6c01b1d2.gbx"
+},
+"https://drive.google.com/file/d/1lWJhteHfXBLbOHBINqIFpjo6Vk-ivsEn/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1l_6ot4PERznDRo5sw-f4eiDxJ9E1UpxR/view?usp=drive_link": {
 "failed": 1796433225,
@@ -3856,6 +3992,10 @@
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1qk2l6CfdoaLLDKSXXxI9ajioiDnfGUte/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1ql3alw6E6e7A7zSmmlsbNqzJnSue89Fk/view?usp=drive_link": {
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
@@ -3911,6 +4051,10 @@
 "https://drive.google.com/file/d/1rpk8BouUR4qmWLD-JYYJ15eWemrGc2en/view?usp=drive_link": {
 "bytes": 17435,
 "path": "files/replays/95e2bb4ebacb1837.gbx"
+},
+"https://drive.google.com/file/d/1rrCmlw3-_gfifD-3IIyZn41yvTfUAXME/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1rrh0heBb1IUxs0YkinnGz7R3wAgAyOr2/view?usp=drive_link": {
 "failed": 1796433225,
@@ -3978,6 +4122,10 @@
 },
 "https://drive.google.com/file/d/1sk41I8h6qbAImbS6EULUH1QlxRk1shh4/view?usp=share_link": {
 "failed": 1796429813,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1slocV3oi2ebrYJj1dlcayYILTltjzmAW/view?usp=drive_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1srFj951czlZNqGkTRHn6Pb_g4_-5T0s5/view?usp=drive_link": {
@@ -4056,6 +4204,10 @@
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1uOwg32zAikr5N-4MvExhCrZ-Wqp4C6iA/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1uTba474LK6IqvzIIVAJLBA3KZ2o38ERK/view?usp=drive_link": {
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
@@ -4094,6 +4246,10 @@
 },
 "https://drive.google.com/file/d/1uny-kuIrXvnPoV4E_nBm7Q8J9H6_QW2x/view?usp=drive_link": {
 "failed": 1796433225,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1upbVvrzqAmjV4_uUOAgN2nQqnvUK-rFc/view?usp=drive_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1uqpFvND8x-lb9P1l_lVrZWOM5-MCgMd5/view?usp=drive_link": {
@@ -4202,6 +4358,10 @@
 },
 "https://drive.google.com/file/d/1w4fnOfaHVOLuFmPlvCJL3kvulqPzkAUV/view?usp=share_link": {
 "failed": 1796429813,
+"why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1w5OMKwu0TWEX59izhXo_wb21rdlLoUUA/view?usp=drive_link": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1w7Dd-u_cpjjbbY1ZHhMKZLbcOnN76whT/view?usp=drive_link": {
@@ -4484,6 +4644,10 @@
 "bytes": 36372,
 "path": "files/replays/343b223603d35029.gbx"
 },
+"https://drive.google.com/file/d/1zRN9g2sZBlvAfyO2MUhfJ7LRzaYpgQcs/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://drive.google.com/file/d/1zTRzofLbYtS14DIsErUTQ4rgqtUtv08L/view?usp=drive_link": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
@@ -4531,6 +4695,10 @@
 "https://drive.google.com/file/d/1zmJ-hZitmYtz7yYhskym_RAJx7n-BMH2/view?usp=drive_link": {
 "bytes": 20735,
 "path": "files/replays/88b92a1b12ea0517.gbx"
+},
+"https://drive.google.com/file/d/1zpaD9LDzkPruOolOtlQTV5VexR4PRZuP/view?usp=drive_link": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1zuXDAdGtKlDZ-Jq2_5s7u42JaunsWoBF/view?usp=drive_link": {
 "bytes": 10849,
@@ -5040,6 +5208,22 @@
 "bytes": 12860,
 "path": "files/replays/9b108d6910120c43.gbx"
 },
+"https://nations.tm-exchange.com/recordgbx/2188886": {
+"bytes": 19893,
+"path": "files/replays/ffd2fda69f6635bf.gbx"
+},
+"https://nations.tm-exchange.com/recordgbx/2188892": {
+"bytes": 13073,
+"path": "files/replays/fdc00e3b5f080530.gbx"
+},
+"https://nations.tm-exchange.com/recordgbx/2189015": {
+"bytes": 20469,
+"path": "files/replays/250f07dfc1fca258.gbx"
+},
+"https://nations.tm-exchange.com/recordgbx/2190849": {
+"bytes": 11883,
+"path": "files/replays/e4e47a2dbdb478c8.gbx"
+},
 "https://nations.tm-exchange.com/recordgbx/2196419": {
 "bytes": 23632,
 "path": "files/replays/887b7686ea3e57ff.gbx"
@@ -5187,6 +5371,10 @@
 "https://pastebin.com/46YPCHzn": {
 "bytes": 31799,
 "path": "files/inputs/63bb48abd54b458f.txt"
+},
+"https://pastebin.com/4KSnVyfT": {
+"bytes": 23432,
+"path": "files/inputs/689c6aec349d3c1b.txt"
 },
 "https://pastebin.com/4fdRQL4s": {
 "bytes": 20444,
@@ -5428,6 +5616,10 @@
 "bytes": 10683,
 "path": "files/inputs/721b8cf7be544aca.txt"
 },
+"https://pastebin.com/GpZv6iQR": {
+"bytes": 14839,
+"path": "files/inputs/54f96bac1dc6e05d.txt"
+},
 "https://pastebin.com/H87asweJ": {
 "bytes": 14656,
 "path": "files/inputs/671f295827f8053d.txt"
@@ -5663,6 +5855,10 @@
 "https://pastebin.com/TNPJYRhm": {
 "bytes": 12479,
 "path": "files/inputs/e3812122259859de.txt"
+},
+"https://pastebin.com/TPAsWKaD": {
+"bytes": 6860,
+"path": "files/inputs/84027775b8d76f58.txt"
 },
 "https://pastebin.com/TQhFp4Vg": {
 "bytes": 43259,
@@ -6352,6 +6548,10 @@
 "bytes": 6741,
 "path": "files/inputs/e95618bba198d967.txt"
 },
+"https://pastebin.com/raw/dxHyw8gA": {
+"bytes": 13279,
+"path": "files/inputs/5256821d27116166.txt"
+},
 "https://pastebin.com/raw/jXYCbdYD": {
 "bytes": 7689,
 "path": "files/inputs/b9e3e320b44d3c40.txt"
@@ -6428,6 +6628,10 @@
 "bytes": 13222,
 "path": "files/inputs/a63d7b1839529ef2.txt"
 },
+"https://pastebin.com/tB6N6g2A": {
+"bytes": 14252,
+"path": "files/inputs/1ba63dec9e57354d.txt"
+},
 "https://pastebin.com/tHzsXz04": {
 "bytes": 13546,
 "path": "files/inputs/5b29877f7c4cfe93.txt"
@@ -6439,6 +6643,10 @@
 "https://pastebin.com/tkCv6QY7": {
 "bytes": 49351,
 "path": "files/inputs/dc81c357efd3fc60.txt"
+},
+"https://pastebin.com/u5MavSCf": {
+"bytes": 12495,
+"path": "files/inputs/c0ee51dbce035789.txt"
 },
 "https://pastebin.com/u6cP3NtJ": {
 "bytes": 16907,
@@ -6608,6 +6816,1146 @@
 "bytes": 14753,
 "path": "files/inputs/e64bfb85ebea37dc.txt"
 },
+"https://tm.mania-exchange.com/replays/download/117734": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/216070": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/222254": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/229667": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/242257": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/309636": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/309880": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/316439": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/316523": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/338056": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/339895": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/342308": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/345185": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/355818": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/358297": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/360516": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/360646": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/361661": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/371840": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/372255": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/372279": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/379874": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/384148": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/388916": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/388918": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/388922": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/389054": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/389058": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/389183": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/389184": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/389797": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/390094": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/395339": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/395340": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/396769": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/402444": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/404793": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/405749": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/407284": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/411085": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/411089": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/413853": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/421089": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/423906": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/424096": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/424607": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/425620": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/425626": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/426834": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/430032": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/430061": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/431515": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/437502": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/451925": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/456088": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/460190": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/460401": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462202": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462203": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462204": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462211": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462219": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462226": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462229": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462231": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462239": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462240": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462242": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462244": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462247": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462248": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/462250": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/463865": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/464248": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/464954": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/465172": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/465462": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/469868": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/472056": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/472310": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/472712": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/472973": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/476459": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/477556": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/478489": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/480588": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/481712": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/487865": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/488225": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/488226": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/488229": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/488230": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/488233": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/488234": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/488236": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/488237": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/488241": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/488655": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/489299": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/489302": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/492031": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/492747": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/494944": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/502460": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/504193": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/505585": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/505860": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/506031": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/506320": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/513022": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/516965": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/516975": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/516976": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/516977": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/516981": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/516982": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/516992": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517000": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517003": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517004": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517007": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517008": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517010": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517013": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517018": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517019": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517024": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517110": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/517742": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/519575": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/528542": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/529933": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532783": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532786": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532787": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532788": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532793": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532794": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532795": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532798": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532803": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532806": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532807": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532813": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532815": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532817": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532825": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532828": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532829": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/532837": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/539057": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/539059": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/541820": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/567774": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/572965": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/573648": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/601073": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/605689": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/611131": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/614302": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620573": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620577": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620578": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620581": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620584": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620586": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620591": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620595": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620596": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620598": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620599": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620600": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620601": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620602": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620603": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620604": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620607": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620608": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620609": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620611": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620612": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620613": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620614": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620615": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620616": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620617": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620619": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620622": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620640": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620641": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620644": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620645": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620646": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620647": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620648": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620649": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620656": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620659": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620660": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620661": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620664": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620665": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620668": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620669": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620670": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620672": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620674": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620675": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620676": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620682": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620683": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620684": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620685": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620686": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620690": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620692": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620693": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620696": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620698": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620699": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620702": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620703": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620704": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620705": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620706": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620707": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620708": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620709": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620710": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620711": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620712": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620713": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620714": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620715": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620716": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620717": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620718": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620719": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620721": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620722": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620723": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620724": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620725": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620726": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620727": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620728": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620729": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620730": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620731": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620732": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620735": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620736": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620737": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620738": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620739": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620740": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620741": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620742": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620743": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620744": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620747": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/620749": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/621049": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/621301": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/622027": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/624402": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/625929": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/627256": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/629977": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/631217": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/632066": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/634633": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/634682": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/637619": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/637854": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/639707": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/652662": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/652663": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/652664": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/652665": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/652667": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/652668": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/652669": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/652670": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tm.mania-exchange.com/replays/download/654157": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://tm.mania.exchange/recordgbx/665051": {
 "skip": true
 },
@@ -6630,6 +7978,66 @@
 "https://tmnf.exchange/recordgbx/10380831": {
 "bytes": 29398,
 "path": "files/replays/136b5d41b7a235fd.gbx"
+},
+"https://tmnf.exchange/recordgbx/10380854": {
+"bytes": 132999,
+"path": "files/replays/5393c479f15ccd56.gbx"
+},
+"https://tmnf.exchange/recordgbx/10393849": {
+"bytes": 41778,
+"path": "files/replays/9683f490dea08d34.gbx"
+},
+"https://tmnf.exchange/recordgbx/10397397": {
+"bytes": 30678,
+"path": "files/replays/18cd207cc0187e7a.gbx"
+},
+"https://tmnf.exchange/recordgbx/10407800": {
+"bytes": 9963,
+"path": "files/replays/d41faf258758b138.gbx"
+},
+"https://tmnf.exchange/recordgbx/10414970": {
+"bytes": 17437,
+"path": "files/replays/aa03862a305aa898.gbx"
+},
+"https://tmnf.exchange/recordgbx/10416837": {
+"bytes": 379389,
+"path": "files/replays/5230233b143af094.gbx"
+},
+"https://tmnf.exchange/recordgbx/10418738": {
+"bytes": 15965,
+"path": "files/replays/c3048aa941a48f2e.gbx"
+},
+"https://tmnf.exchange/recordgbx/10419582": {
+"bytes": 65263,
+"path": "files/replays/1adbe8edc20d6877.gbx"
+},
+"https://tmnf.exchange/recordgbx/10419704": {
+"bytes": 46558,
+"path": "files/replays/13b63dcf754daec0.gbx"
+},
+"https://tmnf.exchange/recordgbx/10429122": {
+"bytes": 31553,
+"path": "files/replays/f7cc69fcf79e985d.gbx"
+},
+"https://tmnf.exchange/recordgbx/10466196": {
+"bytes": 48259,
+"path": "files/replays/e8e4a5d439b340fc.gbx"
+},
+"https://tmnf.exchange/recordgbx/10476045": {
+"bytes": 12052,
+"path": "files/replays/97e30d59e667b212.gbx"
+},
+"https://tmnf.exchange/recordgbx/10486036": {
+"bytes": 62164,
+"path": "files/replays/ebd27ae07cc3411e.gbx"
+},
+"https://tmnf.exchange/recordgbx/10561134": {
+"bytes": 46505,
+"path": "files/replays/c1097b53c9e3163a.gbx"
+},
+"https://tmnf.exchange/recordgbx/10823404": {
+"bytes": 9489,
+"path": "files/replays/c455edbc6c36ce86.gbx"
 },
 "https://tmnf.exchange/recordgbx/10846916": {
 "bytes": 28503,
@@ -6654,6 +8062,10 @@
 "https://tmnf.exchange/recordgbx/11114752": {
 "bytes": 41875,
 "path": "files/replays/31f16b8ebb57c4c7.gbx"
+},
+"https://tmnf.exchange/recordgbx/11118199": {
+"bytes": 31955,
+"path": "files/replays/bf45b1fa2f1bd609.gbx"
 },
 "https://tmnf.exchange/recordgbx/11125818": {
 "bytes": 111974,
@@ -6730,6 +8142,10 @@
 "https://tmnf.exchange/recordgbx/11855777": {
 "bytes": 62202,
 "path": "files/replays/126c418b5ff44c54.gbx"
+},
+"https://tmnf.exchange/recordgbx/11858453": {
+"bytes": 53618,
+"path": "files/replays/b9179b312495b6d7.gbx"
 },
 "https://tmnf.exchange/recordgbx/11868295": {
 "bytes": 74355,
@@ -6894,6 +8310,10 @@
 "https://tmnf.exchange/recordgbx/12967450": {
 "bytes": 125119,
 "path": "files/replays/c1618ceeb28a2f2d.gbx"
+},
+"https://tmnf.exchange/recordgbx/13049018": {
+"bytes": 59690,
+"path": "files/replays/1b4b6986a6ecdc06.gbx"
 },
 "https://tmnf.exchange/recordgbx/13057497": {
 "failed": 1796429813,
@@ -7147,6 +8567,10 @@
 "bytes": 17286,
 "path": "files/replays/f6a2cad3f604e4e6.gbx"
 },
+"https://tmuf.exchange/recordgbx/4807145": {
+"bytes": 38498,
+"path": "files/replays/78a08cf8e47d5405.gbx"
+},
 "https://tmuf.exchange/recordgbx/4839621": {
 "bytes": 12266,
 "path": "files/replays/d5754cecf94d6658.gbx"
@@ -7207,6 +8631,10 @@
 "bytes": 33907,
 "path": "files/replays/7d7fbb5ea6eb24de.gbx"
 },
+"https://tmuf.exchange/recordgbx/5066496": {
+"bytes": 15464,
+"path": "files/replays/fbef2037ecd56a10.gbx"
+},
 "https://tmuf.exchange/recordgbx/5066529": {
 "bytes": 64954,
 "path": "files/replays/c8693d426948b082.gbx"
@@ -7230,6 +8658,10 @@
 "https://tmuf.exchange/recordgbx/5081146": {
 "bytes": 8777,
 "path": "files/replays/51e0c36b4c9b44b8.gbx"
+},
+"https://tmuf.exchange/recordgbx/5082653": {
+"bytes": 9224,
+"path": "files/replays/3c5bfa727a94f459.gbx"
 },
 "https://tmuf.exchange/recordgbx/5090570": {
 "bytes": 29192,
@@ -7342,6 +8774,10 @@
 "https://tmuf.exchange/recordgbx/5245655": {
 "bytes": 42598,
 "path": "files/replays/243c3d9708aa8edb.gbx"
+},
+"https://tmuf.exchange/recordgbx/5251214": {
+"bytes": 30150,
+"path": "files/replays/23cfa10c24c406c7.gbx"
 },
 "https://tmuf.exchange/recordgbx/5253172": {
 "bytes": 46276,
@@ -7515,6 +8951,10 @@
 "bytes": 39544,
 "path": "files/replays/6c8bca5c844621b2.gbx"
 },
+"https://tmuf.exchange/recordgbx/5426897": {
+"bytes": 52534,
+"path": "files/replays/e15c3053caba8038.gbx"
+},
 "https://tmuf.exchange/recordgbx/5445477": {
 "bytes": 44625,
 "path": "files/replays/d6f5207b6ebff074.gbx"
@@ -7563,9 +9003,17 @@
 "bytes": 32069,
 "path": "files/replays/9c9ba88680e7b213.gbx"
 },
+"https://tmuf.exchange/recordgbx/5567612": {
+"bytes": 36989,
+"path": "files/replays/d5afe96c12bb35a3.gbx"
+},
 "https://tmuf.exchange/recordgbx/5567614": {
 "bytes": 47470,
 "path": "files/replays/1c9e954c16b9bfe0.gbx"
+},
+"https://tmuf.exchange/recordgbx/5575374": {
+"bytes": 51242,
+"path": "files/replays/87e206e762c3374d.gbx"
 },
 "https://tmuf.exchange/recordgbx/5577517": {
 "bytes": 31821,
@@ -7647,9 +9095,17 @@
 "bytes": 38166,
 "path": "files/replays/3516c2307251ff81.gbx"
 },
+"https://tmuf.exchange/recordgbx/5693882": {
+"bytes": 29579,
+"path": "files/replays/a0be31b3016d96ff.gbx"
+},
 "https://tmuf.exchange/recordgbx/5707081": {
 "bytes": 38791,
 "path": "files/replays/0802b9ebd08c7020.gbx"
+},
+"https://tmuf.exchange/recordgbx/5719401": {
+"bytes": 37856,
+"path": "files/replays/71118157c9659420.gbx"
 },
 "https://tmuf.exchange/recordgbx/5719765": {
 "bytes": 28918,
@@ -7658,6 +9114,10 @@
 "https://tmuf.exchange/recordgbx/5739300": {
 "bytes": 36362,
 "path": "files/replays/89f0a3e44c93e10c.gbx"
+},
+"https://tmuf.exchange/recordgbx/5755284": {
+"bytes": 32119,
+"path": "files/replays/fbbd6cd4c3869dcc.gbx"
 },
 "https://tmuf.exchange/recordgbx/5770784": {
 "bytes": 19449,
@@ -7695,6 +9155,10 @@
 "bytes": 16574,
 "path": "files/replays/e607658e3510e27e.gbx"
 },
+"https://tmuf.exchange/recordgbx/5852657": {
+"bytes": 20393,
+"path": "files/replays/8b4ca7e6d11163f8.gbx"
+},
 "https://tmuf.exchange/recordgbx/5862323": {
 "bytes": 66293,
 "path": "files/replays/af056dcb63d48772.gbx"
@@ -7719,6 +9183,10 @@
 "bytes": 40586,
 "path": "files/replays/ddaa8167ba71d747.gbx"
 },
+"https://tmuf.exchange/recordgbx/5875324": {
+"bytes": 42200,
+"path": "files/replays/8811824e5a826f9e.gbx"
+},
 "https://tmuf.exchange/recordgbx/5875338": {
 "bytes": 44541,
 "path": "files/replays/8c902c55c9aaacb3.gbx"
@@ -7742,6 +9210,10 @@
 "https://tmuf.exchange/recordgbx/5895995": {
 "bytes": 19582,
 "path": "files/replays/98d91c51142eb6e6.gbx"
+},
+"https://tmuf.exchange/recordgbx/5899539": {
+"bytes": 19077,
+"path": "files/replays/ae30089a0f5375c4.gbx"
 },
 "https://tmuf.exchange/recordgbx/5910130": {
 "bytes": 17533,
@@ -7791,6 +9263,10 @@
 "bytes": 44219,
 "path": "files/replays/ee988b9456fdb2de.gbx"
 },
+"https://tmuf.exchange/recordgbx/5979329": {
+"bytes": 54306,
+"path": "files/replays/bd3a16e676fbbdca.gbx"
+},
 "https://tmuf.exchange/recordgbx/5979335": {
 "bytes": 54606,
 "path": "files/replays/e585f405c397ddce.gbx"
@@ -7814,6 +9290,10 @@
 "https://tmuf.exchange/recordgbx/5985440": {
 "bytes": 20249,
 "path": "files/replays/38f331cf84f9acda.gbx"
+},
+"https://tmuf.exchange/recordgbx/5987076": {
+"bytes": 34698,
+"path": "files/replays/649b8800e2cb7bcd.gbx"
 },
 "https://tmuf.exchange/recordgbx/5998515": {
 "bytes": 32444,
@@ -7858,6 +9338,18 @@
 "https://tmuf.exchange/recordgbx/6060396": {
 "bytes": 24480,
 "path": "files/replays/2a7a4861512b0df8.gbx"
+},
+"https://tmuf.exchange/recordgbx/6062421": {
+"bytes": 46541,
+"path": "files/replays/2af289a158bb847d.gbx"
+},
+"https://tmuf.exchange/recordgbx/6072139": {
+"bytes": 29481,
+"path": "files/replays/920015442de956d2.gbx"
+},
+"https://tmuf.exchange/recordgbx/6072148": {
+"bytes": 31880,
+"path": "files/replays/372e11a271e1bffd.gbx"
 },
 "https://tmuf.exchange/recordgbx/6073548": {
 "bytes": 29344,
@@ -7979,6 +9471,10 @@
 "bytes": 57966,
 "path": "files/replays/438d3b7f3f8064ea.gbx"
 },
+"https://tmuf.exchange/recordgbx/6302589": {
+"bytes": 27213,
+"path": "files/replays/8a4b32848410c45e.gbx"
+},
 "https://tmuf.exchange/recordgbx/6310234": {
 "bytes": 28473,
 "path": "files/replays/5643ba3f5e5b00fe.gbx"
@@ -8091,6 +9587,10 @@
 "bytes": 21312,
 "path": "files/replays/02a433102b83292a.gbx"
 },
+"https://tmuf.exchange/recordgbx/6375455": {
+"bytes": 10409,
+"path": "files/replays/a3fb7c8d030394a1.gbx"
+},
 "https://tmuf.exchange/recordgbx/6375720": {
 "bytes": 68185,
 "path": "files/replays/355af9ad0c07622a.gbx"
@@ -8110,6 +9610,10 @@
 "https://tmuf.exchange/recordgbx/6378913": {
 "bytes": 27553,
 "path": "files/replays/db6c02a256651c6d.gbx"
+},
+"https://tmuf.exchange/recordgbx/6379931": {
+"bytes": 16381,
+"path": "files/replays/6c796e989366b79b.gbx"
 },
 "https://tmuf.exchange/recordgbx/6381079": {
 "bytes": 9682,
@@ -8138,6 +9642,14 @@
 "https://tmuf.exchange/recordgbx/6384941": {
 "bytes": 59915,
 "path": "files/replays/52d5e394bee96cbc.gbx"
+},
+"https://tmuf.exchange/recordgbx/6385374": {
+"bytes": 23220,
+"path": "files/replays/9ed5b871bf958e8f.gbx"
+},
+"https://tmuf.exchange/recordgbx/6386203": {
+"bytes": 44095,
+"path": "files/replays/4e722dd234e48053.gbx"
 },
 "https://tmuf.exchange/recordgbx/6386571": {
 "bytes": 50435,
@@ -8182,6 +9694,10 @@
 "https://tmuf.exchange/recordgbx/6400161": {
 "bytes": 36451,
 "path": "files/replays/26e7684a65529c49.gbx"
+},
+"https://tmuf.exchange/recordgbx/6401313": {
+"bytes": 30304,
+"path": "files/replays/6aabc90a895f8e9f.gbx"
 },
 "https://tmuf.exchange/recordgbx/6401563": {
 "bytes": 31614,
@@ -8270,6 +9786,10 @@
 "https://tmuf.exchange/recordgbx/6418157": {
 "bytes": 50252,
 "path": "files/replays/71eb89aef3274434.gbx"
+},
+"https://tmuf.exchange/recordgbx/6418264": {
+"bytes": 68368,
+"path": "files/replays/1e6691b0f1daa08e.gbx"
 },
 "https://tmuf.exchange/recordgbx/6418329": {
 "bytes": 153576,
@@ -8382,6 +9902,10 @@
 "https://tmuf.exchange/recordgbx/6455509": {
 "bytes": 55701,
 "path": "files/replays/3a4e365801a3f09d.gbx"
+},
+"https://tmuf.exchange/recordgbx/6457085": {
+"bytes": 52987,
+"path": "files/replays/95c517246194b046.gbx"
 },
 "https://tmuf.exchange/recordgbx/6457252": {
 "bytes": 58898,
@@ -8819,6 +10343,10 @@
 "bytes": 61985,
 "path": "files/replays/fb4bcd4613e9cdc9.gbx"
 },
+"https://tmuf.exchange/recordgbx/6556473": {
+"bytes": 23609,
+"path": "files/replays/a9be80ef01e2020e.gbx"
+},
 "https://tmuf.exchange/recordgbx/6556760": {
 "bytes": 14170,
 "path": "files/replays/bb64aba5ce8d1d65.gbx"
@@ -8830,6 +10358,14 @@
 "https://tmuf.exchange/recordgbx/6556781": {
 "bytes": 69279,
 "path": "files/replays/ec39ca7ba5e3aa79.gbx"
+},
+"https://tmuf.exchange/recordgbx/6556789": {
+"bytes": 25699,
+"path": "files/replays/05e6e168c94f751f.gbx"
+},
+"https://tmuf.exchange/recordgbx/6557004": {
+"bytes": 8961,
+"path": "files/replays/5b8d5e388d9abef5.gbx"
 },
 "https://tmuf.exchange/recordgbx/6557182": {
 "bytes": 9854,
@@ -8975,6 +10511,14 @@
 "bytes": 99636,
 "path": "files/replays/da1a3a3ec334c945.gbx"
 },
+"https://tmuf.exchange/recordgbx/6588267": {
+"bytes": 23567,
+"path": "files/replays/a0254e9e4bd78f29.gbx"
+},
+"https://tmuf.exchange/recordgbx/6591950": {
+"bytes": 30076,
+"path": "files/replays/cae36a2b6694a9cb.gbx"
+},
 "https://tmuf.exchange/recordgbx/6595587": {
 "bytes": 22793,
 "path": "files/replays/1cf313790300977a.gbx"
@@ -9095,6 +10639,10 @@
 "bytes": 20202,
 "path": "files/replays/62d1c55ebe45c092.gbx"
 },
+"https://tmuf.exchange/recordgbx/6634485": {
+"bytes": 11092,
+"path": "files/replays/f6dc350638ac5781.gbx"
+},
 "https://tmuf.exchange/recordgbx/6634930": {
 "bytes": 67501,
 "path": "files/replays/19d043baf1be0eb2.gbx"
@@ -9190,6 +10738,10 @@
 "https://tmuf.exchange/recordgbx/6666908": {
 "bytes": 56491,
 "path": "files/replays/376dc9ecb229bd68.gbx"
+},
+"https://tmuf.exchange/recordgbx/6667602": {
+"bytes": 32853,
+"path": "files/replays/8e9bd224c1ad66a9.gbx"
 },
 "https://tmuf.exchange/recordgbx/6668447": {
 "bytes": 13197,
@@ -9539,6 +11091,10 @@
 "bytes": 16042,
 "path": "files/replays/8d6caae64a120595.gbx"
 },
+"https://tmuf.exchange/recordgbx/6800731": {
+"bytes": 22728,
+"path": "files/replays/f5c269cf8b0c132f.gbx"
+},
 "https://tmuf.exchange/recordgbx/6800797": {
 "bytes": 14156,
 "path": "files/replays/2013e204c9a02631.gbx"
@@ -9666,6 +11222,10 @@
 "https://tmuf.exchange/recordgbx/6841756": {
 "bytes": 61662,
 "path": "files/replays/80e5d9d1c8b34ebf.gbx"
+},
+"https://tmuf.exchange/recordgbx/6841881": {
+"bytes": 44184,
+"path": "files/replays/d6051c34cf1f0367.gbx"
 },
 "https://tmuf.exchange/recordgbx/6842594": {
 "bytes": 34374,
@@ -9847,6 +11407,10 @@
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
 },
+"https://tmuf.exchange/recordgbx/6875203": {
+"bytes": 77209,
+"path": "files/replays/23990e5b40485e58.gbx"
+},
 "https://tmuf.exchange/recordgbx/6875782": {
 "bytes": 37519,
 "path": "files/replays/7cfc470737b88a1f.gbx"
@@ -9865,6 +11429,22 @@
 },
 "https://tmuf.exchange/recordgbx/6885480": {
 "failed": 1796433225,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/6887842": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/6887844": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/6887845": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/6887846": {
+"failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
 },
 "https://tmuf.exchange/recordgbx/6890863": {
@@ -10027,6 +11607,10 @@
 "bytes": 71449,
 "path": "files/replays/b7737244d93092c5.gbx"
 },
+"https://tmuf.exchange/recordgbx/6909499": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
 "https://tmuf.exchange/recordgbx/6909863": {
 "bytes": 29601,
 "path": "files/replays/81b58b491f568c5c.gbx"
@@ -10070,6 +11654,10 @@
 "https://tmuf.exchange/recordgbx/6916307": {
 "bytes": 44884,
 "path": "files/replays/af33abace1c4679b.gbx"
+},
+"https://tmuf.exchange/recordgbx/6916470": {
+"bytes": 60022,
+"path": "files/replays/caf838235e1730bf.gbx"
 },
 "https://tmuf.exchange/recordgbx/6918148": {
 "bytes": 32881,
@@ -10154,6 +11742,10 @@
 "https://tmuf.exchange/recordgbx/6931882": {
 "bytes": 33812,
 "path": "files/replays/bc6844f6eb247ee9.gbx"
+},
+"https://tmuf.exchange/recordgbx/6931933": {
+"bytes": 36528,
+"path": "files/replays/1fdbf706250357b0.gbx"
 },
 "https://tmuf.exchange/recordgbx/6932568": {
 "bytes": 34972,
@@ -10395,6 +11987,10 @@
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
 },
+"https://tmuf.exchange/recordgbx/6956668": {
+"bytes": 53690,
+"path": "files/replays/3d8ed998a2589a4c.gbx"
+},
 "https://tmuf.exchange/recordgbx/6960656": {
 "bytes": 37541,
 "path": "files/replays/ec9c60f1d3ea0218.gbx"
@@ -10466,6 +12062,10 @@
 "https://tmuf.exchange/recordgbx/6985721": {
 "bytes": 30732,
 "path": "files/replays/82da112d9d3bf2ea.gbx"
+},
+"https://tmuf.exchange/recordgbx/6987435": {
+"bytes": 9671,
+"path": "files/replays/68cb8e91137c27f0.gbx"
 },
 "https://tmuf.exchange/recordgbx/6987437": {
 "bytes": 26804,
@@ -10619,6 +12219,10 @@
 "bytes": 56573,
 "path": "files/replays/6e9490faacb5134a.gbx"
 },
+"https://tmuf.exchange/recordgbx/7019575": {
+"bytes": 44388,
+"path": "files/replays/edc7a4281d949af8.gbx"
+},
 "https://tmuf.exchange/recordgbx/7019612": {
 "bytes": 45679,
 "path": "files/replays/6f368cfebee4e4cc.gbx"
@@ -10650,6 +12254,10 @@
 "https://tmuf.exchange/recordgbx/7048921": {
 "bytes": 56906,
 "path": "files/replays/99f80749b5f0b7a7.gbx"
+},
+"https://tmuf.exchange/recordgbx/7050528": {
+"bytes": 24724,
+"path": "files/replays/31154fbed4a335ef.gbx"
 },
 "https://tmuf.exchange/recordgbx/7050895": {
 "bytes": 16592,
@@ -10771,6 +12379,10 @@
 "bytes": 28590,
 "path": "files/replays/9d8e7083610695b8.gbx"
 },
+"https://tmuf.exchange/recordgbx/7069781": {
+"bytes": 42237,
+"path": "files/replays/e220f966efe6a4f5.gbx"
+},
 "https://tmuf.exchange/recordgbx/7070258": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
@@ -10799,6 +12411,10 @@
 "bytes": 9660,
 "path": "files/replays/f7a30740c52fca00.gbx"
 },
+"https://tmuf.exchange/recordgbx/7074556": {
+"bytes": 47028,
+"path": "files/replays/dc22b8f46f8694b2.gbx"
+},
 "https://tmuf.exchange/recordgbx/7091534": {
 "bytes": 38305,
 "path": "files/replays/73d0519a5b26da19.gbx"
@@ -10814,6 +12430,82 @@
 "https://tmuf.exchange/recordgbx/7150960": {
 "bytes": 40328,
 "path": "files/replays/53d4546c213b084b.gbx"
+},
+"https://tmuf.exchange/recordgbx/7154713": {
+"bytes": 54554,
+"path": "files/replays/fea6535a16f09413.gbx"
+},
+"https://tmuf.exchange/recordgbx/7154809": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/7154863": {
+"bytes": 56230,
+"path": "files/replays/78ef73ad41a7d017.gbx"
+},
+"https://tmuf.exchange/recordgbx/7155747": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/7156033": {
+"bytes": 11679,
+"path": "files/replays/aaf9100ee8a16943.gbx"
+},
+"https://tmuf.exchange/recordgbx/7157080": {
+"bytes": 60670,
+"path": "files/replays/2c60cc3de09c92e7.gbx"
+},
+"https://tmuf.exchange/recordgbx/7157646": {
+"bytes": 39202,
+"path": "files/replays/0cf0a4647e68e1ba.gbx"
+},
+"https://tmuf.exchange/recordgbx/7158178": {
+"bytes": 15076,
+"path": "files/replays/f130862e58f95d62.gbx"
+},
+"https://tmuf.exchange/recordgbx/7158488": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/7159596": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/7162001": {
+"bytes": 48907,
+"path": "files/replays/304d14d1f1bae794.gbx"
+},
+"https://tmuf.exchange/recordgbx/7163423": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/7163428": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/7166292": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/7166296": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/7166304": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/7166377": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/7166406": {
+"failed": 1796456490,
+"why": "HTTP Error 404: Not Found"
+},
+"https://tmuf.exchange/recordgbx/7199108": {
+"bytes": 51987,
+"path": "files/replays/0a97810dd3e3d183.gbx"
 },
 "https://tmuf.exchange/recordgbx/7203076": {
 "bytes": 28648,
