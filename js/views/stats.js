@@ -1,6 +1,6 @@
 import { fmtTotal, esc, fmtValue, pct, fmtNum, fmtDate } from '../format.js';
 import { summarise, perYear, topPairs, savedPct, playerFor, SORTS, beatenRuns, funFacts } from '../data.js';
-import { heading, bars, columns, href, people, recordsTable } from '../ui.js';
+import { heading, bars, columns, href, people, recordsTable, unbeaten } from '../ui.js';
 
 export function render(site, args, q) {
   const beaten = beatenRuns(site);
@@ -57,7 +57,7 @@ function facts(site, f) {
   return `<section>${heading('Fun facts')}
       <dl class="figures facts">${cards.map(([t, v, sub]) => `<div><dt>${t}</dt><dd>${v}</dd><dd class="sub">${sub}</dd></div>`).join('')}</dl></section>
     <div class="cols-2">
-      <section>${heading('Longest-standing TASes')}${list(f.oldest, (r) => fmtDate(r.tas.date))}</section>
+      <section>${heading('Longest-standing TASes', `<a class="more" href="${href.records({ sort: 'oldest' })}">All, longest unbeaten</a>`)}${list(f.oldest, (r) => `<span title="Set ${fmtDate(r.tas.date)}">${unbeaten(r.tas.date).replace(' unbeaten', '')}</span>`)}</section>
       <section>${heading('Closest calls', '<span class="aside">smallest % saved</span>')}${list(f.closest, (r) => pct(savedPct(r), 2))}</section>
     </div>`;
 }

@@ -11,11 +11,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1620'/%3E%3Cpath d='M5 13c3.5-3 7.5-3 11 0s7.5 3 11 0M5 20c3.5-3 7.5-3 11 0s7.5 3 11 0' fill='none' stroke='%235cd0d6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <!-- start the data download now, in parallel with the scripts (js/data.js picks it up) -->
 <script>window.siteData = fetch('data/site.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`Could not load the data (HTTP ${r.status}).`)))); window.siteData.catch(() => {});</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- fonts load without blocking the first paint (text shows in the fallback font for a moment) -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap"></noscript>
+<!-- fonts are served from this site; preload the two the first screen uses, the rest load as text needs them -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/ibm-plex-sans-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ibm-plex-sans-condensed-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/day.css">
 <script type="module" src="js/main.js"></script>

@@ -129,3 +129,14 @@ test('days unbeaten: label and Longest unbeaten sort', async () => {
   ];
   assert.deepEqual(filterRecords(recs, { sort: 'oldest' }).map((r) => r.name), ['d', 'a', 'b', 'c']);
 });
+
+test('records table: Date header sorts by days unbeaten, beaten runs carry no age', async () => {
+  const { recordsTable } = await import('../js/ui.js');
+  const site = { players: [], playersAll: [], envIcons: {} };
+  const html = recordsTable(site, [
+    { id: 'x', name: 'x', kind: 'time', cat: 'Standard', tas: { v: 1, by: [], date: '2020-01-01' } },
+    { id: 'y', name: 'y', kind: 'time', cat: 'Standard', beaten: true, tas: { v: 1, by: [], date: '2019-01-01' } },
+  ], { game: true });
+  assert.match(html, /data-sort="age"/);
+  assert.equal((html.match(/data-age=/g) || []).length, 1);
+});

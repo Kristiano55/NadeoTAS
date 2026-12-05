@@ -106,7 +106,7 @@ export function recordsTable(site, rows, opts = {}) {
   const body = rows.map((r) => {
     const p = savedPct(r);
     const cls = [r.tas ? '' : 'open', r.beaten ? 'beaten' : '', series(r) ? `ser ser-${series(r)}` : ''].join(' ').trim();
-    const keys = r.saved != null ? ` data-saved="${r.saved}" data-pct="${p}"` : '';
+    const keys = (r.saved != null ? ` data-saved="${r.saved}" data-pct="${p}"` : '') + (r.tas?.date && !r.beaten ? ` data-age="${daysSince(r.tas.date)}"` : '');
     return `<tr${cls ? ` class="${cls}"` : ''}${keys}>
       <td class="c-map">${seriesChip(series(r))}<a class="map-name" href="${href.map(r)}">${esc(r.name)}</a>${opts.game ? (r.cat !== 'Standard' || r.alt || r.env ? `<small>${[r.env && envIcon(site, r.env, true), r.alt ? 'Alternate run' : r.cat !== 'Standard' && esc(r.cat)].filter(Boolean).join(' · ')}</small>` : '') : `<small>${recordMeta(site, r)}</small>`}</td>
       <td class="c-num c-tas">${r.tas ? fmtValue(r.tas.v, r.kind) : '<span class="muted">No TAS yet</span>'}${tmtasAhead(r) ? '<span class="flag" title="TMTAS Exchange has a faster upload">TMTAS</span>' : ''}${r.isNew && !r.beaten ? '<span class="flag new" title="Changed since your last visit">New</span>' : ''}${r.beaten ? `<span class="flag beaten" title="${esc(r.histCat)} run, beaten since">Beaten</span>` : ''}</td>
@@ -117,8 +117,16 @@ export function recordsTable(site, rows, opts = {}) {
     </tr>`;
   }).join('');
   return `<div class="table-wrap"><table class="records">
-    <thead><tr><th scope="col">Map</th><th scope="col" class="c-num">TAS</th><th scope="col" class="c-num">RTA</th><th scope="col" class="c-num c-saved"${SORT_BY[opts.sorted] ? ' aria-sort="descending"' : ''}>vs RTA ${sortControl(opts)}</th><th scope="col">TAS by</th><th scope="col">Date</th></tr></thead>
+    <thead><tr><th scope="col">Map</th><th scope="col" class="c-num">TAS</th><th scope="col" class="c-num">RTA</th><th scope="col" class="c-num c-saved"${SORT_BY[opts.sorted] ? ' aria-sort="descending"' : ''}>vs RTA ${sortControl(opts)}</th><th scope="col">TAS by</th><th scope="col"${opts.sorted === 'oldest' ? ' aria-sort="ascending"' : ''}>Date ${ageControl(opts)}</th></tr></thead>
     <tbody>${body}</tbody></table></div>`;
+}
+
+/** "unbeaten" sort in the Date header: longest unbeaten first (a link on the Records page, a button elsewhere). */
+function ageControl(opts) {
+  const on = opts.sorted === 'oldest';
+  return `<span class="sorts">${opts.sortHref
+    ? `<a href="${opts.sortHref(on ? '' : 'oldest')}" aria-label="Sort by longest unbeaten"${on ? ' aria-current="true"' : ''}>unbeaten</a>`
+    : '<button type="button" data-sort="age" aria-label="Sort by longest unbeaten" aria-pressed="false">unbeaten</button>'}</span>`;
 }
 
 const original = new WeakMap();
@@ -130,8 +138,9 @@ export function wireSort(root) {
     const table = b.closest('table'), body = table.tBodies[0], th = b.closest('th');
     if (!original.has(body)) original.set(body, [...body.rows]);
     const on = b.getAttribute('aria-pressed') !== 'true';
-    th.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b && on)));
-    on ? th.setAttribute('aria-sort', 'descending') : th.removeAttribute('aria-sort');
+    table.querySelectorAll('th button[data-sort]').forEach((x) => x.setAttribute('aria-pressed', String(x === b && on)));
+    table.querySelectorAll('th[aria-sort]').forEach((x) => x.removeAttribute('aria-sort'));
+    if (on) th.setAttribute('aria-sort', b.dataset.sort === 'age' ? 'ascending' : 'descending'); // age: oldest date first
     const key = (tr) => (tr.dataset[b.dataset.sort] != null ? Number(tr.dataset[b.dataset.sort]) : -Infinity);
     body.append(...(on ? [...body.rows].sort((x, y) => key(y) - key(x)) : original.get(body)));
   });
