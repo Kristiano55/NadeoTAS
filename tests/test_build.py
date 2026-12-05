@@ -148,3 +148,13 @@ class Mirror(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Covers(unittest.TestCase):
+    def test_og_image_and_image_check(self):
+        import covers
+        self.assertEqual(covers.og_image(b'<meta property="og:image" content="https://tmnf.exchange/trackshow/1/image/1" />'),
+                         "https://tmnf.exchange/trackshow/1/image/1")
+        self.assertIsNone(covers.og_image(b"<html></html>"))
+        self.assertTrue(covers.is_image(b"\xff\xd8\xff\xe0rest"))
+        self.assertFalse(covers.is_image(b"<!doctype html>"))

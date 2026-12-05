@@ -318,10 +318,14 @@ def build():
 
     resources, milestones, maintainers = parse_main(read_csv("Main"), links.get("Main", {}))
     dates = [r["tas"]["date"] for r in records if r["tas"] and r["tas"]["date"]]
+    covers_file = RAW / "covers.json"
+    covers = json.loads(covers_file.read_text()) if covers_file.exists() else {}
     site = {
         "asOf": max(dates) if dates else None,
         "sheetUrl": f"https://docs.google.com/spreadsheets/d/{cfg['sheetId']}/edit",
-        "games": [{k: g[k] for k in ("id", "short", "name")} | {"groups": groups[g["id"]]} for g in cfg["games"]],
+        "games": [{k: g[k] for k in ("id", "short", "name")} | {"groups": groups[g["id"]]}
+                  | ({"cover": covers[g["id"]]} if (ROOT / covers.get(g["id"], {}).get("path", "-")).exists() else {})
+                  for g in cfg["games"]],
         "categoryDefs": defs,
         "resources": resources, "milestones": milestones, "maintainers": maintainers,
         "records": records,
