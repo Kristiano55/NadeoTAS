@@ -34,7 +34,13 @@ const LINK_LABELS = { video: 'Video', replay: 'Replay', inputs: 'Inputs', viewer
  * which GitHub Pages does, so our stored copy works for every mirrored replay; else the sheet's own viewer link. */
 export const viewerUrl = (links = {}) => (links.replayFile
   ? `https://3d.gbx.tools/view/replay?url=${encodeURIComponent(new URL(links.replayFile, globalThis.location?.href || 'https://example.invalid/').href)}`
-  : links.viewer || null);
+  : links.replayDead ? null // the sheet's viewer link points at the same file, which is gone
+    : links.viewer || null);
+
+/** Why a run with a replay link can't open in 3D (null when it can, or when it has no replay at all). */
+export const no3dReason = (links = {}) => (!links.replay || viewerUrl(links) ? null
+  : links.replayDead ? 'the replay file was removed from its host'
+    : 'the replay is not stored on this site, and its host does not allow direct loading');
 
 /** Links of a TAS (or RTA) entry. Stored inputs open in a panel with a Copy button (js/inputs.js);
  * stored replays download from this site; everything else links out. */

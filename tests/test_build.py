@@ -143,6 +143,12 @@ class Mirror(unittest.TestCase):
         self.assertFalse(mirror.looks_valid(b"<!DOCTYPE html><html>", "replay"))
         self.assertFalse(mirror.looks_valid(b"PK\x03\x04", "replay"))
         self.assertTrue(mirror.looks_valid(b"0 press up\n", "inputs"))
+        import io, zipfile
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w") as z:
+            z.writestr("A01.Replay.Gbx", b"GBX\x06\x00")
+        self.assertEqual(mirror.unzip_replay(b.getvalue()), b"GBX\x06\x00")
+        self.assertEqual(mirror.unzip_replay(b"GBX\x06"), b"GBX\x06")
         self.assertEqual(mirror.local_path("u", "replay")[:14], "files/replays/")
 
 

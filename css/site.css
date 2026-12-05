@@ -353,6 +353,8 @@ td.links a, td.links .link-btn { margin-right: var(--s3); }
 .v3d-note { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 36em; }
 .v3d-btns { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
 .v3d-btns .ext { font-size: 14px; }
+.v3d-btns .button:disabled { opacity: .45; pointer-events: none; text-decoration: line-through; }
+.v3d-why { margin: 0; font-size: 13px; color: var(--ink-3); }
 .v3d-dialog { width: min(1400px, 92vw); height: 88vh; max-width: none; max-height: none; padding: 0; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
   display: flex; flex-direction: column; box-shadow: 0 24px 80px rgb(0 0 0 / .5); }
 .v3d-dialog:not([open]) { display: none; }

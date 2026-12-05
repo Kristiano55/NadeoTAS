@@ -8,12 +8,14 @@ are remembered in data/raw/mirror.json and retried only after a week; dead links
 Run after scripts/sync.py:  python3 scripts/mirror.py
 """
 import hashlib
+import io
 import json
 import re
 import sys
 import time
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -63,6 +65,23 @@ def wanted(records):
     return out
 
 
+def unzip_replay(data):
+    """A replay shared as a .zip: the one .Gbx inside it (the 3D viewer and the game need the bare file)."""
+    if data[:2] != b"PK":
+        return data
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        gbx = [n for n in z.namelist() if n.lower().endswith(".gbx") and z.getinfo(n).file_size <= MAX_BYTES]
+        if len(gbx) != 1:
+            raise ValueError(f"zip with {len(gbx)} .gbx files")
+        return z.read(gbx[0])
+
+
+def why_invalid(data):
+    if data.lstrip()[:15].lower().startswith((b"<!doctype", b"<html")):
+        return "an HTML page, not the file (private, or a Drive warning page)"
+    return f"not a replay/inputs file (starts {data[:4]!r})"
+
+
 def looks_valid(data, kind):
     if not data or data.lstrip()[:15].lower().startswith((b"<!doctype", b"<html")):
         return False  # an HTML page (login, error, virus-scan notice) instead of the file
@@ -89,7 +108,8 @@ def main():
             continue
         if "404" in st.get("why", ""):
             continue  # dead link: never back; a replacement is a new URL in the sheet and gets fetched as new
-        if st.get("failed") and now - st["failed"] < RETRY_AFTER:
+        if st.get("failed") and now - st["failed"] < RETRY_AFTER and st.get("why") != "not a replay/inputs file":
+            # (that old, vague reason is retried once to find out what the file is; zips are now unpacked)
             continue
         src = source(url, kind)
         if not src:
@@ -102,8 +122,10 @@ def main():
     for url, kind, src in todo[:PER_RUN]:
         try:
             data = fetch(src)
+            if kind == "replay":
+                data = unzip_replay(data)
             if not looks_valid(data, kind):
-                raise ValueError("not a replay/inputs file")
+                raise ValueError(why_invalid(data))
             path = local_path(url, kind)
             (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
             (ROOT / path).write_bytes(data)

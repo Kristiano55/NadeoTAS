@@ -1,6 +1,6 @@
 import { esc, fmtValue, fmtTime, fmtDiff, fmtDate, pct } from '../format.js';
 import { savedPct, tmtasAhead } from '../data.js';
-import { heading, people, linkSet, ext, href, empty, gameName, series, seriesChip, SERIES, envIcon, viewerUrl } from '../ui.js';
+import { heading, people, linkSet, ext, href, empty, gameName, series, seriesChip, SERIES, envIcon, viewerUrl, no3dReason } from '../ui.js';
 
 const base = (name) => name.replace(/\s+\(.*\)$/, '').split(' - ')[0].replace(/ One Lap$/, '').trim();
 
@@ -20,13 +20,18 @@ function video(url) {
 
 /** The TAS (and RTA) replay in BigBang1112's 3D viewer, embedded on request; the viewer allows framing. */
 function viewer3d(r) {
-  const runs = [['TAS', r.tas], ['RTA', r.rta]].map(([l, e]) => [l, e && viewerUrl(e.links)]).filter(([, u]) => u);
+  const runs = [['TAS', r.tas], ['RTA', r.rta]].filter(([, e]) => e && (viewerUrl(e.links) || no3dReason(e.links)))
+    .map(([l, e]) => [l, viewerUrl(e.links), no3dReason(e.links)]);
   if (!runs.length) return '';
+  const ok = runs.filter(([, u]) => u);
   return `<figure class="video viewer3d"><div class="v3d-facade">
       <p class="v3d-title">Watch the replay in 3D</p>
       <p class="v3d-note">Plays the stored replay file in <a href="https://3d.gbx.tools/" target="_blank" rel="noopener noreferrer">3D Gbx Tools</a> by BigBang1112, with free camera and inputs.</p>
-      <p class="v3d-btns">${runs.map(([l, u]) => `<button type="button" class="button small${l === 'TAS' ? ' primary' : ''}" data-v3d="${esc(u)}" data-label="${l}">${l} replay</button>`).join('')}
-        ${ext(runs[0][1], 'Open full screen')}</p>
+      <p class="v3d-btns">${runs.map(([l, u, why]) => (u
+        ? `<button type="button" class="button small${l === ok[0][0] ? ' primary' : ''}" data-v3d="${esc(u)}" data-label="${l}">${l} replay</button>`
+        : `<button type="button" class="button small" disabled aria-describedby="no3d-${l}">${l} replay</button>`)).join('')}
+        ${ok.length ? ext(ok[0][1], 'Open full screen') : ''}</p>
+      ${runs.filter(([, u]) => !u).map(([l, , why]) => `<p class="v3d-why" id="no3d-${l}">${l} can’t be shown in 3D: ${esc(why)}.</p>`).join('')}
     </div></figure>`;
 }
 
