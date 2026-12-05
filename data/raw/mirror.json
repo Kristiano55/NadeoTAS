@@ -373,8 +373,8 @@
 "path": "files/replays/3fb0aedc3922d523.gbx"
 },
 "https://drive.google.com/file/d/13NwmHqmpQEyt1Pa1d3rA_9PCKI5Iu5Cn/view?usp=sharing": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/13SVmzOLDBU3Wo6ScW01aNMn5ttgGhlE2/view?usp=drive_link": {
 "failed": 1796433225,
@@ -525,8 +525,8 @@
 "path": "files/replays/b2b52019f0b9f4ce.gbx"
 },
 "https://drive.google.com/file/d/14iK5__fv7kSUwnxprHEWYh8MUXfJJMAa/view?usp=drive_link": {
-"failed": 1796429813,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/14uOQPLeuZgzKRDbYmf4j_g7t-vF5tJzT/view?usp=share_link": {
 "failed": 1796432136,
@@ -749,8 +749,8 @@
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/18MHm8ygzX56q8FXUMsyllNIaiV4keQg_/view?usp=drive_link": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/18UyYiExu6-AxkOThLUugapgYB7cRCBK-/view?usp=drive_link": {
 "bytes": 18712,
@@ -1285,16 +1285,16 @@
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1GKfPkKCOeIEYuNUgiCJMb3q-uKSG4t3K/view?usp=drive_link": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1GP_J9j4rH-XIef1rbvT_J0HTe1LTXYV_/view?usp=drive_link": {
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1GWUFgaySdZ4EMkrjp2c7McByRb30ZFbT/view?usp=sharing": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1GgX3Hu3gJw_jCaa3WErdVpuBpo9nywxt/view?usp=drive_link": {
 "bytes": 9875,
@@ -1309,8 +1309,8 @@
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1GiR2esiKv4Hbon9NmFf7of8jqnx3dULy/view?usp=sharing": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1Gk4cEEo7CShGTGpcdbP1-luMYszFiKRu/view?usp=drive_link": {
 "bytes": 18001,
@@ -1353,8 +1353,8 @@
 "path": "files/replays/a0154ca6b44009be.gbx"
 },
 "https://drive.google.com/file/d/1H4OyRpiD0xXjx0bg5jXE8inMhnRkh9Ie/view?usp=drive_link": {
-"failed": 1796429813,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1H52l8rvFUua4F4hmYSR_5_YkxtFdkXND/view?usp=drive_link": {
 "failed": 1796429813,
@@ -1481,8 +1481,8 @@
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1J2nq50sEkn15kXJ_eoOYFPEAPviQ4zcp/view?usp=drive_link": {
-"failed": 1796432136,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1J5Q-h7_860vQ7LNLMXXxnhbn2s0qEgbH/view?usp=drive_link": {
 "failed": 1796432136,
@@ -1761,8 +1761,8 @@
 "path": "files/replays/2f798255554b27c4.gbx"
 },
 "https://drive.google.com/file/d/1MoIjGFqAAj4_5bWRuB3hwr1iI1GHCsm3/view?usp=sharing": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1MpNfgBqhhXS4eS4q2HjOChr8NLHLiWLp/view?usp=drive_link": {
 "bytes": 31600,
@@ -1937,8 +1937,8 @@
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1PO8nhMFBjUyJj_m9GTMiUH0PN4obBe4O/view?usp=drive_link": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1PQyIGIOMZP1qHhvj8FlMV71aI5W0Ktan/view?usp=drive_link": {
 "failed": 1796432136,
@@ -1965,8 +1965,8 @@
 "path": "files/replays/77df90c5f6c8e3c8.gbx"
 },
 "https://drive.google.com/file/d/1PrBUIfCh9yrTIRdasjSNaFO9T6SLnP8V/view?usp=drive_link": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1PrOyZ6rW8G8W19kZOhJaGTPmOEa7_xzJ/view?usp=drive_link": {
 "failed": 1796432136,
@@ -1989,8 +1989,8 @@
 "path": "files/replays/b304e8d0941b89fc.gbx"
 },
 "https://drive.google.com/file/d/1QRiT4ocpE3-HY91RVaddYyJLXhZccnFC/view?usp=drive_link": {
-"failed": 1796432136,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1QWSTgUW_xZHlJlDnn56Nshrd7qa2cnrS/view?usp=drive_link": {
 "bytes": 31820,
@@ -2453,8 +2453,8 @@
 "path": "files/replays/62e0309538f22e22.gbx"
 },
 "https://drive.google.com/file/d/1Y2KO3RwcTxLN1yZmyUWG41UGCrBSuf8y/view?usp=drive_link": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1Y3cXbzxBlto7nl3Wg9-lVIgZ7cBp48ss/view?usp=drive_link": {
 "bytes": 13320,
@@ -2513,8 +2513,8 @@
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1YYoxsQfuE7L5oCWAv4FO-KPd0iVijeJK/view?usp=sharing": {
-"failed": 1796429813,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1YZDLEQN2DONQm-BCW3V6E_2aRLw00OVD/view?usp=drive_link": {
 "failed": 1796433225,
@@ -3009,8 +3009,8 @@
 "path": "files/replays/dd533a54dc20fc67.gbx"
 },
 "https://drive.google.com/file/d/1e4lUHS3MkMh0f5CrOEX1KE9-djvxsXUC/view?usp=sharing": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1e81Mo-S1EWPUBUmu1t6ZEW1Hc-ooXjf-/view?usp=drive_link": {
 "bytes": 47877,
@@ -3377,8 +3377,8 @@
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1iwb3Hi2nISfOxBTNDA8ogRUtdw7Gjxln/view?usp=sharing": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1j1Xq1dPPJc_o5M41m-ajuwEMeCAtUDBf/view?usp=drive_link": {
 "failed": 1796433225,
@@ -3517,8 +3517,8 @@
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1kc7RL_yGcup5uOcXh5MEvyNIhuBPAQT7/view?usp=drive_link": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1keMQaNH9wnt4MY8JfWDKQVFvLhpA6Utw/view?usp=drive_link": {
 "bytes": 18415,
@@ -3689,8 +3689,8 @@
 "path": "files/replays/e9a2c64dcb18712a.gbx"
 },
 "https://drive.google.com/file/d/1meF86XzyysC60dRmJmhNRFYlFzJKvnzp/view?usp=sharing": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1mhwX4DPhVpjUYbsurpyMRdXUpPMoAEF4/view?usp=drive_link": {
 "bytes": 35006,
@@ -4201,8 +4201,8 @@
 "path": "files/replays/219ea6706e0e3f05.gbx"
 },
 "https://drive.google.com/file/d/1tyBkNboudZ6mGFmpsDTyEoFZ0NKdrptP/view?usp=sharing": {
-"failed": 1796433225,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1u0aYHr3KIY80Uj8UE8EfCFUR88L4GzF4/view?usp=drive_link": {
 "bytes": 27631,
@@ -4229,8 +4229,8 @@
 "why": "HTTP Error 404: Not Found"
 },
 "https://drive.google.com/file/d/1uWqBJnakg8q6qwpm_e96hEBYl-4u2zDi/view?usp=drive_link": {
-"failed": 1796432136,
-"why": "not a replay/inputs file"
+"failed": 1796492698,
+"why": "an HTML page, not the file (private, or a Drive warning page)"
 },
 "https://drive.google.com/file/d/1uX8sCuUYmP8izJN7E5N9T7ps6ui02xKc/view?usp=drive_link": {
 "failed": 1796432136,
