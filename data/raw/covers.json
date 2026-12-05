@@ -10,7 +10,8 @@
   "Desert": "img/env/desert.svg",
   "Island": "img/env/island.svg",
   "Rally": "img/env/rally.svg",
-  "Snow": "img/env/snow.svg"
+  "Snow": "img/env/snow.svg",
+  "Stadium": "img/env/stadium.svg"
  },
  "envMissing": [
   "Canyon",
