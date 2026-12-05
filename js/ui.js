@@ -29,13 +29,14 @@ export function people(site, names) {
 
 const LINK_LABELS = { video: 'Video', replay: 'Replay', inputs: 'Inputs', viewer: '3D' };
 
-/** External links of a TAS (or RTA) entry. Replays and inputs come from this site's own copy when it has one. */
-export const linkSet = (links = {}) =>
+/** Links of a TAS (or RTA) entry. Stored inputs open in a panel with a Copy button (js/inputs.js);
+ * stored replays download from this site; everything else links out. */
+export const linkSet = (links = {}, label = '') =>
   Object.entries(LINK_LABELS).filter(([k]) => links[k]).map(([k, l]) => {
     const own = links[`${k}File`];
-    return own
-      ? `<a class="own" href="${esc(own)}"${k === 'replay' ? ' download' : ''} title="Stored copy. Original: ${esc(links[k])}">${l}</a>`
-      : ext(links[k], l);
+    if (own && k === 'inputs') return `<button type="button" class="link-btn" data-inputs="${esc(own)}" data-label="${esc(label)}" aria-expanded="false">${l}</button>`;
+    if (own) return `<a class="own" href="${esc(own)}" download title="Stored copy. Original: ${esc(links[k])}">${l}</a>`;
+    return ext(links[k], l);
   }).join('');
 
 export const gameName = (site, id) => esc(site.gameById.get(id)?.short || id);

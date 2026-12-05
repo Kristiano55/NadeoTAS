@@ -190,7 +190,7 @@ a.own[download]::after { content: "↓"; font-size: .8em; margin-left: 2px; colo
 .links { display: flex; flex-wrap: wrap; gap: var(--s4); font-size: 14px; margin: var(--s3) 0 0; }
 .side + .gap + .side .links { justify-content: flex-end; }
 td.links { display: table-cell; margin: 0; }
-td.links a { margin-right: var(--s3); }
+td.links a, td.links .link-btn { margin-right: var(--s3); }
 .gap { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: var(--s5) var(--s6); border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--sea-wash); text-align: center; }
 .gap-v { font-size: 22px; font-weight: 500; }
 .gap-p { font-size: 13px; color: var(--ink-2); max-width: 9em; }
@@ -212,6 +212,25 @@ td.links a { margin-right: var(--s3); }
 .chart text.best { fill: var(--accent); font-weight: 500; }
 .chart .axis { stroke: var(--line-strong); }
 figcaption { font-size: 13px; color: var(--ink-3); margin-top: var(--s2); }
+
+/* Inputs panel */
+.link-btn { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.link-btn:hover, .link-btn[aria-expanded="true"] { color: var(--accent); text-decoration-color: currentColor; }
+.link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.link-btn::after { content: "▾"; font-size: .75em; margin-left: 3px; color: var(--ink-3); }
+.link-btn[aria-expanded="true"]::after { content: "▴"; }
+.inputs-slot:not(:empty) { margin-top: var(--s4); }
+tr.inputs-row td { padding: 0 0 var(--s4); }
+tr.inputs-row:hover { background: none; }
+.inputs-panel { border: 1px solid var(--line-strong); background: var(--field); }
+.inputs-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+.inputs-bar > span:last-child { display: flex; gap: var(--s2); }
+.inputs-panel pre { margin: 0; padding: var(--s3); max-height: 320px; overflow: auto; font: 12px/1.55 var(--mono); color: var(--ink); white-space: pre; }
+.inputs-msg { font-size: 14px; color: var(--ink-2); }
+.button.small { padding: 4px 12px; font-size: 13px; }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 500; }
+.button.primary:hover { background: var(--ink); border-color: var(--ink); }
+button.button { font: inherit; cursor: pointer; background: none; color: inherit; }
 
 /* Game page groups */
 .group-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); border-bottom: 1px solid var(--line-strong); padding-bottom: var(--s2); margin: var(--s7) 0 var(--s2); }

@@ -24,7 +24,7 @@ FILES = ROOT / "files"
 STATE = ROOT / "data" / "raw" / "mirror.json"
 UA = "NadeoTAS-site/1.0 (github.com/Kristiano55/NadeoTAS-Test)"
 MAX_BYTES = 8 * 1024 * 1024
-PER_RUN = 300  # downloads per run; the backlog drains over a few runs, new TASes are always a handful
+PER_RUN = 800  # downloads per run (~10 min); the backlog drains in a few runs, after that only new TASes
 RETRY_AFTER = 7 * 86400
 
 

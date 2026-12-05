@@ -1,6 +1,7 @@
 // Entry point: loads the data once, then renders the view named by the URL hash.
 import { load } from './data.js';
 import { esc, fmtDate } from './format.js';
+import { wire as wireInputs } from './inputs.js';
 import * as home from './views/home.js';
 import * as records from './views/records.js';
 import * as map from './views/map.js';
@@ -17,6 +18,7 @@ const ROUTES = {
 };
 
 const view = document.getElementById('view');
+wireInputs(view);
 let site;
 
 function parse() {

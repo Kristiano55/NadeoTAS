@@ -23,7 +23,7 @@ function ledger(site, r) {
     <p class="side-label">${label}</p>
     ${e ? `<p class="side-value">${fmtValue(e.v, r.kind)}</p>
       <p class="side-by">${who}</p><p class="side-date">${fmtDate(e.date)}</p>
-      <p class="links">${linkSet(e.links)}</p>` : `<p class="side-value muted">–</p><p class="side-by muted">${label === 'TAS' ? 'No TAS yet' : 'No RTA record listed'}</p>`}
+      <p class="links">${linkSet(e.links, `${r.name} ${fmtValue(e.v, r.kind)} ${label}`)}</p>` : `<p class="side-value muted">–</p><p class="side-by muted">${label === 'TAS' ? 'No TAS yet' : 'No RTA record listed'}</p>`}
   </div>`;
   const p = savedPct(r);
   return `<div class="ledger">
@@ -78,7 +78,7 @@ function history(site, r) {
   return `<section>${heading('Progression', `<span class="aside">${r.history.length} runs in the sheet’s history, fastest first per category</span>`)}
     ${progressionChart(r.history)}
     <div class="table-wrap"><table class="plain hist"><thead><tr><th scope="col">Date</th><th scope="col" class="c-num">Time</th><th scope="col">Category</th><th scope="col">By</th><th scope="col">Links</th></tr></thead>
-    <tbody>${r.history.map((h) => `<tr><td>${fmtDate(h.date)}</td><td class="c-num">${fmtTime(h.v)}</td><td>${esc(h.cat)}</td><td>${people(site, h.by)}</td><td class="links">${linkSet(h.links)}</td></tr>`).join('')}</tbody></table></div></section>`;
+    <tbody>${r.history.map((h) => `<tr><td>${fmtDate(h.date)}</td><td class="c-num">${fmtTime(h.v)}</td><td>${esc(h.cat)}</td><td>${people(site, h.by)}</td><td class="links">${linkSet(h.links, `${r.name} ${fmtTime(h.v)} ${h.cat}`)}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 
 function related(site, r) {
