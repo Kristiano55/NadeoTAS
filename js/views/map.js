@@ -131,13 +131,29 @@ export function render(site, args) {
 export function mount(el) {
   el.querySelector('.viewer3d')?.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-v3d]');
-    if (!b) return;
-    e.currentTarget.innerHTML = `<iframe src="${esc(b.dataset.v3d)}" title="${esc(b.dataset.label)} replay in 3D" allow="fullscreen; gamepad" allowfullscreen></iframe>`;
+    if (b) open3d(b.dataset.v3d, `${b.dataset.label} replay in 3D`);
   });
   el.querySelector('.video-facade')?.addEventListener('click', (e) => {
     const id = e.currentTarget.dataset.yt;
     e.currentTarget.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1" title="TAS video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   });
+}
+
+/** The 3D viewer in a large pop-up (most of the screen, page still visible around it). Esc, the close button
+ * or a click outside closes it; the viewer is removed on close so it stops playing. */
+function open3d(src, title) {
+  const d = document.createElement('dialog');
+  d.className = 'v3d-dialog';
+  d.setAttribute('aria-label', title);
+  d.innerHTML = `<div class="v3d-bar"><p>${esc(title)}</p>
+      <a class="ext" href="${esc(src)}" target="_blank" rel="noopener noreferrer">Open in a new tab</a>
+      <button type="button" class="button small" data-close>Close</button></div>
+    <iframe src="${esc(src)}" title="${esc(title)}" allow="fullscreen; gamepad" allowfullscreen></iframe>`;
+  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  d.addEventListener('close', () => d.remove());
+  document.body.append(d);
+  d.showModal();
+  d.querySelector('[data-close]').focus();
 }
 
 /** Map pages need their game's links and category times (see loadDetails). */

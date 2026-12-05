@@ -30,23 +30,23 @@
 /* Daytime beach theme (header button, remembered): same components, sand and sea tokens */
 :root[data-theme=day] {
   color-scheme: light;
-  --bg: #f3efe6;
-  --bg-2: #ebe4d4;
-  --field: #fffdf8;
-  --ink: #10283a;
-  --ink-2: #3b5466;
-  --ink-3: #566b7a;
-  --line: #d9d1bf;
-  --line-strong: #b3a98f;
-  --sea: #1f8f9a;
-  --sea-wash: rgb(31 143 154 / .1);
-  --accent: #0b6f79;
-  --accent-2: #2f7f6c;
-  --panel: #fbf8f1;
-  --hi: rgb(255 255 255 / .7);
-  --veil: 243 239 230;
-  --glass: 247 244 236;
-  --band: 236 230 216;
+  --bg: #dfdbd0;
+  --bg-2: #d5d0c2;
+  --field: #ebe7dd;
+  --ink: #11283a;
+  --ink-2: #33495a;
+  --ink-3: #4c6070;
+  --line: #c6bfac;
+  --line-strong: #a39a82;
+  --sea: #1f8590;
+  --sea-wash: rgb(31 133 144 / .12);
+  --accent: #0a6670;
+  --accent-2: #2b7464;
+  --panel: #e8e4da;
+  --hi: rgb(255 255 255 / .45);
+  --veil: 223 219 208;
+  --glass: 228 224 214;
+  --band: 214 208 194;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -80,6 +80,7 @@ main { outline: none; min-height: 60vh; padding-bottom: var(--s8); }
 @media (max-width: 960px) { .scenery::after { background: rgb(var(--veil) / .62); } }
 :root[data-theme=day] .scenery { background-image: url(../img/scenery-day.svg); }
 :root[data-theme=day] .scenery::after { opacity: .9; }
+:root[data-theme=day] .petals { display: none; } /* the daytime scene is sea only, no sakura */
 /* map header picture: full strength on sand; the white series chip needs an edge */
 :root[data-theme=day] .head-cover { opacity: .9; }
 :root[data-theme=day] .chip { box-shadow: inset 0 0 0 1px rgb(16 40 58 / .35); }
@@ -355,6 +356,15 @@ td.links a, td.links .link-btn { margin-right: var(--s3); }
 .v3d-note { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 36em; }
 .v3d-btns { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
 .v3d-btns .ext { font-size: 14px; }
+.v3d-dialog { width: min(1400px, 92vw); height: 88vh; max-width: none; max-height: none; padding: 0; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
+  display: flex; flex-direction: column; box-shadow: 0 24px 80px rgb(0 0 0 / .5); }
+.v3d-dialog:not([open]) { display: none; }
+.v3d-dialog::backdrop { background: rgb(4 10 16 / .72); backdrop-filter: blur(3px); }
+.v3d-bar { display: flex; align-items: center; gap: var(--s4); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-bottom: 1px solid var(--line); }
+.v3d-bar p { margin: 0 auto 0 0; font: 600 16px var(--display); }
+.v3d-bar .ext { font-size: 14px; }
+.v3d-dialog iframe { flex: 1; width: 100%; border: 0; display: block; background: #000; }
+@media (max-width: 640px) { .v3d-dialog { width: 96vw; height: 86vh; } .v3d-bar .ext { display: none; } }
 .tmtas { margin-top: var(--s5); padding: var(--s4) var(--s5); border: 1px solid var(--line); background: var(--panel); font-size: 15px; display: flex; justify-content: space-between; gap: var(--s5); align-items: baseline; }
 .tmtas p { margin: 0; }
 .tmtas.ahead { border-left: 3px solid var(--accent); }

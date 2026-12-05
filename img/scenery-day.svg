@@ -1,42 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
-  <!-- Daytime beach in the same woodblock manner as the night scene: sun, banded clouds, seigaiha sea, sand, cherry branches. Drawn for this site. -->
+  <!-- Daytime beach in the same woodblock manner as the night scene: sun, banded clouds, seigaiha sea, sand. Drawn for this site. -->
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#bfe1ec"/><stop offset=".55" stop-color="#e3f1f2"/><stop offset=".74" stop-color="#f6efe0"/><stop offset="1" stop-color="#f3e6cc"/>
+      <stop offset="0" stop-color="#9fc3cc"/><stop offset=".55" stop-color="#c4d9da"/><stop offset=".74" stop-color="#d8d3c3"/><stop offset="1" stop-color="#d6cba9"/>
     </linearGradient>
     <radialGradient id="halo" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".45" stop-color="#fff2cf" stop-opacity=".35"/><stop offset="1" stop-color="#fff2cf" stop-opacity="0"/>
+      <stop offset="0" stop-color="#f3e6c4" stop-opacity=".9"/><stop offset=".45" stop-color="#fff2cf" stop-opacity=".35"/><stop offset="1" stop-color="#fff2cf" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4fb3bd"/><stop offset="1" stop-color="#7fd0cf"/>
+      <stop offset="0" stop-color="#3d9aa3"/><stop offset="1" stop-color="#62b0ae"/>
     </linearGradient>
     <pattern id="seigaiha" width="48" height="24" patternUnits="userSpaceOnUse">
-      <g fill="#5dbcc4" stroke="#e8f7f5" stroke-width="1.3" stroke-opacity=".7">
+      <g fill="#4aa2aa" stroke="#d3e7e3" stroke-width="1.3" stroke-opacity=".7">
         <g transform="translate(0 12)"><circle r="23"/><circle r="17"/><circle r="11"/><circle r="5"/></g>
         <g transform="translate(48 12)"><circle r="23"/><circle r="17"/><circle r="11"/><circle r="5"/></g>
         <g transform="translate(24 24)"><circle r="23"/><circle r="17"/><circle r="11"/><circle r="5"/></g>
       </g>
     </pattern>
-    <g id="bloom">
-      <g fill="#f2a7c3"><ellipse cx="0" cy="-7" rx="4.6" ry="6.6"/><ellipse cx="0" cy="-7" rx="4.6" ry="6.6" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.6" ry="6.6" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.6" ry="6.6" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.6" ry="6.6" transform="rotate(288)"/></g>
-      <circle r="2.6" fill="#c2507a"/>
-    </g>
-    <g id="bloom2">
-      <g fill="#f7c4d6"><ellipse cx="0" cy="-5" rx="3.4" ry="5"/><ellipse cx="0" cy="-5" rx="3.4" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-5" rx="3.4" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-5" rx="3.4" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-5" rx="3.4" ry="5" transform="rotate(288)"/></g>
-      <circle r="1.8" fill="#d0628a"/>
-    </g>
-    <g id="bud"><ellipse rx="3" ry="4.4" fill="#e27fa3"/></g>
   </defs>
 
   <rect width="1600" height="1000" fill="url(#sky)"/>
 
   <!-- sun -->
   <circle cx="1210" cy="230" r="260" fill="url(#halo)"/>
-  <circle cx="1210" cy="230" r="70" fill="#f7c86a"/>
-  <circle cx="1210" cy="230" r="70" fill="none" stroke="#e9a94a" stroke-width="2"/>
+  <circle cx="1210" cy="230" r="70" fill="#e8c27a"/>
+  <circle cx="1210" cy="230" r="70" fill="none" stroke="#d29e52" stroke-width="2"/>
 
   <!-- banded clouds (kumo) with curled ends -->
-  <g fill="#fbfaf5" stroke="#9cc6cf" stroke-width="1.6" stroke-linejoin="round">
+  <g fill="#eceae2" stroke="#86afb8" stroke-width="1.6" stroke-linejoin="round">
     <path d="M880 300 h330 a22 22 0 0 0 0 -44 h-60 a26 26 0 0 0 -50 -8 h-160 a20 20 0 0 0 -2 40 h-58 a6 6 0 0 0 0 12z"/>
     <path d="M1080 352 h300 a18 18 0 0 0 0 -36 h-90 a22 22 0 0 0 -42 -4 h-168 a20 20 0 0 0 0 40z" opacity=".95"/>
     <path d="M90 470 h360 a20 20 0 0 0 0 -40 h-80 a26 26 0 0 0 -48 -10 h-120 a22 22 0 0 0 -30 32 h-82 a9 9 0 0 0 0 18z" opacity=".9"/>
@@ -44,46 +35,26 @@
   </g>
 
   <!-- distant island and a sail -->
-  <path d="M250 700 C320 660 380 610 450 584 C480 574 500 576 520 586 C580 616 640 660 760 700z" fill="#8fbfb4"/>
-  <path d="M1020 690 v-46 l30 40z M1018 692 h40 l-6 8 h-30z" fill="#fbfaf5" stroke="#5f8f98" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M250 700 C320 660 380 610 450 584 C480 574 500 576 520 586 C580 616 640 660 760 700z" fill="#7fa9a0"/>
+  <path d="M1020 690 v-46 l30 40z M1018 692 h40 l-6 8 h-30z" fill="#eceae2" stroke="#5f8f98" stroke-width="1.4" stroke-linejoin="round"/>
 
   <!-- sea: seigaiha field and layered swells -->
   <rect x="0" y="700" width="1600" height="180" fill="url(#sea)"/>
   <rect x="0" y="700" width="1600" height="180" fill="url(#seigaiha)" opacity=".55"/>
   <rect x="0" y="698" width="1600" height="3" fill="#2a8f9a" opacity=".5"/>
-  <path d="M1150 720 h120 M1180 736 h70 M1195 752 h40" stroke="#fffbe9" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/>
-  <path d="M0 790 C120 760 220 770 330 792 S560 822 700 788 S960 748 1120 782 S1420 820 1600 776 V900 H0z" fill="#3aa3ad" opacity=".55"/>
-  <path d="M0 790 C120 760 220 770 330 792 S560 822 700 788 S960 748 1120 782 S1420 820 1600 776" fill="none" stroke="#f4fbf8" stroke-width="2.5" opacity=".9"/>
+  <path d="M1150 720 h120 M1180 736 h70 M1195 752 h40" stroke="#ece6cf" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/>
+  <path d="M0 790 C120 760 220 770 330 792 S560 822 700 788 S960 748 1120 782 S1420 820 1600 776 V900 H0z" fill="#2f8d96" opacity=".55"/>
+  <path d="M0 790 C120 760 220 770 330 792 S560 822 700 788 S960 748 1120 782 S1420 820 1600 776" fill="none" stroke="#e1ece8" stroke-width="2.5" opacity=".9"/>
 
   <!-- beach: wet sand, foam lace, dry sand -->
-  <path d="M0 850 C200 828 420 840 640 858 S1080 880 1300 858 S1500 840 1600 846 V1000 H0z" fill="#e7d3ad"/>
-  <path d="M0 850 C200 828 420 840 640 858 S1080 880 1300 858 S1500 840 1600 846" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
-  <path d="M0 862 C200 842 420 852 640 870 S1080 892 1300 870 S1500 852 1600 858" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>
-  <path d="M0 900 C260 884 520 900 800 916 S1300 920 1600 896 V1000 H0z" fill="#f1e2c2"/>
-  <g fill="#d9c196"><circle cx="420" cy="940" r="3"/><circle cx="436" cy="948" r="2"/><circle cx="980" cy="958" r="3"/><circle cx="1240" cy="936" r="2.4"/></g>
+  <path d="M0 850 C200 828 420 840 640 858 S1080 880 1300 858 S1500 840 1600 846 V1000 H0z" fill="#d3be96"/>
+  <path d="M0 850 C200 828 420 840 640 858 S1080 880 1300 858 S1500 840 1600 846" fill="none" stroke="#eef1ec" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  <path d="M0 862 C200 842 420 852 640 870 S1080 892 1300 870 S1500 852 1600 858" fill="none" stroke="#eef1ec" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>
+  <path d="M0 900 C260 884 520 900 800 916 S1300 920 1600 896 V1000 H0z" fill="#dccaa6"/>
+  <g fill="#c4ab80"><circle cx="420" cy="940" r="3"/><circle cx="436" cy="948" r="2"/><circle cx="980" cy="958" r="3"/><circle cx="1240" cy="936" r="2.4"/></g>
   <!-- shells -->
-  <g fill="#f6d9d6" stroke="#cfa09a" stroke-width="1.2">
+  <g fill="#e6c8c2" stroke="#cfa09a" stroke-width="1.2">
     <path d="M560 952 c0 -14 22 -14 22 0 z"/><path d="M1320 962 c0 -12 18 -12 18 0 z"/>
   </g>
 
-  <!-- cherry branch, top left -->
-  <g transform="translate(0 -24) scale(.72)">
-    <path d="M-20 60 C80 70 150 110 230 120 S360 150 430 210 M150 100 C180 60 220 40 270 36 M300 140 C330 180 340 220 330 260 M230 120 C250 150 250 175 240 200"
-      fill="none" stroke="#5a3a40" stroke-width="11" stroke-linecap="round"/>
-    <path d="M-20 60 C80 70 150 110 230 120 S360 150 430 210" fill="none" stroke="#7a5560" stroke-width="3" stroke-linecap="round" transform="translate(0 -3)"/>
-    <use href="#bloom" x="268" y="34"/><use href="#bloom2" x="246" y="50"/><use href="#bloom" x="200" y="104"/>
-    <use href="#bloom" x="330" y="262"/><use href="#bloom2" x="312" y="232"/><use href="#bloom" x="345" y="178"/>
-    <use href="#bloom" x="428" y="210"/><use href="#bloom2" x="402" y="188"/><use href="#bloom" x="240" y="202"/>
-    <use href="#bloom2" x="118" y="86"/><use href="#bloom" x="62" y="72"/><use href="#bloom2" x="380" y="230"/>
-    <use href="#bloom" transform="translate(62 63) rotate(9)"/><use href="#bloom" transform="translate(84 61) rotate(64)"/><use href="#bud" transform="translate(57 61) rotate(8)"/><use href="#bloom" transform="translate(59 76) rotate(72)"/><use href="#bloom" transform="translate(53 65) rotate(50)"/><use href="#bloom" transform="translate(140 91) rotate(37)"/><use href="#bloom2" transform="translate(156 101) rotate(71)"/><use href="#bloom" transform="translate(174 90) rotate(47)"/><use href="#bloom" transform="translate(142 107) rotate(26)"/><use href="#bloom2" transform="translate(160 101) rotate(59)"/><use href="#bloom2" transform="translate(224 117) rotate(31)"/><use href="#bloom" transform="translate(233 124) rotate(10)"/><use href="#bloom2" transform="translate(223 119) rotate(57)"/><use href="#bloom" transform="translate(211 133) rotate(65)"/><use href="#bloom" transform="translate(216 126) rotate(62)"/><use href="#bloom" transform="translate(277 54) rotate(71)"/><use href="#bloom2" transform="translate(283 52) rotate(43)"/><use href="#bud" transform="translate(289 43) rotate(8)"/><use href="#bud" transform="translate(295 54) rotate(8)"/><use href="#bud" transform="translate(261 46) rotate(36)"/><use href="#bloom2" transform="translate(340 162) rotate(2)"/><use href="#bloom" transform="translate(349 146) rotate(63)"/><use href="#bloom" transform="translate(311 158) rotate(31)"/><use href="#bud" transform="translate(326 163) rotate(10)"/><use href="#bloom2" transform="translate(315 147) rotate(17)"/><use href="#bloom2" transform="translate(394 201) rotate(53)"/><use href="#bud" transform="translate(401 196) rotate(29)"/><use href="#bloom" transform="translate(365 180) rotate(29)"/><use href="#bloom" transform="translate(359 200) rotate(33)"/><use href="#bloom2" transform="translate(370 179) rotate(72)"/><use href="#bloom" transform="translate(417 200) rotate(58)"/><use href="#bud" transform="translate(443 221) rotate(50)"/><use href="#bud" transform="translate(421 200) rotate(7)"/><use href="#bud" transform="translate(411 227) rotate(20)"/><use href="#bloom" transform="translate(408 215) rotate(0)"/><use href="#bloom2" transform="translate(243 191) rotate(3)"/><use href="#bud" transform="translate(221 181) rotate(19)"/><use href="#bloom2" transform="translate(246 204) rotate(60)"/><use href="#bud" transform="translate(223 201) rotate(61)"/><use href="#bloom" transform="translate(239 177) rotate(43)"/><use href="#bloom" transform="translate(341 249) rotate(66)"/><use href="#bloom2" transform="translate(309 264) rotate(18)"/><use href="#bloom2" transform="translate(338 263) rotate(11)"/><use href="#bloom2" transform="translate(339 243) rotate(21)"/><use href="#bloom2" transform="translate(324 241) rotate(28)"/><use href="#bloom" transform="translate(305 139) rotate(30)"/><use href="#bloom" transform="translate(314 137) rotate(25)"/><use href="#bloom" transform="translate(301 126) rotate(3)"/><use href="#bloom" transform="translate(313 129) rotate(44)"/><use href="#bloom2" transform="translate(298 143) rotate(46)"/><use href="#bud" x="290" y="46"/><use href="#bud" x="222" y="176"/><use href="#bud" x="450" y="226"/><use href="#bud" x="355" y="282"/>
-  </g>
-
-  <!-- cherry branch, right edge -->
-  <g>
-    <path d="M1620 520 C1530 540 1480 590 1430 600 S1350 640 1320 690 M1500 560 C1480 520 1470 495 1478 470 M1430 600 C1420 630 1430 660 1446 676"
-      fill="none" stroke="#5a3a40" stroke-width="8" stroke-linecap="round"/>
-    <use href="#bloom" x="1478" y="468"/><use href="#bloom2" x="1495" y="496"/><use href="#bloom" x="1430" y="598"/>
-    <use href="#bloom" x="1322" y="690"/><use href="#bloom2" x="1350" y="660"/><use href="#bloom" x="1446" y="678"/>
-    <use href="#bud" transform="translate(1542 516) rotate(25)"/><use href="#bloom" transform="translate(1553 527) rotate(61)"/><use href="#bloom" transform="translate(1578 523) rotate(15)"/><use href="#bloom" transform="translate(1578 537) rotate(61)"/><use href="#bloom2" transform="translate(1577 526) rotate(11)"/><use href="#bud" transform="translate(1503 575) rotate(59)"/><use href="#bloom" transform="translate(1486 574) rotate(21)"/><use href="#bud" transform="translate(1512 545) rotate(18)"/><use href="#bud" transform="translate(1495 563) rotate(44)"/><use href="#bloom" transform="translate(1475 561) rotate(1)"/><use href="#bloom" transform="translate(1443 607) rotate(67)"/><use href="#bloom" transform="translate(1441 589) rotate(27)"/><use href="#bloom" transform="translate(1409 591) rotate(41)"/><use href="#bloom" transform="translate(1419 598) rotate(7)"/><use href="#bud" transform="translate(1448 595) rotate(66)"/><use href="#bloom" transform="translate(1357 663) rotate(68)"/><use href="#bud" transform="translate(1345 650) rotate(23)"/><use href="#bloom" transform="translate(1365 659) rotate(22)"/><use href="#bloom" transform="translate(1344 654) rotate(71)"/><use href="#bud" transform="translate(1341 656) rotate(13)"/><use href="#bloom" transform="translate(1342 676) rotate(35)"/><use href="#bud" transform="translate(1305 678) rotate(71)"/><use href="#bloom" transform="translate(1304 702) rotate(56)"/><use href="#bloom" transform="translate(1317 705) rotate(35)"/><use href="#bud" transform="translate(1323 691) rotate(64)"/><use href="#bloom2" transform="translate(1497 486) rotate(71)"/><use href="#bud" transform="translate(1495 471) rotate(17)"/><use href="#bloom2" transform="translate(1474 477) rotate(9)"/><use href="#bloom" transform="translate(1486 478) rotate(38)"/><use href="#bloom" transform="translate(1490 492) rotate(46)"/><use href="#bud" transform="translate(1429 682) rotate(28)"/><use href="#bud" transform="translate(1456 657) rotate(20)"/><use href="#bloom" transform="translate(1467 680) rotate(55)"/><use href="#bud" transform="translate(1467 667) rotate(25)"/><use href="#bloom2" transform="translate(1439 657) rotate(2)"/><use href="#bloom2" x="1540" y="540"/><use href="#bud" x="1300" y="706"/><use href="#bud" x="1462" y="452"/>
-  </g>
 </svg>

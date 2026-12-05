@@ -78,7 +78,7 @@ const setTheme = (day) => {
   if (day) document.documentElement.dataset.theme = 'day';
   themeBtn.setAttribute('aria-pressed', String(day));
   themeBtn.title = day ? 'Night sea theme' : 'Daytime beach theme';
-  document.querySelector('meta[name=theme-color]').content = day ? '#f3efe6' : '#0a1620';
+  document.querySelector('meta[name=theme-color]').content = day ? '#dfdbd0' : '#0a1620';
 };
 setTheme(document.documentElement.dataset.theme === 'day');
 themeBtn.addEventListener('click', () => {
