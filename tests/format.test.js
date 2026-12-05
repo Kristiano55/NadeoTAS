@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { esc, fmtTime, fmtTotal, fmtDiff, fmtValue, fmtDate, pct } from '../js/format.js';
-import { index, setScope, summarise, filterRecords, search, savedPct, tmtasAhead, perYear } from '../js/data.js';
+import { index, setScope, summarise, filterRecords, search, savedPct, tmtasAhead, perYear, beatenRuns } from '../js/data.js';
 
 test('times', () => {
   assert.equal(fmtTime(17390), '17.39');
@@ -35,7 +35,7 @@ const site = index({ records: [a, b, c], games: [{ id: 'g' }], players: [{ id: '
 test('default scope counts standard categories only', () => {
   assert.deepEqual(summarise(site.records), { total: 2, done: 1, saved: 6380, tasSum: 17390, rtaSum: 23770 });
   assert.equal(savedPct(a).toFixed(4), (6380 / 23770).toFixed(4));
-  assert.deepEqual(perYear(site.records), [['2026', 1]]);
+  assert.deepEqual(perYear(site.records), [['2026', 1, 0]]);
 });
 
 test('filters and search', () => {
@@ -71,4 +71,17 @@ test('built data loads and every record links somewhere real', () => {
   assert.ok(real.records.length > 1000);
   for (const p of real.players) for (const id of p.records) assert.ok(real.recordById.has(id), id);
   for (const r of real.records) assert.ok(real.gameById.has(r.game), r.id);
+});
+
+test('beaten runs: earlier record holders only, current record excluded', () => {
+  const h = (cat, v, date) => ({ cat, v, by: ['X'], date, links: {} });
+  const r = rec('B01', { game: 'tmnf', tas: { v: 100, by: ['X'], date: '2026-01-01', links: {} }, rta: { v: 200 },
+    history: [h('Open', 100, '2026-01-01'), h('WR Route', 110, '2024-01-01'), h('WR Route', 120, '2023-01-01'),
+      h('No Uber', 115, '2025-01-01'), h('RTA', 200, '2019-01-01'), h('No Cut', 150, '2022-01-01'), h('No Cut', 140, '2025-06-01')] });
+  const s2 = index({ records: [r], games: [{ id: 'tmnf' }], players: [], playersAll: [] });
+  assert.deepEqual(beatenRuns(s2).map((b) => b.tas.v), [120, 110]); // 115 never held the record
+  assert.equal(beatenRuns(s2)[0].saved, 80);
+  setScope(s2, true);
+  assert.deepEqual(beatenRuns(s2).map((b) => b.tas.v), [120, 110, 150]); // + the No Cut ladder
+  assert.deepEqual(perYear(s2.records, beatenRuns(s2)), [['2022', 0, 1], ['2023', 0, 1], ['2024', 0, 1], ['2026', 1, 0]]);
 });

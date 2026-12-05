@@ -86,11 +86,35 @@ export function search(site, query, limit = 50) {
   return { maps, players };
 }
 
-/** Counted records per calendar year of the TAS date. */
-export function perYear(records) {
+/** Per calendar year: [year, current records set that year, beaten runs set that year]. */
+export function perYear(records, beaten = []) {
   const n = {};
-  for (const r of records) if (r.counted && r.tas?.date) n[r.tas.date.slice(0, 4)] = (n[r.tas.date.slice(0, 4)] || 0) + 1;
-  return Object.entries(n).sort(([a], [b]) => a.localeCompare(b));
+  const add = (date, i) => { const y = date.slice(0, 4); (n[y] ||= [0, 0])[i]++; };
+  for (const r of records) if (r.counted && r.tas?.date) add(r.tas.date, 0);
+  for (const b of beaten) add(b.tas.date, 1);
+  return Object.entries(n).sort(([a], [b]) => a.localeCompare(b)).map(([y, [c, o]]) => [y, c, o]);
+}
+
+const NO_CUT = /no cut|-nc$/i;
+/** Earlier TASes that held a map's record when they were set and were beaten since. Only maps with a history
+ * in the sheet have them (TMNF A01-A15). Returned shaped like records, with beaten: true.
+ * The standard ladder is every TAS category except No Cut; with alt categories on, the No Cut ladder is added. */
+export function beatenRuns(site) {
+  const out = [];
+  for (const r of site.records) {
+    if (!r.counted || r.cat !== 'Standard' || !r.history) continue;
+    for (const nc of site.alt ? [false, true] : [false]) {
+      const runs = r.history.filter((h) => h.date && !/^RTA/.test(h.cat) && NO_CUT.test(h.cat) === nc)
+        .sort((a, b) => a.date.localeCompare(b.date) || b.v - a.v);
+      const held = [];
+      for (const h of runs) if (!held.length || h.v < held[held.length - 1].v) held.push(h);
+      held.pop(); // the last one is the current record, already counted
+      const rta = nc ? null : r.rta;
+      for (const h of held) out.push({ ...r, tas: { v: h.v, by: h.by, date: h.date, links: h.links }, histCat: h.cat,
+        saved: rta ? rta.v - h.v : null, tmtas: null, beaten: true });
+    }
+  }
+  return out;
 }
 
 /** Most frequent co-author pairs over counted records. */

@@ -70,10 +70,10 @@ export function recordsTable(site, rows, opts = {}) {
   if (!rows.length) return empty(opts.empty || 'No maps match these filters.');
   const body = rows.map((r) => {
     const p = savedPct(r);
-    const cls = [r.tas ? '' : 'open', series(r) ? `ser ser-${series(r)}` : ''].join(' ').trim();
+    const cls = [r.tas ? '' : 'open', r.beaten ? 'beaten' : '', series(r) ? `ser ser-${series(r)}` : ''].join(' ').trim();
     return `<tr${cls ? ` class="${cls}"` : ''}>
       <td class="c-map">${seriesChip(series(r))}<a class="map-name" href="${href.map(r)}">${esc(r.name)}</a>${opts.game ? (r.cat !== 'Standard' || r.alt || r.env ? `<small>${[r.env && envIcon(site, r.env, true), r.alt ? 'Alternate run' : r.cat !== 'Standard' && esc(r.cat)].filter(Boolean).join(' · ')}</small>` : '') : `<small>${recordMeta(site, r)}</small>`}</td>
-      <td class="c-num c-tas">${r.tas ? fmtValue(r.tas.v, r.kind) : '<span class="muted">No TAS yet</span>'}${tmtasAhead(r) ? '<span class="flag" title="TMTAS Exchange has a faster upload">TMTAS</span>' : ''}</td>
+      <td class="c-num c-tas">${r.tas ? fmtValue(r.tas.v, r.kind) : '<span class="muted">No TAS yet</span>'}${tmtasAhead(r) ? '<span class="flag" title="TMTAS Exchange has a faster upload">TMTAS</span>' : ''}${r.beaten ? `<span class="flag beaten" title="${esc(r.histCat)} run, beaten since">Beaten</span>` : ''}</td>
       <td class="c-num c-rta">${r.rta ? fmtValue(r.rta.v, r.kind) : '–'}</td>
       <td class="c-num c-saved">${r.saved != null ? `${fmtDiff(-r.saved)}<small>${pct(p)}</small>` : r.kind === 'score' && r.tas && r.rta ? `+${fmtNum(r.tas.v - r.rta.v)} pts` : '–'}</td>
       <td class="c-by">${r.tas ? people(site, r.tas.by) : ''}</td>
@@ -96,15 +96,17 @@ export function bars(rows, { max } = {}) {
       <span class="bar-val">${text ?? fmtNum(v)}</span></div>`).join('')}</div>`;
 }
 
-/** Vertical column chart for a time series; rows = [[label, value]]. With opts.link(label) each column is a link;
- * opts.current marks the selected one. */
+/** Vertical column chart for a time series; rows = [[label, value, extra?]], extra stacked on top in a lighter
+ * shade (opts.extraLabel names it). With opts.link(label) each column is a link; opts.current marks the selected one. */
 export function columns(rows, caption, opts = {}) {
-  const top = Math.max(...rows.map((r) => r[1]), 1);
-  const col = ([l, v]) => {
-    const inner = `<span class="col-bar"><span style="height:${(100 * v) / top}%"></span></span><b>${fmtNum(v)}</b><span class="col-l">${esc(l)}</span>`;
+  const top = Math.max(...rows.map((r) => r[1] + (r[2] || 0)), 1);
+  const col = ([l, v, x = 0]) => {
+    const tip = `${l}: ${fmtNum(v)}${x ? ` + ${fmtNum(x)} ${opts.extraLabel || ''}` : ''}`;
+    const inner = `<span class="col-bar">${x ? `<span class="col-x" style="height:${(100 * x) / top}%"></span>` : ''}<span style="height:${(100 * v) / top}%"></span></span>
+      <b>${fmtNum(v)}</b>${x ? `<small class="col-xn">+${fmtNum(x)}</small>` : ''}<span class="col-l">${esc(l)}</span>`;
     return opts.link
-      ? `<a class="col" href="${opts.link(l)}"${String(l) === String(opts.current) ? ' aria-current="true"' : ''} aria-label="${esc(l)}: ${fmtNum(v)} TASes">${inner}</a>`
-      : `<span class="col">${inner}</span>`;
+      ? `<a class="col" href="${opts.link(l)}"${String(l) === String(opts.current) ? ' aria-current="true"' : ''} aria-label="${esc(tip)}" title="${esc(tip)}">${inner}</a>`
+      : `<span class="col" title="${esc(tip)}">${inner}</span>`;
   };
   return `<figure class="columns"><div class="cols">${rows.map(col).join('')}</div><figcaption>${esc(caption)}</figcaption></figure>`;
 }
