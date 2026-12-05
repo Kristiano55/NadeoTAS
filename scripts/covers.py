@@ -1,4 +1,5 @@
 """One picture per game for the game tiles: the screenshot of one of its tracks on TMX (the page's og:image).
+Also the environment icons (Stadium, Island, ...) that TMX shows next to a track name, into img/env/.
 
 Fetched once per game and kept in img/games/; later runs make no requests. To change a game's picture,
 set "cover" in data/config.json to a map name of that game and delete its line in data/raw/covers.json.
@@ -25,6 +26,45 @@ def og_image(html):
     m = re.search(rb'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html) or \
         re.search(rb'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', html)
     return m and m.group(1).decode()
+
+
+def env_icon(html, env):
+    """The TMX icon path titled with this environment, e.g. /images/e7.svg for Stadium."""
+    for tag in re.findall(rb"<img[^>]+>", html):
+        src, title = re.search(rb'src="([^"]+\.svg)"', tag), re.search(rb'title="([^"]+)"', tag)
+        if src and title and title.group(1).decode().strip().lower() == env.lower():
+            return src.group(1).decode()
+    return None
+
+
+def icons(site, state):
+    """One request per environment we have no icon for yet (a track page of that environment, then its icon)."""
+    import urllib.parse
+    have = state.setdefault("env", {})
+    for env in sorted({r["env"] for r in site["records"] if r.get("env")}):
+        path = f"img/env/{env.lower()}.svg"
+        if have.get(env) or env in state.get("envMissing", []):
+            continue
+        for r in [r for r in site["records"] if r.get("env") == env and "tm-exchange" in (r.get("tmx") or "")][:3]:
+            try:
+                page = fetch(r["tmx"])
+                src = env_icon(page, env)
+                if not src:
+                    continue
+                svg = fetch(urllib.parse.urljoin("https://tmuf.exchange/", src))  # TM1 exchanges share these icons
+                if b"<svg" not in svg[:500] or b"<script" in svg.lower():
+                    raise ValueError("not a plain svg")
+                (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+                (ROOT / path).write_bytes(svg)
+                have[env] = path
+                print(f"icons: {env} from {r['tmx']}")
+                break
+            except Exception as e:
+                print(f"icons: {env}: {str(e)[:60]}")
+            finally:
+                time.sleep(0.7)
+        if not have.get(env):  # TMX has no icon for it (e.g. ManiaPlanet's Canyon): don't ask again
+            state.setdefault("envMissing", []).append(env)
 
 
 def is_image(data):
@@ -64,6 +104,7 @@ def main():
                 print(f"covers: {g['id']} {r['name']}: {str(e)[:60]}")
             finally:
                 time.sleep(0.7)
+    icons(site, state)
     STATE.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
 
 

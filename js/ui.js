@@ -42,12 +42,24 @@ export const linkSet = (links = {}, label = '') =>
 /** TMNF's colour series: A white, B green, C blue, D red, E black (TMNF only). */
 export const SERIES = { A: 'White', B: 'Green', C: 'Blue', D: 'Red', E: 'Black' };
 export const series = (r) => (r.game === 'tmnf' && /^[A-E]\d/.test(r.name) ? r.name[0] : null);
+/** Series letter of any map from its name: A01, StadiumA1, Canyon B05, TMN Race C-4, StarBayE -> A/A/B/C/E. */
+export const seriesOf = (r) => series(r) || r.name.match(/(?:^|[a-z\s-])([A-Z])-?\d{0,2}[a-z]?$/)?.[1] || null;
+
+/** Environment icon (from TMX) with the name as tooltip; the name alone when there is no icon. */
+export const envIcon = (site, env, withName = false) => {
+  if (!env) return '';
+  const src = site.envIcons?.[env];
+  const ic = src ? `<img class="env-ic" src="${esc(src)}" alt="${withName ? '' : esc(env)}" title="${esc(env)}" width="16" height="16">` : '';
+  return withName || !src ? `<span class="env">${ic}${esc(env)}</span>` : ic;
+};
+
 export const seriesChip = (s, big = '') => (s ? `<span class="chip chip-${s}${big}" title="${SERIES[s]} series"></span>` : '');
 
 export const gameName = (site, id) => esc(site.gameById.get(id)?.short || id);
 
 export function recordMeta(site, r) {
   const bits = [gameName(site, r.game)];
+  if (r.env) bits.push(envIcon(site, r.env, true));
   if (r.group !== 'Campaign') bits.push(esc(r.group));
   if (r.cat !== 'Standard') bits.push(esc(r.cat));
   return bits.join(' · ');
@@ -60,7 +72,7 @@ export function recordsTable(site, rows, opts = {}) {
     const p = savedPct(r);
     const cls = [r.tas ? '' : 'open', series(r) ? `ser ser-${series(r)}` : ''].join(' ').trim();
     return `<tr${cls ? ` class="${cls}"` : ''}>
-      <td class="c-map">${seriesChip(series(r))}<a class="map-name" href="${href.map(r)}">${esc(r.name)}</a>${opts.game ? (r.cat !== 'Standard' || r.alt ? `<small>${esc(r.alt ? 'Alternate run' : r.cat)}</small>` : '') : `<small>${recordMeta(site, r)}</small>`}</td>
+      <td class="c-map">${seriesChip(series(r))}<a class="map-name" href="${href.map(r)}">${esc(r.name)}</a>${opts.game ? (r.cat !== 'Standard' || r.alt || r.env ? `<small>${[r.env && envIcon(site, r.env, true), r.alt ? 'Alternate run' : r.cat !== 'Standard' && esc(r.cat)].filter(Boolean).join(' · ')}</small>` : '') : `<small>${recordMeta(site, r)}</small>`}</td>
       <td class="c-num c-tas">${r.tas ? fmtValue(r.tas.v, r.kind) : '<span class="muted">No TAS yet</span>'}${tmtasAhead(r) ? '<span class="flag" title="TMTAS Exchange has a faster upload">TMTAS</span>' : ''}</td>
       <td class="c-num c-rta">${r.rta ? fmtValue(r.rta.v, r.kind) : '–'}</td>
       <td class="c-num c-saved">${r.saved != null ? `${fmtDiff(-r.saved)}<small>${pct(p)}</small>` : r.kind === 'score' && r.tas && r.rta ? `+${fmtNum(r.tas.v - r.rta.v)} pts` : '–'}</td>

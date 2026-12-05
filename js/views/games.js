@@ -1,6 +1,6 @@
 import { fmtTotal, esc, pct } from '../format.js';
 import { summarise } from '../data.js';
-import { heading, progress, recordsTable, href, empty, series, seriesChip, SERIES } from '../ui.js';
+import { heading, progress, recordsTable, href, empty, series, seriesOf, seriesChip, SERIES, envIcon } from '../ui.js';
 import { gameTiles } from './home.js';
 
 function list(site) {
@@ -16,20 +16,30 @@ export function render(site, args, q, name) {
   if (!g) return { title: 'Not found', html: `<section class="wrap notice"><h1>Game not found</h1>${empty('There is no game with that id.')}<p><a href="#/games">All games</a></p></section>` };
   const recs = site.records.filter((r) => r.game === g.id && r.counted);
   const s = summarise(recs);
-  // sections in sheet order: (group, category), alternates last; TMNF standard maps split by colour series
-  const ser = (r) => (r.cat === 'Standard' && !r.alt && series(r)) || '';
+  // sections in sheet order: (group, category), alternates last; groups made of lettered series (A, B, C...) split by series
+  const byGroup = new Map();
+  for (const r of recs) if (r.cat === 'Standard' && !r.alt) byGroup.set(r.group, [...(byGroup.get(r.group) || []), r]);
+  const splits = new Set([...byGroup].filter(([, rs]) => {
+    const letters = rs.map(seriesOf);
+    const n = new Set(letters.filter(Boolean)).size;
+    return n > 1 && rs.length / n >= 5 && letters.filter(Boolean).length >= 0.8 * rs.length; // only real series of 5+ maps
+  }).map(([gr]) => gr));
+  const ser = (r) => (r.cat === 'Standard' && !r.alt && splits.has(r.group) && seriesOf(r)) || '';
   const key = (r) => `${r.alt ? '~' : ''}${r.group}\u0000${r.cat}\u0000${ser(r)}`;
   const keys = [...new Set(recs.map(key))];
   const sections = keys.map((k) => {
     const [group, cat, s1] = k.replace(/^~/, '').split('\u0000');
     const rows = recs.filter((r) => key(r) === k);
     const ss = summarise(rows);
-    const title = s1 ? `${s1} · ${SERIES[s1]}` : r0Title(group, cat);
-    const desc = s1 ? '' : g.groups[group];
-    return `<section class="group${s1 ? ` ser-${s1}` : ''}">
-      <header class="group-head"><h2>${seriesChip(s1)}${esc(title)}</h2>
+    const tm = g.id === 'tmnf' && s1;
+    const title = tm ? `${s1} · ${SERIES[s1]}` : s1 ? `${group === 'Campaign' ? '' : `${group} · `}${s1} series` : r0Title(group, cat);
+    const desc = g.groups[group];
+    const envs = [...new Set(rows.map((r) => r.env).filter(Boolean))];
+    const first = !s1 || recs.find((r) => r.group === group && ser(r)) === rows[0]; // group note only above its first series
+    return `<section class="group${tm ? ` ser-${s1}` : ''}">
+      <header class="group-head"><h2>${tm ? seriesChip(s1) : ''}${esc(title)}</h2>${envs.length ? `<span class="group-env">${envs.map((e) => envIcon(site, e)).join('')}</span>` : ''}
         <span class="group-stat">${rows.filter((r) => r.tas).length}/${rows.length} TASed${ss.total && ss.saved ? ` · −${fmtTotal(ss.saved)}` : ''}</span></header>
-      ${desc ? `<p class="note">${esc(desc)}</p>` : ''}
+      ${desc && first ? `<p class="note">${esc(desc)}</p>` : ''}
       ${recordsTable(site, rows, { game: true })}</section>`;
   }).join('');
   const html = `<section class="wrap">

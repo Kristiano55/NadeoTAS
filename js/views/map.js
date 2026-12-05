@@ -1,6 +1,6 @@
 import { esc, fmtValue, fmtTime, fmtDiff, fmtDate, pct } from '../format.js';
 import { savedPct, tmtasAhead } from '../data.js';
-import { heading, people, linkSet, ext, href, empty, gameName, series, seriesChip, SERIES } from '../ui.js';
+import { heading, people, linkSet, ext, href, empty, gameName, series, seriesChip, SERIES, envIcon } from '../ui.js';
 
 const base = (name) => name.replace(/\s+\(.*\)$/, '').split(' - ')[0].replace(/ One Lap$/, '').trim();
 
@@ -103,7 +103,7 @@ export function render(site, args) {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="${href.game(r.game)}">${gameName(site, r.game)}</a><span>${esc(r.alt ? 'Alternate runs' : r.group)}</span></nav>
     <header class="map-head">
       <h1>${seriesChip(series(r), ' big')}${esc(r.name)}</h1>
-      <p class="tags">${[g.name, series(r) && `${SERIES[series(r)]} series`, r.env, r.cat !== 'Standard' && r.cat, r.alt && 'Alternate run', r.kind === 'score' && 'Stunt score'].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('')}</p>
+      <p class="tags">${[g.name, series(r) && `${SERIES[series(r)]} series`, r.cat !== 'Standard' && r.cat, r.alt && 'Alternate run', r.kind === 'score' && 'Stunt score'].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('')}${r.env ? `<span>${envIcon(site, r.env, true)}</span>` : ''}</p>
       ${r.tmx ? `<p class="map-links">${ext(r.tmx, 'Track on TMX')}</p>` : ''}
     </header>
     ${ledger(site, r)}

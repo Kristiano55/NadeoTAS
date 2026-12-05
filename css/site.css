@@ -269,7 +269,11 @@ button.button { font: inherit; cursor: pointer; background: none; color: inherit
 
 /* Game page groups */
 .group-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); border-bottom: 1px solid var(--line-strong); padding-bottom: var(--s2); margin: var(--s7) 0 var(--s2); }
-.group-head h2 { font-size: 20px; }
+.group-head h2 { font-size: 20px; margin-right: auto; }
+.group-env { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.env { display: inline-flex; align-items: center; gap: 4px; }
+.env-ic { width: 16px; height: 16px; vertical-align: -3px; }
+.tags .env-ic { margin-right: 2px; }
 .group-stat { font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
 
 /* Charts */

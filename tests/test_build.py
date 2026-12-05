@@ -158,3 +158,9 @@ class Covers(unittest.TestCase):
         self.assertIsNone(covers.og_image(b"<html></html>"))
         self.assertTrue(covers.is_image(b"\xff\xd8\xff\xe0rest"))
         self.assertFalse(covers.is_image(b"<!doctype html>"))
+
+    def test_env_icon(self):
+        import covers
+        html = b'<a><img src="/images/e1.svg" title="Snow"></a><img title="Stadium" class="x" src="/images/e7.svg">'
+        self.assertEqual(covers.env_icon(html, "Stadium"), "/images/e7.svg")
+        self.assertIsNone(covers.env_icon(html, "Canyon"))

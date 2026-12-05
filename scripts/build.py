@@ -326,6 +326,7 @@ def build():
         "games": [{k: g[k] for k in ("id", "short", "name")} | {"groups": groups[g["id"]]}
                   | ({"cover": covers[g["id"]]} if (ROOT / covers.get(g["id"], {}).get("path", "-")).exists() else {})
                   for g in cfg["games"]],
+        "envIcons": {e: p for e, p in covers.get("env", {}).items() if (ROOT / p).exists()},
         "categoryDefs": defs,
         "resources": resources, "milestones": milestones, "maintainers": maintainers,
         "records": records,
