@@ -1,0 +1,47 @@
+{
+ "demo": {
+  "map": "Track1",
+  "page": "https://united.tm-exchange.com/trackshow/56906",
+  "path": "img/games/demo.jpg"
+ },
+ "eswc": {
+  "map": "A-0",
+  "page": "http://nations.tm-exchange.com/main.aspx?action=trackshow&id=741220",
+  "path": "img/games/eswc.jpg"
+ },
+ "remakes": {
+  "map": "TMN Race A-0",
+  "page": "https://united.tm-exchange.com/trackshow/395022",
+  "path": "img/games/remakes.jpg"
+ },
+ "startrack": {
+  "map": "StarStadiumA1",
+  "page": "https://united.tm-exchange.com/trackshow/1629183",
+  "path": "img/games/startrack.jpg"
+ },
+ "tm2": {
+  "map": "Canyon A01",
+  "page": "https://tm.mania-exchange.com/maps/5474/canyon-a01",
+  "path": "img/games/tm2.jpg"
+ },
+ "tmnf": {
+  "map": "A01",
+  "page": "https://tmnforever.tm-exchange.com/trackshow/2233",
+  "path": "img/games/tmnf.jpg"
+ },
+ "tmo": {
+  "map": "RaceA1",
+  "page": "https://united.tm-exchange.com/trackshow/4234",
+  "path": "img/games/tmo.jpg"
+ },
+ "tms": {
+  "map": "SkidOrDie",
+  "page": "https://united.tm-exchange.com/trackshow/14639",
+  "path": "img/games/tms.jpg"
+ },
+ "tmuf": {
+  "map": "StadiumA1",
+  "page": "https://united.tm-exchange.com/trackshow/750131",
+  "path": "img/games/tmuf.jpg"
+ }
+}
