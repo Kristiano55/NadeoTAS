@@ -1,60 +1,132 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
-  <!-- Daytime beach in the same woodblock manner as the night scene: sun, banded clouds, seigaiha sea, sand. Drawn for this site. -->
+  <!-- Afternoon coast in a woodblock-print manner: indigo sky band, mist streaks, headland with pines and a
+       lighthouse, sails, banded sea, surf and a sand shore. No sakura in this scene. Drawn for this site. -->
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#9fc3cc"/><stop offset=".55" stop-color="#c4d9da"/><stop offset=".74" stop-color="#d8d3c3"/><stop offset="1" stop-color="#d6cba9"/>
+      <stop offset="0" stop-color="#4f6f86"/><stop offset=".16" stop-color="#8fa9b4"/><stop offset=".42" stop-color="#c9cfc6"/><stop offset=".64" stop-color="#ddd3bd"/>
     </linearGradient>
-    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#f3e6c4" stop-opacity=".9"/><stop offset=".45" stop-color="#fff2cf" stop-opacity=".35"/><stop offset="1" stop-color="#fff2cf" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3d9aa3"/><stop offset="1" stop-color="#62b0ae"/>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f8792"/><stop offset="1" stop-color="#7d9fa3"/>
     </linearGradient>
-    <pattern id="seigaiha" width="48" height="24" patternUnits="userSpaceOnUse">
-      <g fill="#4aa2aa" stroke="#d3e7e3" stroke-width="1.3" stroke-opacity=".7">
-        <g transform="translate(0 12)"><circle r="23"/><circle r="17"/><circle r="11"/><circle r="5"/></g>
-        <g transform="translate(48 12)"><circle r="23"/><circle r="17"/><circle r="11"/><circle r="5"/></g>
-        <g transform="translate(24 24)"><circle r="23"/><circle r="17"/><circle r="11"/><circle r="5"/></g>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f6f7e"/><stop offset="1" stop-color="#2f5d6e"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b5266"/><stop offset="1" stop-color="#3d7480"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdb48a"/><stop offset="1" stop-color="#d9c6a1"/>
+    </linearGradient>
+    <!-- horizontal wave strokes for the open sea -->
+    <pattern id="ripples" width="120" height="18" patternUnits="userSpaceOnUse">
+      <path d="M6 9 q14 -6 28 0 t28 0 M70 15 q10 -4 20 0 t20 0" fill="none" stroke="#d8e4df" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="seigaiha" width="40" height="20" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#cfe0dc" stroke-opacity=".35" stroke-width="1.2">
+        <g transform="translate(0 10)"><circle r="19"/><circle r="14"/><circle r="9"/></g>
+        <g transform="translate(40 10)"><circle r="19"/><circle r="14"/><circle r="9"/></g>
+        <g transform="translate(20 20)"><circle r="19"/><circle r="14"/><circle r="9"/></g>
       </g>
     </pattern>
+    <!-- a tiered pine, flat like a print -->
+    <g id="pine">
+      <path d="M0 0 C-2 -18 3 -34 -1 -52" fill="none" stroke="#3b3a33" stroke-width="3.4" stroke-linecap="round"/>
+      <g fill="#2f4b45" stroke="#1f3531" stroke-width="1">
+        <path d="M-26 -30 q12 -10 26 -6 q14 -6 24 4 q-10 6 -24 4 q-14 4 -26 -2z"/>
+        <path d="M-18 -46 q10 -9 20 -5 q12 -5 20 3 q-9 6 -20 3 q-11 4 -20 -1z"/>
+        <path d="M-12 -60 q8 -7 14 -4 q9 -3 14 3 q-7 4 -14 2 q-8 3 -14 -1z"/>
+      </g>
+    </g>
+    <g id="sail">
+      <path d="M0 0 v-30" stroke="#3b3a33" stroke-width="1.4"/>
+      <path d="M1 -29 h15 v24 h-15z" fill="#e9e1cf" stroke="#6b6658" stroke-width="1"/>
+      <path d="M1 -21 h15 M1 -13 h15" stroke="#b9ae95" stroke-width=".8"/>
+      <path d="M-10 0 h32 l-5 6 h-22z" fill="#3b3a33"/>
+    </g>
+    <g id="gull"><path d="M-9 0 q5 -6 9 0 q4 -6 9 0" fill="none" stroke="#3a4a55" stroke-width="1.6" stroke-linecap="round"/></g>
   </defs>
 
   <rect width="1600" height="1000" fill="url(#sky)"/>
+  <!-- printed bokashi band along the top -->
+  <linearGradient id="bokashi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4d66" stop-opacity=".55"/><stop offset="1" stop-color="#2f4d66" stop-opacity="0"/></linearGradient>
+  <rect width="1600" height="150" fill="url(#bokashi)"/>
 
-  <!-- sun -->
-  <circle cx="1210" cy="230" r="260" fill="url(#halo)"/>
-  <circle cx="1210" cy="230" r="70" fill="#e8c27a"/>
-  <circle cx="1210" cy="230" r="70" fill="none" stroke="#d29e52" stroke-width="2"/>
+  <!-- low sun, muted vermilion -->
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0d6b6" stop-opacity=".7"/><stop offset="1" stop-color="#f0d6b6" stop-opacity="0"/></radialGradient>
+  <circle cx="1180" cy="330" r="170" fill="url(#glow)"/>
+  <circle cx="1180" cy="330" r="54" fill="#d68b6c" opacity=".78"/>
 
-  <!-- banded clouds (kumo) with curled ends -->
-  <g fill="#eceae2" stroke="#86afb8" stroke-width="1.6" stroke-linejoin="round">
-    <path d="M880 300 h330 a22 22 0 0 0 0 -44 h-60 a26 26 0 0 0 -50 -8 h-160 a20 20 0 0 0 -2 40 h-58 a6 6 0 0 0 0 12z"/>
-    <path d="M1080 352 h300 a18 18 0 0 0 0 -36 h-90 a22 22 0 0 0 -42 -4 h-168 a20 20 0 0 0 0 40z" opacity=".95"/>
-    <path d="M90 470 h360 a20 20 0 0 0 0 -40 h-80 a26 26 0 0 0 -48 -10 h-120 a22 22 0 0 0 -30 32 h-82 a9 9 0 0 0 0 18z" opacity=".9"/>
-    <path d="M300 520 h220 a16 16 0 0 0 0 -32 h-150 a16 16 0 0 0 -70 0 h0 a16 16 0 0 0 0 32z" opacity=".8"/>
+  <!-- mist streaks (kasumi): long flat bands with rounded ends -->
+  <g fill="#e6decb" stroke="#a9a28d" stroke-width="1.2" opacity=".92">
+    <rect x="760" y="296" width="380" height="22" rx="11"/>
+    <rect x="1120" y="356" width="420" height="20" rx="10"/>
+    <rect x="-40" y="230" width="420" height="24" rx="12"/>
+    <rect x="160" y="270" width="300" height="16" rx="8"/>
+    <rect x="980" y="540" width="520" height="16" rx="8" opacity=".8"/>
+  </g>
+  <g stroke="#a9a28d" stroke-width="1" stroke-linecap="round" opacity=".7">
+    <path d="M790 307 h250 M1150 366 h300 M0 242 h300 M190 278 h200"/>
   </g>
 
-  <!-- distant island and a sail -->
-  <path d="M250 700 C320 660 380 610 450 584 C480 574 500 576 520 586 C580 616 640 660 760 700z" fill="#7fa9a0"/>
-  <path d="M1020 690 v-46 l30 40z M1018 692 h40 l-6 8 h-30z" fill="#eceae2" stroke="#5f8f98" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- distant islands -->
+  <path d="M820 642 c40 -18 70 -30 110 -30 c30 0 50 14 80 30z" fill="#8aa3a6"/>
+  <path d="M1400 642 c30 -12 60 -22 100 -22 c40 0 70 10 100 22z" fill="#93aaab"/>
 
-  <!-- sea: seigaiha field and layered swells -->
-  <rect x="0" y="700" width="1600" height="180" fill="url(#sea)"/>
-  <rect x="0" y="700" width="1600" height="180" fill="url(#seigaiha)" opacity=".55"/>
-  <rect x="0" y="698" width="1600" height="3" fill="#2a8f9a" opacity=".5"/>
-  <path d="M1150 720 h120 M1180 736 h70 M1195 752 h40" stroke="#ece6cf" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/>
-  <path d="M0 790 C120 760 220 770 330 792 S560 822 700 788 S960 748 1120 782 S1420 820 1600 776 V900 H0z" fill="#2f8d96" opacity=".55"/>
-  <path d="M0 790 C120 760 220 770 330 792 S560 822 700 788 S960 748 1120 782 S1420 820 1600 776" fill="none" stroke="#e1ece8" stroke-width="2.5" opacity=".9"/>
+  <!-- headland on the left: rock, pines, lighthouse -->
+  <path d="M-20 650 C40 590 110 560 190 548 C260 538 320 548 380 580 C420 600 450 624 470 650z" fill="#6e7d6a"/>
+  <path d="M-20 650 C40 600 110 574 190 562 C260 552 320 560 380 590 C420 608 450 628 470 650z" fill="#5d6c5b"/>
+  <path d="M60 640 l14 -18 l10 12 l16 -22 l14 20 l12 -8 l16 18z" fill="#4c5a4b"/>
+  <g>
+    <rect x="268" y="470" width="20" height="80" fill="#ece5d4" stroke="#4a4a42" stroke-width="1.4"/>
+    <rect x="268" y="492" width="20" height="9" fill="#9a4a3a"/>
+    <rect x="268" y="518" width="20" height="9" fill="#9a4a3a"/>
+    <path d="M263 470 h30 l-6 -14 h-18z" fill="#3b3a33"/>
+    <rect x="272" y="446" width="12" height="10" fill="#f0d79a" stroke="#4a4a42" stroke-width="1"/>
+    <path d="M270 446 h16 l-8 -9z" fill="#3b3a33"/>
+  </g>
+  <use href="#pine" x="120" y="566"/><use href="#pine" transform="translate(178 556) scale(1.2)"/>
+  <use href="#pine" transform="translate(350 584) scale(.85)"/><use href="#pine" transform="translate(40 600) scale(.9)"/>
 
-  <!-- beach: wet sand, foam lace, dry sand -->
-  <path d="M0 850 C200 828 420 840 640 858 S1080 880 1300 858 S1500 840 1600 846 V1000 H0z" fill="#d3be96"/>
-  <path d="M0 850 C200 828 420 840 640 858 S1080 880 1300 858 S1500 840 1600 846" fill="none" stroke="#eef1ec" stroke-width="5" stroke-linecap="round" opacity=".9"/>
-  <path d="M0 862 C200 842 420 852 640 870 S1080 892 1300 870 S1500 852 1600 858" fill="none" stroke="#eef1ec" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>
-  <path d="M0 900 C260 884 520 900 800 916 S1300 920 1600 896 V1000 H0z" fill="#dccaa6"/>
-  <g fill="#c4ab80"><circle cx="420" cy="940" r="3"/><circle cx="436" cy="948" r="2"/><circle cx="980" cy="958" r="3"/><circle cx="1240" cy="936" r="2.4"/></g>
-  <!-- shells -->
-  <g fill="#e6c8c2" stroke="#cfa09a" stroke-width="1.2">
-    <path d="M560 952 c0 -14 22 -14 22 0 z"/><path d="M1320 962 c0 -12 18 -12 18 0 z"/>
+  <!-- sails and gulls -->
+  <use href="#sail" x="640" y="636"/><use href="#sail" transform="translate(1010 628) scale(.8)"/><use href="#sail" transform="translate(1260 640) scale(.6)"/>
+  <use href="#gull" x="560" y="420"/><use href="#gull" transform="translate(590 400) scale(.8)"/><use href="#gull" transform="translate(1390 470) scale(.9)"/>
+
+  <!-- sea: far band, mid band with seigaiha, near band, each edged with a light wave line -->
+  <rect x="0" y="642" width="1600" height="100" fill="url(#far)"/>
+  <rect x="0" y="642" width="1600" height="100" fill="url(#ripples)"/>
+  <rect x="0" y="641" width="1600" height="2" fill="#2d4f60" opacity=".6"/>
+  <path d="M1100 660 h140 M1130 674 h80 M1150 688 h40" stroke="#f1dcc4" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+
+  <path d="M0 712 C150 700 300 704 460 714 S780 728 940 716 S1260 700 1400 710 S1560 718 1600 712 V840 H0z" fill="url(#mid)"/>
+  <path d="M0 712 C150 700 300 704 460 714 S780 728 940 716 S1260 700 1400 710 S1560 718 1600 712 V840 H0z" fill="url(#seigaiha)"/>
+  <path d="M0 712 C150 700 300 704 460 714 S780 728 940 716 S1260 700 1400 710 S1560 718 1600 712" fill="none" stroke="#dbe6e1" stroke-opacity=".7" stroke-width="2"/>
+
+  <path d="M0 790 C120 770 260 772 400 792 S700 818 860 796 S1160 768 1320 786 S1520 800 1600 788 V880 H0z" fill="url(#near)"/>
+  <path d="M0 790 C120 770 260 772 400 792 S700 818 860 796 S1160 768 1320 786 S1520 800 1600 788" fill="none" stroke="#e6eeea" stroke-width="2.6"/>
+  <!-- foam claws on the near swell -->
+  <g fill="none" stroke="#e8efea" stroke-width="2" stroke-linecap="round">
+    <path d="M180 784 c6 -10 18 -12 24 -4 M196 778 c4 -6 12 -6 15 0 M214 782 c5 -7 13 -7 16 1"/>
+    <path d="M1060 778 c6 -10 18 -12 24 -4 M1076 772 c4 -6 12 -6 15 0 M1094 776 c5 -7 13 -7 16 1"/>
+    <path d="M1460 790 c6 -10 18 -12 24 -4 M1476 784 c4 -6 12 -6 15 0"/>
+  </g>
+  <g fill="none" stroke="#c9dbd6" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round">
+    <path d="M60 820 h90 M300 834 h120 M620 826 h70 M900 838 h110 M1240 822 h90 M1440 836 h80"/>
   </g>
 
+  <!-- shore: surf lace, wet sand, dry sand with tide lines -->
+  <path d="M0 862 C220 842 440 850 660 866 S1100 884 1320 864 S1520 850 1600 856 V1000 H0z" fill="#b9a37d"/>
+  <path d="M0 872 C220 852 440 860 660 876 S1100 894 1320 874 S1520 860 1600 866 V1000 H0z" fill="url(#sand)"/>
+  <path d="M0 862 C220 842 440 850 660 866 S1100 884 1320 864 S1520 850 1600 856" fill="none" stroke="#eef1ea" stroke-width="5" stroke-linecap="round"/>
+  <path d="M0 870 C220 850 440 858 660 874 S1100 892 1320 872 S1520 858 1600 864" fill="none" stroke="#eef1ea" stroke-width="1.4" stroke-dasharray="3 10" stroke-linecap="round" opacity=".8"/>
+  <g fill="none" stroke="#bda57a" stroke-width="1.2" opacity=".7" stroke-linecap="round">
+    <path d="M80 920 c120 -8 240 -6 360 4 M720 936 c140 -10 280 -8 420 2 M1260 914 c100 -6 200 -4 300 4"/>
+  </g>
+
+  <!-- rocks with a leaning pine at the right edge -->
+  <path d="M1470 880 c10 -40 40 -70 80 -76 c30 -4 50 10 60 30 v60z" fill="#4f5a52"/>
+  <path d="M1500 880 c8 -26 26 -46 52 -50 c22 -2 36 8 48 24 v32z" fill="#3f4a43"/>
+  <g transform="translate(1540 806) rotate(-14) scale(1.15)"><use href="#pine"/></g>
+  <!-- shells and pebbles -->
+  <g fill="#e2d3bd" stroke="#a88e6c" stroke-width="1"><path d="M560 952 c0 -12 20 -12 20 0z"/><path d="M1180 968 c0 -10 16 -10 16 0z"/></g>
+  <g fill="#9e8a68"><circle cx="420" cy="944" r="2.6"/><circle cx="436" cy="950" r="1.8"/><circle cx="980" cy="958" r="2.6"/></g>
 </svg>

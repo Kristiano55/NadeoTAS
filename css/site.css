@@ -30,23 +30,25 @@
 /* Daytime beach theme (header button, remembered): same components, sand and sea tokens */
 :root[data-theme=day] {
   color-scheme: light;
-  --bg: #dfdbd0;
-  --bg-2: #d5d0c2;
-  --field: #ebe7dd;
-  --ink: #11283a;
-  --ink-2: #33495a;
-  --ink-3: #4c6070;
-  --line: #c6bfac;
-  --line-strong: #a39a82;
-  --sea: #1f8590;
-  --sea-wash: rgb(31 133 144 / .12);
-  --accent: #0a6670;
-  --accent-2: #2b7464;
-  --panel: #e8e4da;
-  --hi: rgb(255 255 255 / .45);
-  --veil: 223 219 208;
-  --glass: 228 224 214;
-  --band: 214 208 194;
+  --bg: #e2dccd;          /* washi paper */
+  --bg-2: #d8d0bd;
+  --field: #efe9db;
+  --ink: #1c2a38;         /* sumi with a little indigo */
+  --ink-2: #3c4b59;
+  --ink-3: #56636d;
+  --line: #c7bca3;
+  --line-strong: #a3967a;
+  --sea: #2e6f7c;
+  --sea-wash: rgb(43 79 114 / .1);
+  --accent: #2b4f72;      /* aizome indigo */
+  --accent-2: #2e6f7c;    /* sea */
+  --seal: #a8432f;        /* vermilion, used sparingly like a printer's seal */
+  --panel: #ebe5d6;
+  --hi: rgb(255 255 255 / .4);
+  --print: 3px 3px 0 rgb(43 79 114 / .13);
+  --veil: 226 220 205;
+  --glass: 233 227 213;
+  --band: 216 208 189;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -70,6 +72,7 @@ small, .note { color: var(--ink-3); font-size: 13px; }
 .skip { position: absolute; left: var(--s4); top: -60px; background: var(--accent); color: var(--bg); padding: var(--s2) var(--s4); z-index: 10; }
 .skip:focus { top: var(--s2); }
 main { outline: none; min-height: 60vh; padding-bottom: var(--s8); }
+main:focus-visible { outline: none; } /* focus moves here on navigation for screen readers; no ring around the whole page */
 .c-num, .figures dd, .side-value, .gap-v, .bar-val, .lead-pct { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
 /* Background scene (img/scenery.svg: night sea, moon, clouds, cherry branches) and falling petals.
@@ -79,13 +82,7 @@ main { outline: none; min-height: 60vh; padding-bottom: var(--s8); }
   background: linear-gradient(90deg, rgb(var(--veil) / .15), rgb(var(--veil) / .8) 12%, rgb(var(--veil) / .82) 50%, rgb(var(--veil) / .8) 88%, rgb(var(--veil) / .15)); }
 @media (max-width: 960px) { .scenery::after { background: rgb(var(--veil) / .62); } }
 :root[data-theme=day] .scenery { background-image: url(../img/scenery-day.svg); }
-:root[data-theme=day] .scenery::after { opacity: .9; }
 :root[data-theme=day] .petals { display: none; } /* the daytime scene is sea only, no sakura */
-/* map header picture: full strength on sand; the white series chip needs an edge */
-:root[data-theme=day] .head-cover { opacity: .9; }
-:root[data-theme=day] .chip { box-shadow: inset 0 0 0 1px rgb(16 40 58 / .35); }
-/* game tiles sit on dark photos in both themes */
-:root[data-theme=day] .tile { --ink: #e4ecf1; --ink-2: #c3d1db; --accent: #5cd0d6; color: var(--ink); }
 .petals { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .petal { position: absolute; top: -40px; will-change: translate, transform; width: var(--w); height: calc(var(--w) * .78); border-radius: 150% 0 150% 0;
   background: radial-gradient(circle at 30% 30%, #fbd9e5, #ef9dbb 60%, #d8729a); opacity: .85;
@@ -541,3 +538,78 @@ a.col[aria-current] .col-l { color: var(--accent); font-weight: 500; }
 @media (prefers-reduced-motion: no-preference) {
   .rule-bar > span, .bar-fill { transition: width .4s ease-out; }
 }
+
+
+/* ===== Daytime coast theme =====================================================================
+   Woodblock-print afternoon: washi paper, indigo ink, sea teal, a vermilion seal used sparingly.
+   Panels are printed blocks (hard offset shadow), not glass. The night theme above is untouched. */
+:root[data-theme=day] body { background: var(--bg); }
+:root[data-theme=day] ::selection { background: var(--accent); color: #f3eee2; }
+:root[data-theme=day] .scenery::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, rgb(var(--veil) / .05), rgb(var(--veil) / .87) 13%, rgb(var(--veil) / .91) 50%, rgb(var(--veil) / .87) 87%, rgb(var(--veil) / .05)); }
+@media (max-width: 960px) { :root[data-theme=day] .scenery::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"), rgb(var(--veil) / .8); } }
+:root[data-theme=day] .head-cover { /* the track picture as a mounted print, not a faded vignette */
+  -webkit-mask-image: none; mask-image: none; opacity: 1; top: var(--s4); bottom: auto; width: 232px; aspect-ratio: 4 / 3;
+  border: 6px solid var(--panel); outline: 1px solid var(--line-strong); box-shadow: var(--print); rotate: 1.5deg; filter: saturate(.8) sepia(.12); }
+:root[data-theme=day] .chip { box-shadow: inset 0 0 0 1px rgb(28 42 56 / .4); }
+
+/* header: paper strip with a printed double rule; the TAS badge becomes a seal */
+:root[data-theme=day] .masthead { background: rgb(var(--glass) / .93); border-bottom: 3px double var(--line-strong); }
+:root[data-theme=day] .brand-tas { background: var(--seal); color: #f4ece0; border-radius: 2px; }
+:root[data-theme=day] .mark { stroke: var(--accent-2); }
+:root[data-theme=day] .nav a[aria-current] { border-bottom-color: var(--seal); }
+:root[data-theme=day] .theme-btn { color: var(--accent); background: var(--field); }
+:root[data-theme=day] .site-search input, :root[data-theme=day] .filters input[type=search], :root[data-theme=day] .filters select { background: var(--field); }
+
+/* section heads: a small inked wave instead of the bar */
+:root[data-theme=day] .sec-head { border-bottom-color: var(--line-strong); }
+:root[data-theme=day] .sec-head::after { width: 46px; height: 7px; bottom: -4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 7'%3E%3Cpath d='M1 4.5c3.7-3.6 7.3-3.6 11 0s7.3 3.6 11 0 7.3-3.6 11 0 7.3 3.6 11 0' fill='none' stroke='%232b4f72' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") left center / 46px 7px no-repeat; }
+:root[data-theme=day] th { border-bottom: 3px double var(--line-strong); color: var(--ink-3); }
+
+/* printed blocks */
+:root[data-theme=day] :is(.hero .figures > div, .figures.facts > div, .figures.pl-figs > div, .ledger, .filters, .pod, .pl-rank, .tmtas, .video, .lead .figures > div) {
+  background: var(--panel); border: 1px solid var(--line-strong); box-shadow: var(--print); }
+:root[data-theme=day] .pod-1 { border-color: var(--accent); box-shadow: 4px 4px 0 rgb(43 79 114 / .22); }
+:root[data-theme=day] .pod-1 .pod-rank, :root[data-theme=day] .pl-rank { color: var(--seal); }
+:root[data-theme=day] .gap { border-color: var(--line-strong); }
+:root[data-theme=day] .tags > span { background: var(--field); border-color: var(--line-strong); }
+:root[data-theme=day] .button { border-color: var(--line-strong); background: var(--field); }
+:root[data-theme=day] .button:hover { background: var(--accent); border-color: var(--accent); color: #f3eee2; }
+:root[data-theme=day] .button.primary { background: var(--accent); border-color: var(--accent); color: #f3eee2; box-shadow: 2px 2px 0 rgb(28 42 56 / .25); }
+:root[data-theme=day] .button.primary:hover { background: var(--ink); border-color: var(--ink); }
+:root[data-theme=day] .flag.new { background: var(--seal); border-color: var(--seal); color: #f4ece0; }
+:root[data-theme=day] .scope input:checked + span { background: var(--accent); border-color: var(--accent); color: #f3eee2; }
+:root[data-theme=day] .sorts [aria-pressed=true], :root[data-theme=day] .sorts [aria-current] { background: var(--accent); color: #f3eee2; }
+
+/* numbers and bars in indigo and sea, like a tide table */
+:root[data-theme=day] .lead h1 .big { color: var(--accent); }
+:root[data-theme=day] .side:first-child .side-value { color: var(--accent); }
+:root[data-theme=day] .gap-v, :root[data-theme=day] .lead-pct { color: var(--accent-2); }
+:root[data-theme=day] .rule-bar > span, :root[data-theme=day] .bar-fill, :root[data-theme=day] .share span { background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+:root[data-theme=day] .bar-track, :root[data-theme=day] .rule-bar { background-color: var(--field); }
+:root[data-theme=day] .col-bar > span { background: linear-gradient(180deg, var(--accent-2), var(--accent)); }
+:root[data-theme=day] .col-bar > .col-x { background: #c2b08c; }
+:root[data-theme=day] a.col:hover .col-bar > span, :root[data-theme=day] a.col:focus-visible .col-bar > span { background: var(--sea); }
+:root[data-theme=day] a.col[aria-current] .col-bar > span { background: var(--seal); }
+:root[data-theme=day] .legend i { background: var(--accent); }
+:root[data-theme=day] .legend i.x { background: #c2b08c; }
+
+/* game tiles: dark photos in a paper mount */
+:root[data-theme=day] .tile { --ink: #eef2f4; --ink-2: #cfdae1; --accent: #8fd3d6; color: var(--ink); border: 4px solid var(--panel); outline: 1px solid var(--line-strong); box-shadow: var(--print); }
+:root[data-theme=day] .tile:hover, :root[data-theme=day] .tile:focus-visible { outline-color: var(--accent); }
+
+/* 3D panel: a chart grid printed on paper */
+:root[data-theme=day] .v3d-facade { background: linear-gradient(transparent 55%, rgb(46 111 124 / .1)),
+  repeating-linear-gradient(90deg, transparent 0 39px, var(--line) 39px 40px), repeating-linear-gradient(0deg, transparent 0 39px, var(--line) 39px 40px), var(--panel); }
+:root[data-theme=day] .v3d-dialog::backdrop { background: rgb(28 42 56 / .55); }
+
+/* footer: the deep sea below the shore, waves on its edge */
+:root[data-theme=day] .site-foot { --ink: #eef0ea; --ink-2: #c3cfd3; --ink-3: #9fb0b7; --line: #3b5568; --line-strong: #56718a; --accent: #9fd3d4;
+  position: relative; border-top: 0; color: var(--ink-2); background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06'%3E%3Ccircle cx='0' cy='20' r='19'/%3E%3Ccircle cx='0' cy='20' r='13'/%3E%3Ccircle cx='40' cy='20' r='19'/%3E%3Ccircle cx='40' cy='20' r='13'/%3E%3Ccircle cx='20' cy='10' r='19'/%3E%3Ccircle cx='20' cy='10' r='13'/%3E%3C/g%3E%3C/svg%3E"), #24394c; }
+:root[data-theme=day] .site-foot::before { content: ""; position: absolute; left: 0; right: 0; top: -11px; height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12'%3E%3Cpath d='M0 12V7c7.5-6 15-6 22.5 0S37.5 13 45 7 52.5 1 60 7v5z' fill='%2324394c'/%3E%3C/svg%3E") left bottom / 60px 12px repeat-x; }
+:root[data-theme=day] .site-foot a { text-decoration-color: rgb(255 255 255 / .35); }
+:root[data-theme=day] .site-foot .mark { stroke: #9fd3d4; }
+:root[data-theme=day] .site-foot .muted { color: var(--ink-3); }
+@media (max-width: 640px) { :root[data-theme=day] .head-cover { width: 84px; border-width: 4px; top: 2px; } }
