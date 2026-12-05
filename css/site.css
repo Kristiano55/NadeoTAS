@@ -27,8 +27,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; color: var(--ink);
-  background: radial-gradient(1200px 520px at 78% -120px, rgb(42 143 154 / .16), transparent 70%) no-repeat, var(--bg);
+  margin: 0; color: var(--ink); background: var(--bg);
   font: 400 16px/1.6 var(--sans); font-feature-settings: "palt" 0;
 }
 ::selection { background: var(--sea); color: #fff; }
@@ -47,6 +46,20 @@ small, .note { color: var(--ink-3); font-size: 13px; }
 .skip:focus { top: var(--s2); }
 main { outline: none; min-height: 60vh; padding-bottom: var(--s8); }
 .c-num, .figures dd, .side-value, .gap-v, .bar-val, .lead-pct { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* Background scene (img/scenery.svg: night sea, moon, clouds, cherry branches) and falling petals.
+   A veil darkens the reading column so text keeps its contrast; the art shows at the edges. */
+.scenery { position: fixed; inset: 0; z-index: -2; background: var(--bg) url(../img/scenery.svg) center bottom / cover no-repeat; }
+.scenery::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(8 18 27 / .15), rgb(8 18 27 / .8) 12%, rgb(8 18 27 / .82) 50%, rgb(8 18 27 / .8) 88%, rgb(8 18 27 / .15)); }
+@media (max-width: 960px) { .scenery::after { background: rgb(8 18 27 / .62); } }
+.petals { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.petal { position: absolute; top: -40px; width: var(--w); height: calc(var(--w) * .78); border-radius: 150% 0 150% 0;
+  background: radial-gradient(circle at 30% 30%, #fbd9e5, #ef9dbb 60%, #d8729a); opacity: .85;
+  animation: fall var(--t) linear var(--d) infinite, sway calc(var(--t) / 4) ease-in-out var(--d) infinite alternate; }
+@keyframes fall { to { top: 105vh; } }
+@keyframes sway { from { transform: translateX(-30px) rotate(-20deg); } to { transform: translateX(40px) rotate(200deg); } }
+@media (prefers-reduced-motion: reduce) { .petals { display: none; } }
 
 /* Masthead */
 .masthead { border-bottom: 1px solid var(--line); background: rgb(10 22 32 / .86); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 5; }
@@ -106,7 +119,7 @@ input:focus, select:focus { border-color: var(--accent); outline: none; box-shad
 .sec-head .more, .sec-head .aside { font-size: 14px; color: var(--ink-2); }
 .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s7); }
 .cols-2.narrow { gap: 0 var(--s6); }
-.band { background: var(--bg-2); margin-top: var(--s7); padding-bottom: var(--s6); box-shadow: 0 0 0 100vmax var(--bg-2); clip-path: inset(0 -100vmax); }
+.band { background: rgb(15 32 45 / .82); margin-top: var(--s7); padding-bottom: var(--s6); box-shadow: 0 0 0 100vmax rgb(15 32 45 / .82); clip-path: inset(0 -100vmax); }
 .band .sec-head { margin-top: var(--s6); }
 .intro { max-width: 46em; color: var(--ink-2); }
 .notice { padding-top: var(--s8); }
