@@ -6,7 +6,7 @@ import { heading, progress, recordsTable, href, ext } from '../ui.js';
 export function gameTiles(site) {
   return `<ul class="tiles">${site.games.map((g) => {
     const s = summarise(site.records.filter((r) => r.game === g.id));
-    const bg = g.cover ? ` style="--cover:url('${esc(g.cover.path)}')"` : '';
+    const bg = g.cover ? ` style="background-image:url('${esc(g.cover.path)}')"` : '';
     return `<li><a class="tile${g.cover ? '' : ' no-cover'}" href="${href.game(g.id)}"${bg}${g.cover ? ` title="Picture: ${esc(g.cover.map)} on TMX"` : ''}>
       <span class="t-short">${esc(g.short)}</span>
       <span class="t-name">${esc(g.name)}</span>

@@ -148,7 +148,7 @@ table.plain td.muted { font-size: 13px; }
 .tile {
   position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 1; padding: var(--s4);
   text-decoration: none; color: var(--ink); border: 1px solid var(--line-strong); overflow: hidden; isolation: isolate;
-  background: var(--bg-2) var(--cover, none) center / cover no-repeat;
+  background: var(--bg-2) center / cover no-repeat;
 }
 .tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,22,32,.15) 30%, rgba(10,22,32,.92) 85%); transition: background .2s; }
 .tile.no-cover { background-image: radial-gradient(120% 90% at 100% 0%, var(--sea-wash), transparent 60%); }
