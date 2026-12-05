@@ -6,6 +6,8 @@
 <title>Nadeo TAS · Tool-assisted records on Nadeo tracks</title>
 <meta name="description" content="Tool-assisted (TAS) records on every Nadeo TrackMania track, from TrackMania Original to TrackMania², compared with the best real-time runs.">
 <meta name="theme-color" content="#0a1620">
+<!-- daytime theme, if chosen before: set before the first paint so the page never flashes dark -->
+<script>try { if (localStorage.getItem('nadeo.theme') === 'day') document.documentElement.dataset.theme = 'day'; } catch {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1620'/%3E%3Cpath d='M5 13c3.5-3 7.5-3 11 0s7.5 3 11 0M5 20c3.5-3 7.5-3 11 0s7.5 3 11 0' fill='none' stroke='%235cd0d6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <!-- start the data download now, in parallel with the scripts (js/data.js picks it up) -->
 <script>window.siteData = fetch('data/site.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`Could not load the data (HTTP ${r.status}).`)))); window.siteData.catch(() => {});</script>
@@ -28,6 +30,7 @@
 <link rel="modulepreload" href="js/views/stats.js">
 <link rel="modulepreload" href="js/views/search.js">
 <link rel="modulepreload" href="js/views/about.js">
+<link rel="modulepreload" href="js/views/checks.js">
 <script type="module" src="js/petals.js"></script>
 </head>
 <body>
@@ -52,6 +55,11 @@
       <label><input type="radio" name="scope" value="std" checked><span>Standard</span></label>
       <label><input type="radio" name="scope" value="all"><span>All</span></label>
     </div>
+    <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" title="Daytime beach theme">
+      <span class="visually-hidden">Daytime theme</span>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>
+    </button>
     <form class="site-search" id="site-search" role="search">
       <label class="visually-hidden" for="q">Search maps and TASers</label>
       <input id="q" name="q" type="search" placeholder="Search maps, TASers" autocomplete="off">

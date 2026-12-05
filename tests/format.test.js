@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { esc, fmtTime, fmtTotal, fmtDiff, fmtValue, fmtDate, pct } from '../js/format.js';
-import { index, setScope, summarise, filterRecords, search, savedPct, tmtasAhead, perYear, beatenRuns, funFacts, markNew, missingFromSheet } from '../js/data.js';
+import { index, setScope, summarise, filterRecords, search, savedPct, tmtasAhead, perYear, beatenRuns, funFacts, markNew, missingFromSheet, mergeDetails } from '../js/data.js';
 
 test('times', () => {
   assert.equal(fmtTime(17390), '17.39');
@@ -105,4 +105,13 @@ test('new since last visit and missing-from-sheet lists', () => {
   markNew(real, snap);
   assert.deepEqual(real.records.filter((x) => x.isNew).map((x) => x.id), [r.id]);
   assert.ok(missingFromSheet(real).every((x) => x.tmtas.v < (x.tas?.v ?? Infinity)));
+});
+
+test('per-game details merge back into the records', () => {
+  const real = index(JSON.parse(readFileSync(new URL('../data/site.json', import.meta.url))));
+  const a01 = real.recordById.get('tmnf/a01');
+  assert.ok(!a01.tas.links.replay && !a01.cats && !a01.tmx);
+  mergeDetails(real, JSON.parse(readFileSync(new URL('../data/games/tmnf.json', import.meta.url))));
+  assert.ok(a01.tas.links.replay && a01.tas.links.video && a01.cats && a01.tmx && a01.tmtas.url);
+  assert.ok(a01.history.every((h) => Object.keys(h.links).length));
 });

@@ -1,4 +1,5 @@
-"""Turns data/raw/ (sheet CSVs, sheet links, TMTAS tracks) into data/site.json, the one file the site loads.
+"""Turns data/raw/ (sheet CSVs, sheet links, TMTAS tracks) into data/site.json (loaded on every visit) and
+data/games/<game>.json (download links and category times, loaded when needed).
 
 Run: python3 scripts/build.py   (stdlib only)
 """
@@ -413,12 +414,60 @@ def compact(site):
     return out
 
 
+def split(site):
+    """site.json keeps what every page needs; each game's links (except TAS videos), TMX and TMTAS details,
+    TMNF category times and history links go to data/games/<game>.json, which the site fetches only when a map page or the
+    checks page needs them. Returns (core, {game: details})."""
+    core = compact(site)
+    vid = lambda links: {"video": links["video"]} if links.get("video") else {}
+    details, records = {}, []
+    for r in core["records"]:
+        r, d = dict(r), {}
+        for k in ("tas", "rta"):
+            if r.get(k):
+                keep = vid(r[k]["links"]) if k == "tas" else {}  # the TASes page filters on "has a video"
+                if r[k]["links"] != keep:
+                    d[k] = {x: v for x, v in r[k]["links"].items() if x not in keep}
+                r[k] = r[k] | {"links": keep}
+        if r.get("history"):
+            d["history"] = [h["links"] for h in r["history"]]
+            r["history"] = [h | {"links": {}} for h in r["history"]]
+        for k in ("cats", "tmx"):
+            if k in r:
+                d[k] = r.pop(k)
+        if r.get("tmtas"):
+            d["tmtas"], r["tmtas"] = r["tmtas"], {"v": r["tmtas"]["v"]}  # the time is enough for the TMTAS flag
+        if d:
+            details.setdefault(r["game"], {})[r["id"]] = d
+        records.append(r)
+    return core | {"records": records}, details
+
+
+def published_records():
+    """The records as last written by split(), with their links merged back (for log_beaten)."""
+    core = json.loads((ROOT / "data" / "site.json").read_text())
+    details = {}
+    for f in (ROOT / "data" / "games").glob("*.json"):
+        details |= json.loads(f.read_text())
+    for r in core["records"]:
+        d = details.get(r["id"], {})
+        for k in ("tas", "rta"):
+            if r.get(k):
+                r[k]["links"] = r[k].get("links", {}) | d.get(k, {})  # log_beaten only reads tas
+    return core["records"]
+
+
 if __name__ == "__main__":
     out = ROOT / "data" / "site.json"
     site = build()
-    if out.exists() and log_beaten(json.loads(out.read_text())["records"], site["records"], time.strftime("%Y-%m-%d")):
+    if out.exists() and log_beaten(published_records(), site["records"], time.strftime("%Y-%m-%d")):
         site = build()  # again, so the newly beaten runs are in the history
-    out.write_text(json.dumps(compact(site), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    core, details = split(site)
+    out.write_text(json.dumps(core, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (ROOT / "data" / "games").mkdir(exist_ok=True)
+    for g in site["games"]:
+        (ROOT / "data" / "games" / f"{g['id']}.json").write_text(
+            json.dumps(details.get(g["id"], {}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n = len(site["records"])
     done = sum(1 for r in site["records"] if r["tas"] and not r["alt"])
     print(f"site.json: {n} records ({done} with a TAS), {len(site['players'])} players, as of {site['asOf']}", file=sys.stderr)

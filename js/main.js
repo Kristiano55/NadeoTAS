@@ -1,5 +1,5 @@
 // Entry point: loads the data once, then renders the view named by the URL hash.
-import { load, setScope, markNew } from './data.js';
+import { load, setScope, markNew, loadDetails } from './data.js';
 import { esc, fmtDate } from './format.js';
 import { wire as wireInputs } from './inputs.js';
 import { wireSort } from './ui.js';
@@ -39,6 +39,17 @@ function render() {
     document.title = 'Page not found · Nadeo TAS';
     return;
   }
+  const games = mod.needs?.(site, args); // per-game details (links, category times), fetched on first use
+  if (games?.length) {
+    const at = location.hash;
+    loadDetails(site, games).then(() => { if (location.hash === at) show(mod, name, args, query); })
+      .catch((err) => { view.innerHTML = `<section class="wrap notice" role="alert"><h1>This page could not be loaded</h1><p>${esc(err.message)} <a href="">Reload the page</a>.</p></section>`; });
+    return;
+  }
+  show(mod, name, args, query);
+}
+
+function show(mod, name, args, query) {
   const out = mod.render(site, args, query, name);
   view.innerHTML = out.html;
   document.title = out.title ? `${out.title} · Nadeo TAS` : 'Nadeo TAS · Tool-assisted records on Nadeo tracks';
@@ -58,6 +69,22 @@ const scopeAll = document.querySelector('.scope input[value=all]');
 document.querySelector('.scope').addEventListener('change', () => {
   try { localStorage.setItem(ALT_KEY, scopeAll.checked ? '1' : '0'); } catch { /* private mode: setting lasts this visit */ }
   if (site) { setScope(site, scopeAll.checked); render(); }
+});
+
+// Theme: night sea (default) or daytime beach, remembered per browser; index.html applies it before first paint
+const themeBtn = document.getElementById('theme-btn');
+const setTheme = (day) => {
+  document.documentElement.toggleAttribute('data-theme', day);
+  if (day) document.documentElement.dataset.theme = 'day';
+  themeBtn.setAttribute('aria-pressed', String(day));
+  themeBtn.title = day ? 'Night sea theme' : 'Daytime beach theme';
+  document.querySelector('meta[name=theme-color]').content = day ? '#f3efe6' : '#0a1620';
+};
+setTheme(document.documentElement.dataset.theme === 'day');
+themeBtn.addEventListener('click', () => {
+  const day = themeBtn.getAttribute('aria-pressed') !== 'true';
+  setTheme(day);
+  try { localStorage.setItem('nadeo.theme', day ? 'day' : 'night'); } catch { /* private mode: lasts this visit */ }
 });
 
 let lastPath = null;

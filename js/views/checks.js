@@ -49,3 +49,6 @@ export function render(site) {
   </section>`;
   return { html, title: 'Sheet checks' };
 }
+
+/** Dead links and TMTAS details of every game. */
+export const needs = (site) => site.games.map((g) => g.id);

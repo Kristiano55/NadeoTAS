@@ -30,10 +30,17 @@ export function people(site, names) {
 
 const LINK_LABELS = { video: 'Video', replay: 'Replay', inputs: 'Inputs', viewer: '3D' };
 
+/** BigBang1112's 3D replay viewer (3d.gbx.tools). It loads a replay from any URL that allows cross-origin reads,
+ * which GitHub Pages does, so our stored copy works for every mirrored replay; else the sheet's own viewer link. */
+export const viewerUrl = (links = {}) => (links.replayFile
+  ? `https://3d.gbx.tools/view/replay?url=${encodeURIComponent(new URL(links.replayFile, globalThis.location?.href || 'https://example.invalid/').href)}`
+  : links.viewer || null);
+
 /** Links of a TAS (or RTA) entry. Stored inputs open in a panel with a Copy button (js/inputs.js);
  * stored replays download from this site; everything else links out. */
 export const linkSet = (links = {}, label = '') =>
-  Object.entries(LINK_LABELS).filter(([k]) => links[k]).map(([k, l]) => {
+  Object.entries(LINK_LABELS).filter(([k]) => (k === 'viewer' ? viewerUrl(links) : links[k])).map(([k, l]) => {
+    if (k === 'viewer') return ext(viewerUrl(links), l);
     const own = links[`${k}File`];
     if (own && k === 'inputs') return `<button type="button" class="link-btn" data-inputs="${esc(own)}" data-label="${esc(label)}" aria-expanded="false">${l}</button>`;
     if (own) return `<a class="own" href="${esc(own)}" download title="Stored copy. Original: ${esc(links[k])}">${l}</a>`;

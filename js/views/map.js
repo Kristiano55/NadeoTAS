@@ -1,6 +1,6 @@
 import { esc, fmtValue, fmtTime, fmtDiff, fmtDate, pct } from '../format.js';
 import { savedPct, tmtasAhead } from '../data.js';
-import { heading, people, linkSet, ext, href, empty, gameName, series, seriesChip, SERIES, envIcon } from '../ui.js';
+import { heading, people, linkSet, ext, href, empty, gameName, series, seriesChip, SERIES, envIcon, viewerUrl } from '../ui.js';
 
 const base = (name) => name.replace(/\s+\(.*\)$/, '').split(' - ')[0].replace(/ One Lap$/, '').trim();
 
@@ -16,6 +16,18 @@ function video(url) {
   return `<figure class="video"><button type="button" class="video-facade" data-yt="${esc(id)}" aria-label="Play the TAS video">
     <img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
     <span class="play">Play video</span></button></figure>`;
+}
+
+/** The TAS (and RTA) replay in BigBang1112's 3D viewer, embedded on request; the viewer allows framing. */
+function viewer3d(r) {
+  const runs = [['TAS', r.tas], ['RTA', r.rta]].map(([l, e]) => [l, e && viewerUrl(e.links)]).filter(([, u]) => u);
+  if (!runs.length) return '';
+  return `<figure class="video viewer3d"><div class="v3d-facade">
+      <p class="v3d-title">Watch the replay in 3D</p>
+      <p class="v3d-note">Plays the stored replay file in <a href="https://3d.gbx.tools/" target="_blank" rel="noopener noreferrer">3D Gbx Tools</a> by BigBang1112, with free camera and inputs.</p>
+      <p class="v3d-btns">${runs.map(([l, u]) => `<button type="button" class="button small${l === 'TAS' ? ' primary' : ''}" data-v3d="${esc(u)}" data-label="${l}">${l} replay</button>`).join('')}
+        ${ext(runs[0][1], 'Open full screen')}</p>
+    </div></figure>`;
 }
 
 function ledger(site, r) {
@@ -107,7 +119,7 @@ export function render(site, args) {
       ${r.tmx ? `<p class="map-links">${ext(r.tmx, 'Track on TMX')}</p>` : ''}
     </header>
     ${ledger(site, r)}
-    ${r.tas ? video(r.tas.links.video) : ''}
+    <div class="media">${r.tas ? video(r.tas.links.video) : ''}${viewer3d(r)}</div>
     ${tmtas(r)}
     ${cats(site, r)}
     ${history(site, r)}
@@ -117,8 +129,16 @@ export function render(site, args) {
 }
 
 export function mount(el) {
+  el.querySelector('.viewer3d')?.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v3d]');
+    if (!b) return;
+    e.currentTarget.innerHTML = `<iframe src="${esc(b.dataset.v3d)}" title="${esc(b.dataset.label)} replay in 3D" allow="fullscreen; gamepad" allowfullscreen></iframe>`;
+  });
   el.querySelector('.video-facade')?.addEventListener('click', (e) => {
     const id = e.currentTarget.dataset.yt;
     e.currentTarget.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1" title="TAS video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   });
 }
+
+/** Map pages need their game's links and category times (see loadDetails). */
+export const needs = (site, args) => (site.gameById.has(args[0]) ? [args[0]] : []);

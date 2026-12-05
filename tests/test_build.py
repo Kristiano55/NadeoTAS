@@ -197,6 +197,24 @@ class History(unittest.TestCase):
         self.assertEqual(new[0]["history"][1]["links"], {"replay": "u"})
 
 
+class Split(unittest.TestCase):
+    def test_split_loses_nothing(self):
+        site = build.build()
+        full = build.compact(site)
+        core, details = build.split(site)
+        for r, f in zip(core["records"], full["records"]):
+            d = details.get(r["game"], {}).get(r["id"], {})
+            for k in ("tas", "rta"):
+                if f.get(k):
+                    self.assertEqual(r[k]["links"] | d.get(k, {}), f[k]["links"], r["id"])
+            for i, h in enumerate(f.get("history", [])):
+                self.assertEqual(r["history"][i]["links"] | d["history"][i], h["links"])
+            if f.get("tmtas"):
+                self.assertEqual(d["tmtas"], f["tmtas"])
+            for k in ("cats", "tmx"):
+                self.assertEqual(d.get(k), f.get(k), (r["id"], k))
+
+
 if __name__ == "__main__":
     unittest.main()
 

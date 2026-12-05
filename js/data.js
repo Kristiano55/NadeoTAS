@@ -7,6 +7,35 @@ export async function load(url = 'data/site.json') {
   return index(await res.json());
 }
 
+const detailsLoaded = new Map();
+/** Fetches data/games/<game>.json once per game and merges it into the records (links, TMX and TMTAS details,
+ * TMNF category times). Only map pages and the checks page need it, so a first visit skips it. */
+export function loadDetails(site, games) {
+  return Promise.all(games.map((g) => {
+    if (!detailsLoaded.has(g)) {
+      detailsLoaded.set(g, fetch(`data/games/${g}.json`, { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`Could not load the ${g} details (HTTP ${r.status}).`))))
+        .then((d) => mergeDetails(site, d))
+        .catch((e) => { detailsLoaded.delete(g); throw e; }));
+    }
+    return detailsLoaded.get(g);
+  }));
+}
+
+/** Puts a game's details back where the full build had them (mutating in place, so copies made by
+ * beatenRuns see the links too). */
+export function mergeDetails(site, details) {
+  for (const [id, d] of Object.entries(details)) {
+    const r = site.recordById.get(id);
+    if (!r) continue;
+    for (const k of ['tas', 'rta']) if (r[k] && d[k]) Object.assign(r[k].links ||= {}, d[k]);
+    (d.history || []).forEach((links, i) => { if (r.history?.[i]) Object.assign(r.history[i].links ||= {}, links); });
+    if (d.tmtas) Object.assign(r.tmtas ||= {}, d.tmtas);
+    if (d.cats) r.cats = d.cats;
+    if (d.tmx) r.tmx = d.tmx;
+  }
+}
+
 /** Adds lookups to the raw site object. */
 export function index(site) {
   site.playersStd = site.players;

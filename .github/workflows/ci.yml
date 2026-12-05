@@ -13,5 +13,5 @@ jobs:
         with:
           node-version: 22
       - name: data/site.json is up to date with data/raw
-        run: python3 scripts/build.py && git diff --exit-code data/site.json
+        run: python3 scripts/build.py && git diff --exit-code data/site.json data/games
       - run: npm test
