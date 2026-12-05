@@ -5,13 +5,13 @@
   "path": "img/games/demo.jpg"
  },
  "env": {
-  "Bay": "img/env/bay.svg",
-  "Coast": "img/env/coast.svg",
-  "Desert": "img/env/desert.svg",
-  "Island": "img/env/island.svg",
-  "Rally": "img/env/rally.svg",
-  "Snow": "img/env/snow.svg",
-  "Stadium": "img/env/stadium.svg"
+  "Bay": "img/env/bay.png",
+  "Coast": "img/env/coast.png",
+  "Desert": "img/env/desert.png",
+  "Island": "img/env/island.png",
+  "Rally": "img/env/rally.png",
+  "Snow": "img/env/snow.png",
+  "Stadium": "img/env/stadium.png"
  },
  "envMissing": [
   "Canyon",
