@@ -1,6 +1,7 @@
 // Loads data/site.json and derives what the views need. Everything except load() is pure.
 
 export async function load(url = 'data/site.json') {
+  if (globalThis.siteData) return index(await globalThis.siteData); // already started by index.html
   const res = await fetch(url, { cache: 'no-cache' }); // revalidate: a stale copy would not match freshly deployed code
   if (!res.ok) throw new Error(`Could not load the data (HTTP ${res.status}).`);
   return index(await res.json());

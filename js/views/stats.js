@@ -11,7 +11,7 @@ export function render(site, args, q) {
   const link = (n) => { const p = playerFor(site, n); return p ? `<a href="${href.player(p)}">${esc(n)}</a>` : esc(n); };
 
   const html = `<section class="wrap">
-    ${heading('Statistics')}
+    ${heading('Statistics', '', 'h1')}
     <p class="intro">${site.alt ? 'All maps, alt categories and alternate runs included.' : 'Standard tracks only. Switch “Categories” at the top to All to include the rest.'} Time saved is RTA minus TAS on maps that have both.</p>
     <div class="cols-2">
       <section>${heading('TASes by year')}
@@ -50,7 +50,7 @@ function yearList(site, year, beaten) {
 export function mount(el, site, args, q) {
   // bring the new list into sight without hiding the chart that was just clicked
   const top = q.year && el.querySelector('#year-list')?.getBoundingClientRect().top;
-  if (top > innerHeight - 160) scrollBy({ top: top - innerHeight * 0.45, behavior: 'smooth' });
+  if (top > innerHeight - 160) scrollBy({ top: top - innerHeight * 0.45, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 /** "TMNF A01–A15": the maps whose history the sheet keeps. */

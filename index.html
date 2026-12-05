@@ -7,11 +7,27 @@
 <meta name="description" content="Tool-assisted (TAS) records on every Nadeo TrackMania track, from TrackMania Original to TrackMania², compared with the best real-time runs.">
 <meta name="theme-color" content="#0a1620">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1620'/%3E%3Cpath d='M5 13c3.5-3 7.5-3 11 0s7.5 3 11 0M5 20c3.5-3 7.5-3 11 0s7.5 3 11 0' fill='none' stroke='%235cd0d6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- start the data download now, in parallel with the scripts (js/data.js picks it up) -->
+<script>window.siteData = fetch('data/site.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`Could not load the data (HTTP ${r.status}).`)))); window.siteData.catch(() => {});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<!-- fonts load without blocking the first paint (text shows in the fallback font for a moment) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap"></noscript>
 <link rel="stylesheet" href="css/site.css">
 <script type="module" src="js/main.js"></script>
+<link rel="modulepreload" href="js/data.js">
+<link rel="modulepreload" href="js/format.js">
+<link rel="modulepreload" href="js/inputs.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/views/home.js">
+<link rel="modulepreload" href="js/views/records.js">
+<link rel="modulepreload" href="js/views/map.js">
+<link rel="modulepreload" href="js/views/games.js">
+<link rel="modulepreload" href="js/views/players.js">
+<link rel="modulepreload" href="js/views/stats.js">
+<link rel="modulepreload" href="js/views/search.js">
+<link rel="modulepreload" href="js/views/about.js">
 <script type="module" src="js/petals.js"></script>
 </head>
 <body>

@@ -336,10 +336,21 @@ def build():
     return site
 
 
+def compact(site):
+    """What the browser downloads: records without null/false fields (the site treats missing the same) and
+    players without their record-id lists (the site finds a player's runs from the records)."""
+    drop = lambda d: {k: v for k, v in d.items() if v is not None and v is not False}
+    out = dict(site)
+    out["records"] = [drop(r) | {k: drop(r[k]) for k in ("tas", "rta") if r.get(k)} for r in site["records"]]
+    for key in ("players", "playersAll"):
+        out[key] = [{k: v for k, v in p.items() if k != "records"} for p in site[key]]
+    return out
+
+
 if __name__ == "__main__":
     site = build()
     out = ROOT / "data" / "site.json"
-    out.write_text(json.dumps(site, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    out.write_text(json.dumps(compact(site), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n = len(site["records"])
     done = sum(1 for r in site["records"] if r["tas"] and not r["alt"])
     print(f"site.json: {n} records ({done} with a TAS), {len(site['players'])} players, as of {site['asOf']}", file=sys.stderr)

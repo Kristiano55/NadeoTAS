@@ -5,7 +5,7 @@ import { gameTiles } from './home.js';
 
 function list(site) {
   return { title: 'Games', html: `<section class="wrap">
-    ${heading('Games')}
+    ${heading('Games', '', 'h1')}
     <p class="intro">${site.alt ? 'Completion counts every map in the sheet, including alt categories (No Cut, One Lap and others) and alternate runs.' : 'Completion counts the standard tracks of each game. Switch “Categories” at the top to All to include No Cut, One Lap and alternate runs.'}</p>
     <div class="wide-tiles">${gameTiles(site)}</div></section>` };
 }
@@ -67,7 +67,7 @@ export function render(site, args, q, name) {
 function envMenu(site, g, all, envList, picked, NONE) {
   const opts = [...envList.map((e) => [e, envIcon(site, e, true)]), ...(all.some((r) => !r.env) ? [[NONE, '<span class="env">Other maps</span>']] : [])];
   const n = (e) => all.filter((r) => (r.env || NONE) === e).length;
-  return `<aside class="env-menu" aria-labelledby="env-h"><form id="env-filter">
+  return `<aside class="env-menu" aria-labelledby="env-h"><form id="env-filter" role="group" aria-labelledby="env-h">
     <h2 id="env-h">Environments</h2>
     ${opts.map(([e, label]) => `<label><input type="checkbox" name="env" value="${esc(e)}"${!picked || picked.has(e) ? ' checked' : ''}>${label}<span class="env-n">${n(e)}</span></label>`).join('')}
     <p class="env-all"><button type="button" class="link-btn" data-env="all">All</button> · <button type="button" class="link-btn" data-env="none">None</button></p>

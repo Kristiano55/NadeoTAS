@@ -69,7 +69,7 @@ test('TMTAS flag ignores ±10 ms storage rounding', () => {
 test('built data loads and every record links somewhere real', () => {
   const real = index(JSON.parse(readFileSync(new URL('../data/site.json', import.meta.url))));
   assert.ok(real.records.length > 1000);
-  for (const p of real.players) for (const id of p.records) assert.ok(real.recordById.has(id), id);
+  for (const p of real.players) assert.ok(p.tases > 0 && p.name, p.id);
   for (const r of real.records) assert.ok(real.gameById.has(r.game), r.id);
 });
 

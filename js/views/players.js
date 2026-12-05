@@ -17,7 +17,7 @@ function list(site, q) {
   const rows = ranked.filter((p) => !query || [p.name, ...p.aka].some((n) => n.toLowerCase().includes(query)));
   const th = (k) => `<th scope="col" class="c-num"${k === sort ? ' aria-sort="descending"' : ''}><a href="#/players?${new URLSearchParams({ ...q, sort: k })}">${SORT_LABELS[k]}</a></th>`;
   const html = `<section class="wrap">
-    ${heading('TASers')}
+    ${heading('TASers', '', 'h1')}
     <p class="intro">Every TASer credited on a current record. A TAS made by N people counts 1 TAS for each of them, a contribution of 1/N, and 1/N of its time saved against RTA. Names that differ only in capitals or spaces are merged.</p>
     <form class="filters" id="pfilter" role="search"><label class="f-q"><span>Find a TASer</span><input type="search" name="q" value="${esc(q.q || '')}" autocomplete="off"></label></form>
     ${rows.length ? `<div class="table-wrap"><table class="board">

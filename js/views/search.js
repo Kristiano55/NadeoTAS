@@ -8,7 +8,7 @@ export function render(site, args, q) {
   if (box && document.activeElement !== box) box.value = query;
   const { maps, players } = search(site, query);
   const html = `<section class="wrap">
-    ${heading(`Search${query ? ': “' + query + '”' : ''}`)}
+    ${heading(`Search${query ? ': “' + query + '”' : ''}`, '', 'h1')}
     ${query.trim().length < 2 ? empty('Type at least two letters in the search box above.') : !maps.length && !players.length ? empty(`Nothing matches “${query}”. Try part of a map name (A08, StadiumB3) or a TASer’s name.`) : `
     <div class="cols-2">
       <section><h3 class="sub-head">TASers <span class="muted">${players.length}</span></h3>

@@ -3,7 +3,7 @@ import { heading, ext } from '../ui.js';
 
 export function render(site) {
   const html = `<section class="wrap prose">
-    ${heading('About')}
+    ${heading('About', '', 'h1')}
     <p>This site presents the community’s <strong>TAS TrackMania Nadeo</strong> spreadsheet: tool-assisted records on Nadeo’s own tracks, compared with the best real-time (RTA) runs. The spreadsheet is the source of truth. Nothing here is entered by hand.</p>
 
     <h3>Where the data comes from</h3>

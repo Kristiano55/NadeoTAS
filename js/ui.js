@@ -12,8 +12,9 @@ export const href = {
 export const ext = (url, label, cls = '') =>
   `<a class="ext ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 
-export const heading = (title, aside = '') =>
-  `<header class="sec-head"><h2>${esc(title)}</h2>${aside}</header>`;
+/** Section heading; level 'h1' for the one page title (styled the same as an h2 section head). */
+export const heading = (title, aside = '', level = 'h2') =>
+  `<header class="sec-head"><${level}>${esc(title)}</${level}>${aside}</header>`;
 
 export const progress = (done, total) =>
   `<span class="rule-bar" role="img" aria-label="${done} of ${total}"><span style="width:${total ? (100 * done) / total : 0}%"></span></span>`;
@@ -53,7 +54,7 @@ export const envIcon = (site, env, withName = false) => {
   return withName || !src ? `<span class="env">${ic}${esc(env)}</span>` : ic;
 };
 
-export const seriesChip = (s, big = '') => (s ? `<span class="chip chip-${s}${big}" title="${SERIES[s]} series"></span>` : '');
+export const seriesChip = (s, big = '') => (s ? `<span class="chip chip-${s}${big}" role="img" aria-label="${SERIES[s]} series" title="${SERIES[s]} series"></span>` : '');
 
 export const gameName = (site, id) => esc(site.gameById.get(id)?.short || id);
 

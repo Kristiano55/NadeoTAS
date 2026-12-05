@@ -61,7 +61,10 @@ let lastPath = null;
 window.addEventListener('hashchange', () => {
   const path = location.hash.split('?')[0];
   render();
-  if (path !== lastPath) window.scrollTo(0, 0); // new page: top; same page with new filters: stay put
+  if (path !== lastPath) { // new page: top, and move focus to it so screen readers read the new page; same page with new filters: stay put
+    window.scrollTo(0, 0);
+    if (!view.contains(document.activeElement)) view.focus({ preventScroll: true });
+  }
   lastPath = path;
 });
 

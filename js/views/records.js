@@ -18,7 +18,7 @@ export function render(site, args, q) {
   const groups = Object.fromEntries([['', 'All groups'], ...uniq(scope.filter((r) => !r.alt).map((r) => r.group)).map((g) => [g, g])]);
 
   const html = `<section class="wrap">
-    ${heading('TASes')}
+    ${heading('TASes', '', 'h1')}
     <form class="filters" id="filters" role="search" aria-label="Filter TASes">
       <label class="f-q"><span>Map or TASer</span><input type="search" name="q" value="${esc(q.q || '')}" placeholder="e.g. A08, Kimura" autocomplete="off"></label>
       <label><span>Game</span><select name="game">${options(games, q.game)}</select></label>
