@@ -146,6 +146,40 @@ class Mirror(unittest.TestCase):
         self.assertEqual(mirror.local_path("u", "replay")[:14], "files/replays/")
 
 
+class SheetSync(unittest.TestCase):
+    def test_csvs_only_when_sheet_changed(self):
+        try:
+            import io, tempfile, openpyxl, sync
+        except ImportError:
+            self.skipTest("needs openpyxl")
+        from unittest import mock
+        wb = openpyxl.Workbook()
+        wb.remove(wb.active)
+        for name in sync.CFG["tabs"]:
+            wb.create_sheet(name.replace("/", ""))["A1"] = "x"
+        calls = []
+
+        def get(url):
+            calls.append(url)
+            if "csv" in url:
+                return b"a,b\n"
+            b = io.BytesIO()
+            wb.save(b)
+            return b.getvalue()
+
+        counts = []
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(sync, "RAW", Path(tmp)), \
+                mock.patch.object(sync, "get", get), mock.patch("builtins.print"):
+            for change in (None, None, "new"):
+                if change:
+                    wb["Main"]["A2"] = change
+                calls.clear()
+                sync.sync_sheet()
+                counts.append(len(calls))
+        n = len(sync.CFG["tabs"]) + 1
+        self.assertEqual(counts, [n, 1, n])  # unchanged sheet: only the xlsx is downloaded
+
+
 if __name__ == "__main__":
     unittest.main()
 
