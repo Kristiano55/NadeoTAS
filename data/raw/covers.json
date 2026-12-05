@@ -4,6 +4,20 @@
   "page": "https://united.tm-exchange.com/trackshow/56906",
   "path": "img/games/demo.jpg"
  },
+ "env": {
+  "Bay": "img/env/bay.svg",
+  "Coast": "img/env/coast.svg",
+  "Desert": "img/env/desert.svg",
+  "Island": "img/env/island.svg",
+  "Rally": "img/env/rally.svg",
+  "Snow": "img/env/snow.svg"
+ },
+ "envMissing": [
+  "Canyon",
+  "Lagoon",
+  "Stadium",
+  "Valley"
+ ],
  "eswc": {
   "map": "A-0",
   "page": "http://nations.tm-exchange.com/main.aspx?action=trackshow&id=741220",

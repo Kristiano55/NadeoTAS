@@ -1,0 +1,12 @@
+0.00-0.03 press up
+0.00-0.01 press down
+0.04-1.65 press up
+0.16 steer -28073
+0.21 steer 475
+1.04 steer 615
+1.08 steer 0
+1.57 steer 3500
+1.62 steer 0
+1.62-1.63 press down
+1.65-1.66 press down
+1.66 press up
