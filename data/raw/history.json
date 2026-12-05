@@ -15,5 +15,20 @@
 "viewer": "https://3d.gbx.tools/view/replay?gd=18cSlYy8bT6QXVaWm40ZC4dpYh8rN0VO5"
 },
 "beatenOn": "2026-12-05"
+},
+{
+"id": "remakes/tmn-bonus-b-6",
+"cat": "Standard",
+"v": 24850,
+"by": [
+"DELETE_CLUB"
+],
+"date": "2025-01-23",
+"links": {
+"video": "https://www.youtube.com/watch?v=XPFsAqmu44g&t=340s",
+"replay": "https://drive.google.com/file/d/14iK5__fv7kSUwnxprHEWYh8MUXfJJMAa/view?usp=drive_link",
+"inputs": "https://pastebin.com/c6CKvvKC"
+},
+"beatenOn": "2026-12-05"
 }
 ]
