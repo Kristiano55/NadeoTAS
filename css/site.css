@@ -254,6 +254,31 @@ a.own[download]::after { content: "↓"; font-size: .8em; margin-left: 2px; colo
 .eyebrow { color: var(--accent); margin: 0 0 var(--s1); }
 .map-head h1, .game-head h1, .player-head h1 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 700; }
 .game-head, .player-head { padding: var(--s3) 0 var(--s2); }
+/* TASer profile */
+.pl-id { display: flex; align-items: center; gap: var(--s5); margin-bottom: var(--s5); }
+.pl-rank { display: grid; place-items: center; flex: none; width: 84px; height: 84px; border: 1px solid var(--line-strong); box-shadow: inset 0 1px 0 var(--hi); background: var(--panel); font: 500 34px/1 var(--mono); color: var(--accent); }
+.pl-rank small { font: 500 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: -14px; }
+.pl-sub { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; }
+.pl-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); margin-bottom: var(--s6); }
+.figures.pl-figs > div { border: 1px solid var(--line); box-shadow: inset 0 1px 0 var(--hi); background: var(--panel); margin: 0; padding: var(--s3) var(--s4); }
+.pl-facts { grid-template-columns: 1fr 1fr; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 var(--s6); }
+.cols-3 .bar-label img { vertical-align: -3px; }
+/* TASers list: podium and share bars */
+.podium { list-style: none; padding: 0; margin: var(--s5) 0 var(--s6); display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: var(--s4); align-items: end; }
+.pod { position: relative; display: grid; gap: 4px; padding: var(--s4) var(--s4) var(--s4) 76px; border: 1px solid var(--line); box-shadow: inset 0 1px 0 var(--hi); background: var(--panel); min-height: 104px; align-content: center; }
+.pod-1 { border-color: var(--accent); min-height: 128px; }
+.pod-rank { position: absolute; left: var(--s4); top: 50%; translate: 0 -50%; font: 500 44px/1 var(--mono); color: var(--ink-3); }
+.pod-1 .pod-rank { color: var(--accent); font-size: 56px; }
+.pod-name { font: 700 22px/1.15 var(--display); text-decoration: none; color: var(--ink); }
+.pod-name:hover { text-decoration: underline; }
+.pod-val { font: 500 17px var(--mono); color: var(--ink); }
+.pod-val small { font: 12px var(--sans); color: var(--ink-3); }
+.pod-meta { font-size: 13px; color: var(--ink-3); }
+.board .c-who a { font-weight: 500; }
+.share { display: block; height: 2px; margin-top: 5px; max-width: 220px; background: var(--line); }
+.share span { display: block; height: 100%; background: var(--accent); opacity: .7; }
+.c-active { font: 13px var(--mono); color: var(--ink-3); white-space: nowrap; }
 .game-head .lead-bar { margin: var(--s4) 0 var(--s5); }
 .tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0 0; }
 .tags > span { font-size: 13px; color: var(--ink-2); border: 1px solid var(--line-strong); background: rgb(10 22 32 / .6); padding: 2px 9px; }
@@ -406,6 +431,13 @@ a.col[aria-current] .col-l { color: var(--accent); font-weight: 500; }
   .filters .f-q { flex-basis: 100%; }
   .filters .f-q input, .filters select { width: 100%; }
   /* records table: two lines per row */
+  .pl-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+  .pl-figs dd:not(.sub) { font-size: 21px; }
+  .figures.pl-figs > div { padding: var(--s3); }
+  .cols-3 { grid-template-columns: 1fr; }
+  .podium { grid-template-columns: 1fr; }
+  .pod, .pod-1 { min-height: 0; }
+  .board .c-active, .board .c-games { display: none; }
   table.records thead, table.records thead tr { display: flex; justify-content: flex-end; }
   table.records thead th:not(.c-saved) { display: none; }
   table.records thead th { border: 0; }
