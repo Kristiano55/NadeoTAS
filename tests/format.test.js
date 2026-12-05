@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { esc, fmtTime, fmtTotal, fmtDiff, fmtValue, fmtDate, pct } from '../js/format.js';
-import { index, setScope, summarise, filterRecords, search, savedPct, tmtasAhead, perYear, beatenRuns, funFacts } from '../js/data.js';
+import { index, setScope, summarise, filterRecords, search, savedPct, tmtasAhead, perYear, beatenRuns, funFacts, markNew, missingFromSheet } from '../js/data.js';
 
 test('times', () => {
   assert.equal(fmtTime(17390), '17.39');
@@ -94,4 +94,15 @@ test('fun facts on the real data are consistent', () => {
   assert.ok(f.oldest.every((r, i) => !i || f.oldest[i - 1].tas.date <= r.tas.date));
   assert.ok(f.closest.every((r) => savedPct(r) > 0));
   assert.ok(f.teamShare > 0 && f.teamShare < 1 && f.day.n >= 1 && f.rewritten.n >= 1);
+});
+
+test('new since last visit and missing-from-sheet lists', () => {
+  const real = index(JSON.parse(readFileSync(new URL('../data/site.json', import.meta.url))));
+  const snap = markNew(real, null);
+  assert.equal(real.records.filter((r) => r.isNew).length, 0); // first visit marks nothing
+  const r = real.records.find((x) => x.tas);
+  snap[r.id] += 10;
+  markNew(real, snap);
+  assert.deepEqual(real.records.filter((x) => x.isNew).map((x) => x.id), [r.id]);
+  assert.ok(missingFromSheet(real).every((x) => x.tmtas.v < (x.tas?.v ?? Infinity)));
 });

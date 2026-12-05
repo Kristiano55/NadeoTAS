@@ -7,6 +7,7 @@ import io
 import json
 import re
 import sys
+import time
 import urllib.parse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -284,6 +285,69 @@ def attach_mirror(records):
                 m = mirror.get(e["links"].get(kind))
                 if m and m.get("path") and (ROOT / m["path"]).exists():
                     e["links"][kind + "File"] = m["path"]
+                elif m and "404" in m.get("why", ""):
+                    e["links"][kind + "Dead"] = True  # the host says the file is gone
+
+
+HISTORY = RAW / "history.json"
+
+
+def attach_logged_history(records):
+    """Maps without a history in the sheet get the runs this site saw being beaten (see log_beaten),
+    followed by the current TAS, in the same shape as the sheet's TMNF history."""
+    logged = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
+    by_id = {}
+    for h in logged:
+        by_id.setdefault(h["id"], []).append({k: v for k, v in h.items() if k != "id"})
+    for rec in records:
+        if rec.get("history") or rec["id"] not in by_id or not rec["tas"]:
+            continue
+        cur = {"cat": rec["cat"], "v": rec["tas"]["v"], "by": rec["tas"]["by"], "date": rec["tas"]["date"], "links": rec["tas"]["links"]}
+        rec["history"] = sorted(by_id[rec["id"]] + [cur], key=lambda h: h["v"])
+        rec["logged"] = True
+
+
+def log_beaten(old_records, records, today):
+    """Compares the last published records with the new ones; a TAS replaced by a faster one is saved to
+    data/raw/history.json, so every map builds up a history from now on. Returns how many were added."""
+    logged = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
+    seen = {(h["id"], h["v"], h["date"]) for h in logged}
+    old = {r["id"]: r for r in old_records}
+    added = 0
+    for rec in records:
+        o = old.get(rec["id"])
+        if not (o and o.get("tas") and rec["tas"] and rec["kind"] == "time" and rec["tas"]["v"] < o["tas"]["v"]):
+            continue
+        t = o["tas"]
+        if (rec["id"], t["v"], t.get("date")) in seen:
+            continue
+        links = {k: v for k, v in t.get("links", {}).items() if not k.endswith(("File", "Dead"))}
+        logged.append({"id": rec["id"], "cat": rec["cat"], "v": t["v"], "by": t["by"], "date": t.get("date"), "links": links, "beatenOn": today})
+        added += 1
+    if added:
+        HISTORY.write_text(json.dumps(logged, indent=0, ensure_ascii=False), encoding="utf-8")
+    return added
+
+
+def data_checks(records, off):
+    """Likely sheet mistakes, listed on the site's Checks page so maintainers can fix them."""
+    today = time.strftime("%Y-%m-%d")
+    out = []
+    for r in records:
+        t = r["tas"]
+        if not t:
+            continue
+        if r["saved"] is not None and r["saved"] < 0:
+            out.append({"id": r["id"], "issue": "TAS is slower than RTA"})
+        if not r["rta"] and r["kind"] == "time":
+            out.append({"id": r["id"], "issue": "No RTA time"})
+        if not t["by"]:
+            out.append({"id": r["id"], "issue": "No TASer named"})
+        if t["date"] and t["date"] > today:
+            out.append({"id": r["id"], "issue": "TAS date is in the future"})
+        if r["id"] in off:
+            out.append({"id": r["id"], "issue": "The sheet's “vs. RTA” value disagrees with RTA − TAS"})
+    return out
 
 
 def build():
@@ -304,6 +368,7 @@ def build():
             rec["history"] = hist[rec["name"]]
             rec["cats"] = cats.get(rec["name"])
 
+    attach_logged_history(records)
     attach_mirror(records)
     tmtas_file = RAW / "tmtas.json"
     match_tmtas(records, json.loads(tmtas_file.read_text()) if tmtas_file.exists() else [])
@@ -330,6 +395,7 @@ def build():
         "categoryDefs": defs,
         "resources": resources, "milestones": milestones, "maintainers": maintainers,
         "records": records,
+        "checks": data_checks(records, set(off)),
         "players": build_players(records),  # standard categories only (the site's default view)
         "playersAll": build_players(records, lambda r: True),  # with alt categories and alternate runs
     }
@@ -348,8 +414,10 @@ def compact(site):
 
 
 if __name__ == "__main__":
-    site = build()
     out = ROOT / "data" / "site.json"
+    site = build()
+    if out.exists() and log_beaten(json.loads(out.read_text())["records"], site["records"], time.strftime("%Y-%m-%d")):
+        site = build()  # again, so the newly beaten runs are in the history
     out.write_text(json.dumps(compact(site), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n = len(site["records"])
     done = sum(1 for r in site["records"] if r["tas"] and not r["alt"])

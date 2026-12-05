@@ -3,7 +3,7 @@ import { filterRecords } from '../data.js';
 import { recordsTable, heading } from '../ui.js';
 
 const PAGE = 100;
-const STATUSES = { '': 'Any status', tased: 'Has a TAS', open: 'No TAS yet', video: 'Has a video', tmtas: 'Faster upload on TMTAS' };
+const STATUSES = { '': 'Any status', tased: 'Has a TAS', open: 'No TAS yet', video: 'Has a video', tmtas: 'Faster upload on TMTAS', new: 'New since your last visit' };
 const SORT_LABELS = { sheet: 'Sheet order', recent: 'Newest first', saved: 'Most time saved', pct: 'Biggest % saved' };
 
 const options = (map, cur) => Object.entries(map).map(([v, l]) => `<option value="${esc(v)}"${v === (cur || '') ? ' selected' : ''}>${esc(l)}</option>`).join('');

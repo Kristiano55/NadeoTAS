@@ -53,6 +53,7 @@ const STATUS = {
   open: (r) => !r.tas,
   tmtas: tmtasAhead,
   video: (r) => !!r.tas?.links.video,
+  new: (r) => !!r.isNew,
 };
 
 export const SORTS = {
@@ -103,7 +104,7 @@ const NO_CUT = /no cut|-nc$/i;
 export function beatenRuns(site) {
   const out = [];
   for (const r of site.records) {
-    if (!r.counted || r.cat !== 'Standard' || !r.history) continue;
+    if (!r.counted || !r.history) continue;
     for (const nc of site.alt ? [false, true] : [false]) {
       const runs = r.history.filter((h) => h.date && !/^RTA/.test(h.cat) && NO_CUT.test(h.cat) === nc)
         .sort((a, b) => a.date.localeCompare(b.date) || b.v - a.v);
@@ -150,3 +151,18 @@ export function funFacts(site, beaten) {
     day: day && { date: day[0], n: day[1] }, teamShare: tased.length ? teams.length / tased.length : null, biggest,
   };
 }
+
+/** "New since your last visit": records whose TAS differs from the snapshot saved on the previous visit.
+ * `seen` is that snapshot ({id: time}, or null on a first visit, which marks nothing). Returns the new snapshot. */
+export function markNew(site, seen) {
+  const now = {};
+  for (const r of site.records) {
+    if (!r.tas) continue;
+    now[r.id] = r.tas.v;
+    r.isNew = !!seen && seen[r.id] !== r.tas.v;
+  }
+  return now;
+}
+
+/** Maps where TMTAS Exchange has a run the sheet doesn't: a faster one, or one on a map with no TAS listed. */
+export const missingFromSheet = (site) => site.records.filter((r) => r.cat === 'Standard' && !r.alt && tmtasAhead(r)); // TMTAS keeps one best per map: compare it with the main run only

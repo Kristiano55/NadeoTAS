@@ -37,6 +37,7 @@ export const linkSet = (links = {}, label = '') =>
     const own = links[`${k}File`];
     if (own && k === 'inputs') return `<button type="button" class="link-btn" data-inputs="${esc(own)}" data-label="${esc(label)}" aria-expanded="false">${l}</button>`;
     if (own) return `<a class="own" href="${esc(own)}" download title="Stored copy. Original: ${esc(links[k])}">${l}</a>`;
+    if (links[`${k}Dead`]) return `<span class="dead" title="The link in the sheet no longer works (the file was removed or made private)">${l} <small>gone</small></span>`;
     return ext(links[k], l);
   }).join('');
 
@@ -88,7 +89,7 @@ export function recordsTable(site, rows, opts = {}) {
     const keys = r.saved != null ? ` data-saved="${r.saved}" data-pct="${p}"` : '';
     return `<tr${cls ? ` class="${cls}"` : ''}${keys}>
       <td class="c-map">${seriesChip(series(r))}<a class="map-name" href="${href.map(r)}">${esc(r.name)}</a>${opts.game ? (r.cat !== 'Standard' || r.alt || r.env ? `<small>${[r.env && envIcon(site, r.env, true), r.alt ? 'Alternate run' : r.cat !== 'Standard' && esc(r.cat)].filter(Boolean).join(' · ')}</small>` : '') : `<small>${recordMeta(site, r)}</small>`}</td>
-      <td class="c-num c-tas">${r.tas ? fmtValue(r.tas.v, r.kind) : '<span class="muted">No TAS yet</span>'}${tmtasAhead(r) ? '<span class="flag" title="TMTAS Exchange has a faster upload">TMTAS</span>' : ''}${r.beaten ? `<span class="flag beaten" title="${esc(r.histCat)} run, beaten since">Beaten</span>` : ''}</td>
+      <td class="c-num c-tas">${r.tas ? fmtValue(r.tas.v, r.kind) : '<span class="muted">No TAS yet</span>'}${tmtasAhead(r) ? '<span class="flag" title="TMTAS Exchange has a faster upload">TMTAS</span>' : ''}${r.isNew && !r.beaten ? '<span class="flag new" title="Changed since your last visit">New</span>' : ''}${r.beaten ? `<span class="flag beaten" title="${esc(r.histCat)} run, beaten since">Beaten</span>` : ''}</td>
       <td class="c-num c-rta">${r.rta ? fmtValue(r.rta.v, r.kind) : '–'}</td>
       <td class="c-num c-saved">${r.saved != null ? `${fmtDiff(-r.saved)}<small>${pct(p)}</small>` : r.kind === 'score' && r.tas && r.rta ? `+${fmtNum(r.tas.v - r.rta.v)} pts` : '–'}</td>
       <td class="c-by">${r.tas ? people(site, r.tas.by) : ''}</td>

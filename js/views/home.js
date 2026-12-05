@@ -22,6 +22,7 @@ export function render(site) {
   const thisYear = site.records.filter((r) => r.counted && r.tas?.date?.startsWith(year)).length;
   const latest = site.records.filter((r) => r.tas?.date && r.counted).sort(SORTS.recent).slice(0, 12);
   const topTasers = site.players.slice(0, 8);
+  const fresh = site.records.filter((r) => r.isNew && r.counted).length;
 
   const html = `
   <section class="lead wrap hero">
@@ -44,7 +45,7 @@ export function render(site) {
 
   <section class="wrap split">
     <div>
-      ${heading('Latest TASes', `<a class="more" href="${href.records({ sort: 'recent' })}">All TASes</a>`)}
+      ${heading('Latest TASes', `<span class="aside">${fresh ? `<a class="new-link" href="${href.records({ status: 'new', sort: 'recent' })}">${fmtNum(fresh)} new since your last visit</a> · ` : ''}<a class="more" href="${href.records({ sort: 'recent' })}">All TASes</a></span>`)}
       ${recordsTable(site, latest)}
     </div>
   </section>

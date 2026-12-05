@@ -11,7 +11,7 @@ export function render(site) {
       <li>${ext(site.sheetUrl, 'TAS TrackMania Nadeo')} (Google Sheets): one tab per game, plus the TMNF history tab. Records, authors, dates and links (video, replay, inputs, 3D viewer, TMX) are read from it.</li>
       <li>${ext('https://tmtas.exchange/', 'TMTAS Exchange')}: matched to sheet maps by their TMX id. Map pages link to it and point out uploads faster than the sheet. TMTAS account names are shown as they are and are not merged with sheet names.</li>
     </ul>
-    <p>Both are read every four hours by a scheduled job, which also keeps a copy of each replay and inputs file so the site can serve them itself. The latest TAS shown was set on <b>${fmtDate(site.asOf)}</b>.</p>
+    <p>Both are read every four hours by a scheduled job, which also keeps a copy of each replay and inputs file so the site can serve them itself. The latest TAS shown was set on <b>${fmtDate(site.asOf)}</b>. When a TAS is replaced by a faster one, the update saves the old run, so every map builds up its own history from December 2026 on. Possible mistakes, runs missing from the sheet and dead links are listed under <a href="#/checks">Sheet checks</a>.</p>
 
     <h3>How things are counted</h3>
     <ul>

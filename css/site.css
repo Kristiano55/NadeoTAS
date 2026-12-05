@@ -355,6 +355,13 @@ a.col:hover .col-bar > .col-x, a.col[aria-current] .col-bar > .col-x { backgroun
 .legend i.x { background: var(--line-strong); }
 .flag.beaten { color: var(--ink-3); border-color: var(--line-strong); }
 .records tr.beaten .c-tas { color: var(--ink-2); }
+.flag.new { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.new-link { color: var(--accent); font-weight: 500; }
+.dead { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+.dead small { text-decoration: none; display: inline-block; margin-left: 2px; font-size: 11px; }
+.dead-list { border-bottom: 1px solid var(--line); }
+.dead-list summary { cursor: pointer; padding: 10px 0; font-weight: 500; }
+.dead-list .kv { margin-bottom: var(--s4); }
 a.col:hover .col-bar > span, a.col:focus-visible .col-bar > span { background: var(--accent-2); }
 a.col:hover .col-l { color: var(--ink); }
 a.col[aria-current] .col-bar > span { background: var(--accent); }

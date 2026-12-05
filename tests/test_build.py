@@ -180,6 +180,23 @@ class SheetSync(unittest.TestCase):
         self.assertEqual(counts, [n, 1, n])  # unchanged sheet: only the xlsx is downloaded
 
 
+class History(unittest.TestCase):
+    def test_beaten_runs_are_logged_once_and_attached(self):
+        import tempfile
+        from unittest import mock
+        old = [{"id": "x/a1", "kind": "time", "tas": {"v": 20000, "by": ["A"], "date": "2026-01-01", "links": {"replay": "u", "replayFile": "f"}}}]
+        new = [{"id": "x/a1", "kind": "time", "cat": "Standard",
+                "tas": {"v": 19000, "by": ["B"], "date": "2026-02-01", "links": {}}}]
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(build, "HISTORY", Path(tmp) / "h.json"):
+            self.assertEqual(build.log_beaten(old, new, "2026-02-02"), 1)
+            self.assertEqual(build.log_beaten(old, new, "2026-02-03"), 0)  # same run is not logged twice
+            self.assertEqual(build.log_beaten(new, new, "2026-02-03"), 0)  # unchanged: nothing
+            build.attach_logged_history(new)
+        self.assertTrue(new[0]["logged"])
+        self.assertEqual([h["v"] for h in new[0]["history"]], [19000, 20000])
+        self.assertEqual(new[0]["history"][1]["links"], {"replay": "u"})
+
+
 if __name__ == "__main__":
     unittest.main()
 

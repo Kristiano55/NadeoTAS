@@ -1,5 +1,5 @@
 // Entry point: loads the data once, then renders the view named by the URL hash.
-import { load, setScope } from './data.js';
+import { load, setScope, markNew } from './data.js';
 import { esc, fmtDate } from './format.js';
 import { wire as wireInputs } from './inputs.js';
 import { wireSort } from './ui.js';
@@ -11,11 +11,12 @@ import * as players from './views/players.js';
 import * as stats from './views/stats.js';
 import * as search from './views/search.js';
 import * as about from './views/about.js';
+import * as checks from './views/checks.js';
 
 // route -> [view, nav item]; views export render(site, args, query) and optionally mount(el, site, args, query)
 const ROUTES = {
   '': [home, ''], records: [records, 'records'], map: [map, 'records'], games: [games, 'games'], game: [games, 'games'],
-  players: [players, 'players'], player: [players, 'players'], stats: [stats, 'stats'], search: [search, ''], about: [about, 'about'],
+  players: [players, 'players'], player: [players, 'players'], stats: [stats, 'stats'], search: [search, ''], about: [about, 'about'], checks: [checks, 'about'],
 };
 
 const view = document.getElementById('view');
@@ -70,6 +71,21 @@ window.addEventListener('hashchange', () => {
   lastPath = path;
 });
 
+/** When the update job last ran (it checks the sheet and TMTAS every 4 h), from GitHub's public API. */
+function lastChecked() {
+  fetch('https://api.github.com/repos/Kristiano55/NadeoTAS-Test/actions/workflows/update.yml/runs?status=success&per_page=1')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => {
+      const t = Date.parse(j?.workflow_runs?.[0]?.updated_at);
+      if (!t) return;
+      const h = Math.round((Date.now() - t) / 36e5);
+      const el = document.getElementById('checked');
+      el.textContent = `Checked for updates ${h < 1 ? 'less than an hour' : h === 1 ? '1 hour' : `${h} hours`} ago.`;
+      el.title = new Date(t).toLocaleString();
+    })
+    .catch(() => { /* offline or rate-limited: leave it out */ });
+}
+
 load()
   .then((s) => {
     site = s;
@@ -77,6 +93,10 @@ load()
     try { all = localStorage.getItem(ALT_KEY) === '1'; } catch { /* storage blocked: Standard */ }
     document.querySelector(`.scope input[value=${all ? 'all' : 'std'}]`).checked = true;
     setScope(site, all);
+    // new since your last visit: compare with the TAS times saved on the previous visit
+    const SEEN_KEY = 'nadeo.seen';
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(markNew(site, JSON.parse(localStorage.getItem(SEEN_KEY))))); } catch { markNew(site, null); }
+    lastChecked();
     document.getElementById('sheet-link').href = s.sheetUrl;
     document.getElementById('as-of').textContent = fmtDate(s.asOf);
     lastPath = location.hash.split('?')[0];

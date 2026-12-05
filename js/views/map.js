@@ -44,7 +44,7 @@ function tmtas(r) {
 }
 
 // TMNF history categories that are not alt categories (the rest show only with alt categories on)
-const STD_CATS = new Set(['Open', 'WR Route', 'RTA']);
+const STD_CATS = new Set(['Standard', 'Open', 'WR Route', 'RTA']); // Standard: runs this site logged
 const inScope = (site, c) => site.alt || STD_CATS.has(c);
 
 function cats(site, r) {
@@ -81,7 +81,7 @@ function progressionChart(hist) {
 function history(site, r) {
   const hist = (r.history || []).filter((h) => inScope(site, h.cat));
   if (!hist.length) return '';
-  return `<section>${heading('Progression', `<span class="aside">${hist.length} runs in the sheet’s history, fastest first per category</span>`)}
+  return `<section>${heading('Progression', `<span class="aside">${r.logged ? `${hist.length} runs, earlier ones recorded by this site when they were beaten` : `${hist.length} runs in the sheet’s history, fastest first per category`}</span>`)}
     ${progressionChart(hist)}
     <div class="table-wrap"><table class="plain hist"><thead><tr><th scope="col">Date</th><th scope="col" class="c-num">Time</th><th scope="col">Category</th><th scope="col">By</th><th scope="col">Links</th></tr></thead>
     <tbody>${hist.map((h) => `<tr><td>${fmtDate(h.date)}</td><td class="c-num">${fmtTime(h.v)}</td><td>${esc(h.cat)}</td><td>${people(site, h.by)}</td><td class="links">${linkSet(h.links, `${r.name} ${fmtTime(h.v)} ${h.cat}`)}</td></tr>`).join('')}</tbody></table></div></section>`;
