@@ -101,7 +101,7 @@ export function render(site, args) {
   const g = site.gameById.get(r.game);
   const html = `<article class="wrap map-page${series(r) ? ` ser-${series(r)}` : ''}">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="${href.game(r.game)}">${gameName(site, r.game)}</a><span>${esc(r.alt ? 'Alternate runs' : r.group)}</span></nav>
-    <header class="map-head">
+    <header class="map-head${g.cover ? ' has-cover' : ''}">${g.cover ? `<span class="head-cover" style="background-image:url('${esc(g.cover.path)}')"></span>` : ''}
       <h1>${seriesChip(series(r), ' big')}${esc(r.name)}</h1>
       <p class="tags">${[g.name, series(r) && `${SERIES[series(r)]} series`, r.cat !== 'Standard' && r.cat, r.alt && 'Alternate run', r.kind === 'score' && 'Stunt score'].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('')}${r.env ? `<span>${envIcon(site, r.env, true)}</span>` : ''}</p>
       ${r.tmx ? `<p class="map-links">${ext(r.tmx, 'Track on TMX')}</p>` : ''}

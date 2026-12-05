@@ -50,7 +50,8 @@ export function render(site, args, q, name) {
   }).join('');
   const html = `<section class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/games">Games</a></nav>
-    <header class="game-head"><h1>${esc(g.name)}</h1>
+    <header class="game-head${g.cover ? ' has-cover' : ''}">${g.cover ? `<span class="head-cover" style="background-image:url('${esc(g.cover.path)}')"></span>` : ''}
+      <p class="eyebrow">${esc(g.short)}</p><h1>${esc(g.name)}</h1>
       <div class="lead-bar">${progress(s.done, s.total)}<span class="lead-pct">${s.done}/${s.total} · ${pct(s.done / s.total)}</span></div>
       <dl class="figures small">
         <div><dt>TAS total</dt><dd>${fmtTotal(s.tasSum)}</dd></div>
