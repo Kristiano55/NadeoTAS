@@ -29,10 +29,10 @@ jobs:
       - run: pip install --quiet openpyxl pillow
       - name: Download the sheet and TMTAS Exchange tracks
         run: python3 scripts/sync.py
+      - name: Game pictures and environment icons (only ones not stored yet)
+        run: python3 scripts/covers.py
       - name: Store new replays and inputs (only links not stored yet)
         run: python3 scripts/mirror.py
-      - name: Game pictures (only games without one yet)
-        run: python3 scripts/covers.py
       - name: Build data/site.json
         run: python3 scripts/build.py
       - name: Test (a bad sheet edit never reaches the site)

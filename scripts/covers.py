@@ -45,7 +45,9 @@ def icons(site, state):
         path = f"img/env/{env.lower()}.svg"
         if have.get(env) or env in state.get("envMissing", []):
             continue
-        for r in [r for r in site["records"] if r.get("env") == env and "tm-exchange" in (r.get("tmx") or "")][:3]:
+        cands = [r for r in site["records"] if r.get("env") == env and "tm-exchange" in (r.get("tmx") or "")]
+        cands.sort(key=lambda r: "united." not in r["tmx"])  # TMUF pages show the icon; TMNF pages don't
+        for r in cands[:3]:
             try:
                 page = fetch(r["tmx"])
                 src = env_icon(page, env)
