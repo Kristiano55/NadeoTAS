@@ -89,6 +89,8 @@ export const SORTS = {
   recent: (a, b) => (b.tas?.date || '').localeCompare(a.tas?.date || ''),
   saved: (a, b) => (b.saved ?? -Infinity) - (a.saved ?? -Infinity),
   pct: (a, b) => (savedPct(b) ?? -Infinity) - (savedPct(a) ?? -Infinity),
+  // longest unbeaten first: oldest current TAS date; maps without a TAS and beaten runs go last
+  oldest: (a, b) => (a.beaten || !a.tas?.date ? '9' : a.tas.date).localeCompare(b.beaten || !b.tas?.date ? '9' : b.tas.date),
   sheet: () => 0, // keep the sheet's own order
 };
 

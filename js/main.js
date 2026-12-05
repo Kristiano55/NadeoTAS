@@ -81,10 +81,30 @@ const setTheme = (day) => {
   document.querySelector('meta[name=theme-color]').content = day ? '#e2dccd' : '#0a1620';
 };
 setTheme(document.documentElement.dataset.theme === 'day');
+// until the visitor picks a theme, follow the device's light/dark setting
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+  try { if (localStorage.getItem('nadeo.theme')) return; } catch { /* no storage: just follow the device */ }
+  setTheme(e.matches);
+});
 themeBtn.addEventListener('click', () => {
   const day = themeBtn.getAttribute('aria-pressed') !== 'true';
   setTheme(day);
   try { localStorage.setItem('nadeo.theme', day ? 'day' : 'night'); } catch { /* private mode: lasts this visit */ }
+});
+
+// Falling petals on or off (night theme only), remembered; index.html applies it before first paint
+const petalBtn = document.getElementById('petal-btn');
+const setPetals = (on) => {
+  document.documentElement.toggleAttribute('data-petals', !on);
+  if (!on) document.documentElement.dataset.petals = 'off';
+  petalBtn.setAttribute('aria-pressed', String(on));
+  petalBtn.textContent = `Falling petals: ${on ? 'on' : 'off'}`;
+};
+setPetals(document.documentElement.dataset.petals !== 'off');
+petalBtn.addEventListener('click', () => {
+  const on = petalBtn.getAttribute('aria-pressed') !== 'true';
+  setPetals(on);
+  try { localStorage.setItem('nadeo.petals', on ? 'on' : 'off'); } catch { /* private mode: lasts this visit */ }
 });
 
 let lastPath = null;

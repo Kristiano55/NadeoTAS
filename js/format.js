@@ -38,4 +38,7 @@ export function fmtDate(iso) {
   return `${d} ${MONTHS[m - 1]} ${y}`;
 }
 
+/** Whole days from an ISO date to today (UTC), e.g. for "unbeaten for". */
+export const daysSince = (iso, now = Date.now()) => Math.floor((now - Date.parse(iso)) / 864e5);
+
 export const fmtNum = (n, digits = 0) => (n == null ? '–' : Number(n).toLocaleString('en', { minimumFractionDigits: digits, maximumFractionDigits: digits }));

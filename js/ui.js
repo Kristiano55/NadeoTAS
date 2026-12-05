@@ -1,5 +1,5 @@
 // Shared HTML building blocks. Every outside string goes through esc().
-import { esc, fmtValue, fmtDiff, fmtDate, pct, fmtNum } from './format.js';
+import { esc, fmtValue, fmtDiff, fmtDate, pct, fmtNum, daysSince } from './format.js';
 import { savedPct, playerFor, tmtasAhead } from './data.js';
 
 export const href = {
@@ -80,6 +80,13 @@ export function recordMeta(site, r) {
   return bits.join(' · ');
 }
 
+/** "12 days unbeaten", "5 months unbeaten", "3.4 years unbeaten" */
+export function unbeaten(iso) {
+  const d = Math.max(0, daysSince(iso));
+  const span = d < 60 ? `${d} ${d === 1 ? 'day' : 'days'}` : d < 730 ? `${Math.round(d / 30.44)} months` : `${(d / 365.25).toFixed(1)} years`;
+  return `${span} unbeaten`;
+}
+
 const SORT_BY = { saved: ['time', 'Sort by time saved'], pct: ['%', 'Sort by % saved'] };
 
 /** Sort control in the "vs RTA" header. With opts.sortHref(key) it links (the Records page sorts its whole
@@ -106,7 +113,7 @@ export function recordsTable(site, rows, opts = {}) {
       <td class="c-num c-rta">${r.rta ? fmtValue(r.rta.v, r.kind) : '–'}</td>
       <td class="c-num c-saved">${r.saved != null ? `${fmtDiff(-r.saved)}<small>${pct(p)}</small>` : r.kind === 'score' && r.tas && r.rta ? `+${fmtNum(r.tas.v - r.rta.v)} pts` : '–'}</td>
       <td class="c-by">${r.tas ? people(site, r.tas.by) : ''}</td>
-      <td class="c-date">${r.tas ? fmtDate(r.tas.date) : ''}</td>
+      <td class="c-date">${r.tas ? fmtDate(r.tas.date) : ''}${r.tas?.date && !r.beaten ? `<small>${unbeaten(r.tas.date)}</small>` : ''}</td>
     </tr>`;
   }).join('');
   return `<div class="table-wrap"><table class="records">

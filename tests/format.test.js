@@ -115,3 +115,17 @@ test('per-game details merge back into the records', () => {
   assert.ok(a01.tas.links.replay && a01.tas.links.video && a01.cats && a01.tmx && a01.tmtas.url);
   assert.ok(a01.history.every((h) => Object.keys(h.links).length));
 });
+
+test('days unbeaten: label and Longest unbeaten sort', async () => {
+  const { unbeaten } = await import('../js/ui.js');
+  const { daysSince } = await import('../js/format.js');
+  assert.equal(daysSince('2026-12-01', Date.parse('2026-12-05')), 4);
+  assert.match(unbeaten(new Date().toISOString().slice(0, 10)), /^0 days unbeaten$/);
+  const recs = [
+    { name: 'a', counted: true, tas: { date: '2020-01-01', by: [] } },
+    { name: 'b', counted: true },
+    { name: 'c', counted: true, beaten: true, tas: { date: '2010-01-01', by: [] } },
+    { name: 'd', counted: true, tas: { date: '2015-06-01', by: [] } },
+  ];
+  assert.deepEqual(filterRecords(recs, { sort: 'oldest' }).map((r) => r.name), ['d', 'a', 'b', 'c']);
+});

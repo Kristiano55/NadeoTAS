@@ -6,8 +6,8 @@
 <title>Nadeo TAS · Tool-assisted records on Nadeo tracks</title>
 <meta name="description" content="Tool-assisted (TAS) records on every Nadeo TrackMania track, from TrackMania Original to TrackMania², compared with the best real-time runs.">
 <meta name="theme-color" content="#0a1620">
-<!-- daytime theme, if chosen before: set before the first paint so the page never flashes dark -->
-<script>try { if (localStorage.getItem('nadeo.theme') === 'day') document.documentElement.dataset.theme = 'day'; } catch {}</script>
+<!-- theme and petals before the first paint, so the page never flashes: the visitor's choice, else the device's light/dark setting -->
+<script>try { const t = localStorage.getItem('nadeo.theme'), h = document.documentElement; if (t === 'day' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) h.dataset.theme = 'day'; if (localStorage.getItem('nadeo.petals') === 'off') h.dataset.petals = 'off'; } catch {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1620'/%3E%3Cpath d='M5 13c3.5-3 7.5-3 11 0s7.5 3 11 0M5 20c3.5-3 7.5-3 11 0s7.5 3 11 0' fill='none' stroke='%235cd0d6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <!-- start the data download now, in parallel with the scripts (js/data.js picks it up) -->
 <script>window.siteData = fetch('data/site.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`Could not load the data (HTTP ${r.status}).`)))); window.siteData.catch(() => {});</script>
@@ -17,6 +17,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap"></noscript>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/day.css">
 <script type="module" src="js/main.js"></script>
 <link rel="modulepreload" href="js/data.js">
 <link rel="modulepreload" href="js/format.js">
@@ -73,7 +74,7 @@
   <div class="wrap foot-in">
     <p class="foot-brand"><svg class="mark" viewBox="0 0 22 14" aria-hidden="true"><path d="M1 4.5c3.3-2.7 6.7-2.7 10 0s6.7 2.7 10 0M1 10.5c3.3-2.7 6.7-2.7 10 0s6.7 2.7 10 0"/></svg>Nadeo TAS</p>
     <p>Data from the community <a id="sheet-link" href="#/about" target="_blank" rel="noopener noreferrer">TAS TrackMania Nadeo</a> sheet and <a href="https://tmtas.exchange/" target="_blank" rel="noopener noreferrer">TMTAS Exchange</a>. Latest TAS: <span id="as-of">–</span>. <span id="checked"></span> <a href="#/checks">Sheet checks</a></p>
-    <p class="muted">An unofficial fan project, not affiliated with Nadeo or Ubisoft.</p>
+    <p class="muted">An unofficial fan project, not affiliated with Nadeo or Ubisoft. <button type="button" class="link-btn petal-btn" id="petal-btn" aria-pressed="true">Falling petals: on</button></p>
   </div>
 </footer>
 </body>
