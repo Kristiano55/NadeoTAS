@@ -15,7 +15,7 @@ export function render(site) {
 
     <h3>How things are counted</h3>
     <ul>
-      <li><b>Standard view</b> (the default) counts only the standard tracks of each game. <b>Alt categories</b> (the switch at the top) adds No Cut, One Lap, Two Laps, the TMNF NOseboost and No Uber runs and the “noteworthy alternate” runs to every page, total and leaderboard. The sheet’s Main tab counts standard tracks plus TMNF No Cut, which sits between the two.</li>
+      <li><b>Standard view</b> (the default) counts only the standard tracks of each game. <b>All</b> (the Categories switch at the top) adds No Cut, One Lap, Two Laps, the TMNF NOseboost and No Uber runs and the “noteworthy alternate” runs to every page, total and leaderboard. The sheet’s Main tab counts standard tracks plus TMNF No Cut, which sits between the two.</li>
       <li><b>Time saved</b> is RTA minus TAS, on maps that have both. Stunt maps are scored in points, not time, and are left out of time totals.</li>
       <li><b>TASers</b>: a TAS by N people gives each of them 1 TAS, a contribution of 1/N and 1/N of its time saved. Names that differ only in capitals or surrounding spaces count as one TASer. Different names are never merged.</li>
     </ul>

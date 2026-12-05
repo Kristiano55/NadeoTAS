@@ -11,7 +11,7 @@ export function render(site) {
 
   const html = `<section class="wrap">
     ${heading('Statistics')}
-    <p class="intro">${site.alt ? 'All maps, alt categories and alternate runs included.' : 'Standard tracks only. Turn on “Alt categories” at the top to include the rest.'} Time saved is RTA minus TAS on maps that have both.</p>
+    <p class="intro">${site.alt ? 'All maps, alt categories and alternate runs included.' : 'Standard tracks only. Switch “Categories” at the top to All to include the rest.'} Time saved is RTA minus TAS on maps that have both.</p>
     <div class="cols-2">
       <section>${heading('TASes by year')}
         ${columns(years, 'Current TASes, by the year they were set. Older records have since been beaten, so early years look smaller.')}</section>

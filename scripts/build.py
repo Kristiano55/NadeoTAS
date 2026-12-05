@@ -3,6 +3,7 @@
 Run: python3 scripts/build.py   (stdlib only)
 """
 import csv
+import io
 import json
 import re
 import sys
@@ -69,7 +70,7 @@ def col(i):
 
 
 def read_csv(tab):
-    return list(csv.reader((RAW / "sheet" / f"{slug(tab)}.csv").open(encoding="utf-8")))
+    return list(csv.reader(io.StringIO((RAW / "sheet" / f"{slug(tab)}.csv").read_text(encoding="utf-8"))))
 
 
 def cell(rows, r, c):

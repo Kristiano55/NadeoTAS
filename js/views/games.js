@@ -6,7 +6,7 @@ import { gameRows } from './home.js';
 function list(site) {
   return { title: 'Games', html: `<section class="wrap">
     ${heading('Games')}
-    <p class="intro">${site.alt ? 'Completion counts every map in the sheet, including alt categories (No Cut, One Lap and others) and alternate runs.' : 'Completion counts the standard tracks of each game. Turn on “Alt categories” at the top to include No Cut, One Lap and alternate runs.'}</p>
+    <p class="intro">${site.alt ? 'Completion counts every map in the sheet, including alt categories (No Cut, One Lap and others) and alternate runs.' : 'Completion counts the standard tracks of each game. Switch “Categories” at the top to All to include No Cut, One Lap and alternate runs.'}</p>
     <ul class="game-list wide">${gameRows(site)}</ul></section>` };
 }
 

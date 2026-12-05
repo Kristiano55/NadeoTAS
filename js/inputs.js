@@ -4,7 +4,11 @@ import { esc } from './format.js';
 const cache = new Map();
 
 async function text(path) {
-  if (!cache.has(path)) cache.set(path, fetch(path).then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`)))));
+  if (!cache.has(path)) {
+    const p = fetch(path).then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`))));
+    p.catch(() => cache.delete(path)); // a failed load can be retried with the next click
+    cache.set(path, p);
+  }
   return cache.get(path);
 }
 

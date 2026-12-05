@@ -28,7 +28,7 @@ export function render(site, args, q) {
       <label><span>Sort</span><select name="sort">${options(SORT_LABELS, q.sort || 'sheet')}</select></label>
     </form>
     <p class="count" aria-live="polite"><b>${fmtNum(rows.length)}</b> ${rows.length === 1 ? 'map' : 'maps'}${Object.keys(q).some((k) => q[k] && k !== 'sort' && k !== 'n') ? ' · <a href="#/records">Clear filters</a>' : ''}</p>
-    ${recordsTable(site, rows.slice(0, shown))}
+    ${recordsTable(site, rows.slice(0, shown), { empty: !site.alt && q.cat && !cats[q.cat] ? `${q.cat} is an alt category. Switch “Categories” at the top to All to see these maps.` : undefined })}
     ${rows.length > shown ? `<p class="more-row"><a class="button" href="#/records?${new URLSearchParams({ ...q, n: shown + PAGE })}">Show ${Math.min(PAGE, rows.length - shown)} more</a></p>` : ''}
   </section>`;
   return { html, title: 'TASes' };

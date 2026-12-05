@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="preload" href="data/site.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script type="module" src="js/main.js"></script>
 </head>
@@ -29,7 +28,11 @@
       <a href="#/stats" data-nav="stats">Stats</a>
       <a href="#/about" data-nav="about">About</a>
     </nav>
-    <label class="alt-toggle"><input type="checkbox" id="alt-toggle"><span>Alt categories</span></label>
+    <div class="scope" role="radiogroup" aria-labelledby="scope-label" title="All adds No Cut, One Lap, NOseboost, No Uber and alternate runs">
+      <span class="scope-label" id="scope-label">Categories</span>
+      <label><input type="radio" name="scope" value="std" checked><span>Standard</span></label>
+      <label><input type="radio" name="scope" value="all"><span>All</span></label>
+    </div>
     <form class="site-search" id="site-search" role="search">
       <label class="visually-hidden" for="q">Search maps and TASers</label>
       <input id="q" name="q" type="search" placeholder="Search maps, TASers" autocomplete="off">

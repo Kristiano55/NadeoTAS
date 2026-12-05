@@ -1,7 +1,7 @@
 // Loads data/site.json and derives what the views need. Everything except load() is pure.
 
 export async function load(url = 'data/site.json') {
-  const res = await fetch(url);
+  const res = await fetch(url, { cache: 'no-cache' }); // revalidate: a stale copy would not match freshly deployed code
   if (!res.ok) throw new Error(`Could not load the data (HTTP ${res.status}).`);
   return index(await res.json());
 }
@@ -21,7 +21,7 @@ export const isStandard = (r) => r.cat === 'Standard' && !r.alt;
 export function setScope(site, alt) {
   site.alt = !!alt;
   for (const r of site.records) r.counted = site.alt || isStandard(r);
-  site.players = site.alt ? site.playersAll : site.playersStd;
+  site.players = (site.alt && site.playersAll) || site.playersStd;
   site.playerById = new Map(site.players.map((p) => [p.id, p]));
   site.playerByKey = new Map(site.players.map((p) => [p.key, p]));
   return site;

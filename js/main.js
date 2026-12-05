@@ -49,12 +49,12 @@ document.getElementById('site-search').addEventListener('submit', (e) => {
   if (q) location.hash = `#/search?${new URLSearchParams({ q })}`;
 });
 
-// Alt categories switch: off by default, remembered per browser
-const altBox = document.getElementById('alt-toggle');
+// Categories switch (Standard | All): Standard by default, remembered per browser
 const ALT_KEY = 'nadeo.alt';
-altBox.addEventListener('change', () => {
-  try { localStorage.setItem(ALT_KEY, altBox.checked ? '1' : '0'); } catch { /* private mode: setting lasts this visit */ }
-  if (site) { setScope(site, altBox.checked); render(); }
+const scopeAll = document.querySelector('.scope input[value=all]');
+document.querySelector('.scope').addEventListener('change', () => {
+  try { localStorage.setItem(ALT_KEY, scopeAll.checked ? '1' : '0'); } catch { /* private mode: setting lasts this visit */ }
+  if (site) { setScope(site, scopeAll.checked); render(); }
 });
 
 let lastPath = null;
@@ -68,8 +68,10 @@ window.addEventListener('hashchange', () => {
 load()
   .then((s) => {
     site = s;
-    try { altBox.checked = localStorage.getItem(ALT_KEY) === '1'; } catch { /* storage blocked: default off */ }
-    setScope(site, altBox.checked);
+    let all = false;
+    try { all = localStorage.getItem(ALT_KEY) === '1'; } catch { /* storage blocked: Standard */ }
+    document.querySelector(`.scope input[value=${all ? 'all' : 'std'}]`).checked = true;
+    setScope(site, all);
     document.getElementById('sheet-link').href = s.sheetUrl;
     document.getElementById('as-of').textContent = fmtDate(s.asOf);
     lastPath = location.hash.split('?')[0];
