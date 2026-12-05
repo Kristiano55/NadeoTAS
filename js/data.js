@@ -131,3 +131,22 @@ export function topPairs(site, limit = 10) {
   }
   return [...n].sort((a, b) => b[1] - a[1]).slice(0, limit).map(([k, c]) => [...k.split('\u0000'), c]);
 }
+
+/** Odd records for the Stats page's "Fun facts", over the records in scope plus their beaten runs. */
+export function funFacts(site, beaten) {
+  const tased = site.records.filter((r) => r.counted && r.tas);
+  const timed = tased.filter((r) => r.kind === 'time' && r.tas.v > 0);
+  const dated = tased.filter((r) => r.tas.date).sort((a, b) => a.tas.date.localeCompare(b.tas.date));
+  const close = timed.filter((r) => savedPct(r) > 0).sort((a, b) => savedPct(a) - savedPct(b));
+  const byLen = timed.slice().sort((a, b) => a.tas.v - b.tas.v);
+  const count = (xs) => [...xs.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1])[0];
+  const rewritten = count(beaten.map((b) => b.id));
+  const day = count([...tased, ...beaten].map((r) => r.tas.date).filter(Boolean));
+  const teams = tased.filter((r) => r.tas.by.length > 1);
+  const biggest = tased.reduce((a, r) => (r.tas.by.length > (a?.tas.by.length || 0) ? r : a), null);
+  return {
+    oldest: dated.slice(0, 8), closest: close.slice(0, 8), shortest: byLen[0], longest: byLen[byLen.length - 1],
+    rewritten: rewritten && { r: site.records.find((r) => r.id === rewritten[0]), n: rewritten[1] },
+    day: day && { date: day[0], n: day[1] }, teamShare: tased.length ? teams.length / tased.length : null, biggest,
+  };
+}

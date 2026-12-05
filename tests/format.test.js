@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { esc, fmtTime, fmtTotal, fmtDiff, fmtValue, fmtDate, pct } from '../js/format.js';
-import { index, setScope, summarise, filterRecords, search, savedPct, tmtasAhead, perYear, beatenRuns } from '../js/data.js';
+import { index, setScope, summarise, filterRecords, search, savedPct, tmtasAhead, perYear, beatenRuns, funFacts } from '../js/data.js';
 
 test('times', () => {
   assert.equal(fmtTime(17390), '17.39');
@@ -84,4 +84,14 @@ test('beaten runs: earlier record holders only, current record excluded', () => 
   setScope(s2, true);
   assert.deepEqual(beatenRuns(s2).map((b) => b.tas.v), [120, 110, 150]); // + the No Cut ladder
   assert.deepEqual(perYear(s2.records, beatenRuns(s2)), [['2022', 0, 1], ['2023', 0, 1], ['2024', 0, 1], ['2026', 1, 0]]);
+});
+
+test('fun facts on the real data are consistent', () => {
+  const real = index(JSON.parse(readFileSync(new URL('../data/site.json', import.meta.url))));
+  setScope(real, false);
+  const f = funFacts(real, beatenRuns(real));
+  assert.ok(f.shortest.tas.v <= f.longest.tas.v);
+  assert.ok(f.oldest.every((r, i) => !i || f.oldest[i - 1].tas.date <= r.tas.date));
+  assert.ok(f.closest.every((r) => savedPct(r) > 0));
+  assert.ok(f.teamShare > 0 && f.teamShare < 1 && f.day.n >= 1 && f.rewritten.n >= 1);
 });

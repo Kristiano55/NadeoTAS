@@ -66,13 +66,27 @@ export function recordMeta(site, r) {
   return bits.join(' · ');
 }
 
+const SORT_BY = { saved: ['time', 'Sort by time saved'], pct: ['%', 'Sort by % saved'] };
+
+/** Sort control in the "vs RTA" header. With opts.sortHref(key) it links (the Records page sorts its whole
+ * filtered list); otherwise buttons sort the rows in place (see wireSort). opts.sorted is the active key. */
+function sortControl(opts) {
+  return `<span class="sorts">${Object.entries(SORT_BY).map(([k, [label, aria]]) => {
+    const on = opts.sorted === k;
+    return opts.sortHref
+      ? `<a href="${opts.sortHref(on ? '' : k)}" aria-label="${aria}"${on ? ' aria-current="true"' : ''}>${label}</a>`
+      : `<button type="button" data-sort="${k}" aria-label="${aria}" aria-pressed="false">${label}</button>`;
+  }).join('')}</span>`;
+}
+
 /** The main records table. opts.game hides the game column; opts.date shows the date first. */
 export function recordsTable(site, rows, opts = {}) {
   if (!rows.length) return empty(opts.empty || 'No maps match these filters.');
   const body = rows.map((r) => {
     const p = savedPct(r);
     const cls = [r.tas ? '' : 'open', r.beaten ? 'beaten' : '', series(r) ? `ser ser-${series(r)}` : ''].join(' ').trim();
-    return `<tr${cls ? ` class="${cls}"` : ''}>
+    const keys = r.saved != null ? ` data-saved="${r.saved}" data-pct="${p}"` : '';
+    return `<tr${cls ? ` class="${cls}"` : ''}${keys}>
       <td class="c-map">${seriesChip(series(r))}<a class="map-name" href="${href.map(r)}">${esc(r.name)}</a>${opts.game ? (r.cat !== 'Standard' || r.alt || r.env ? `<small>${[r.env && envIcon(site, r.env, true), r.alt ? 'Alternate run' : r.cat !== 'Standard' && esc(r.cat)].filter(Boolean).join(' · ')}</small>` : '') : `<small>${recordMeta(site, r)}</small>`}</td>
       <td class="c-num c-tas">${r.tas ? fmtValue(r.tas.v, r.kind) : '<span class="muted">No TAS yet</span>'}${tmtasAhead(r) ? '<span class="flag" title="TMTAS Exchange has a faster upload">TMTAS</span>' : ''}${r.beaten ? `<span class="flag beaten" title="${esc(r.histCat)} run, beaten since">Beaten</span>` : ''}</td>
       <td class="c-num c-rta">${r.rta ? fmtValue(r.rta.v, r.kind) : '–'}</td>
@@ -82,8 +96,24 @@ export function recordsTable(site, rows, opts = {}) {
     </tr>`;
   }).join('');
   return `<div class="table-wrap"><table class="records">
-    <thead><tr><th scope="col">Map</th><th scope="col" class="c-num">TAS</th><th scope="col" class="c-num">RTA</th><th scope="col" class="c-num">vs RTA</th><th scope="col">TAS by</th><th scope="col">Date</th></tr></thead>
+    <thead><tr><th scope="col">Map</th><th scope="col" class="c-num">TAS</th><th scope="col" class="c-num">RTA</th><th scope="col" class="c-num c-saved"${SORT_BY[opts.sorted] ? ' aria-sort="descending"' : ''}>vs RTA ${sortControl(opts)}</th><th scope="col">TAS by</th><th scope="col">Date</th></tr></thead>
     <tbody>${body}</tbody></table></div>`;
+}
+
+const original = new WeakMap();
+/** Sort buttons in any records table: most saved first; pressing the active one again restores the order. */
+export function wireSort(root) {
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('table.records button[data-sort]');
+    if (!b) return;
+    const table = b.closest('table'), body = table.tBodies[0], th = b.closest('th');
+    if (!original.has(body)) original.set(body, [...body.rows]);
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    th.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b && on)));
+    on ? th.setAttribute('aria-sort', 'descending') : th.removeAttribute('aria-sort');
+    const key = (tr) => (tr.dataset[b.dataset.sort] != null ? Number(tr.dataset[b.dataset.sort]) : -Infinity);
+    body.append(...(on ? [...body.rows].sort((x, y) => key(y) - key(x)) : original.get(body)));
+  });
 }
 
 export const empty = (msg) => `<p class="empty">${esc(msg)}</p>`;
