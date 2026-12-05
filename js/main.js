@@ -1,5 +1,5 @@
 // Entry point: loads the data once, then renders the view named by the URL hash.
-import { load } from './data.js';
+import { load, setScope } from './data.js';
 import { esc, fmtDate } from './format.js';
 import { wire as wireInputs } from './inputs.js';
 import * as home from './views/home.js';
@@ -49,6 +49,14 @@ document.getElementById('site-search').addEventListener('submit', (e) => {
   if (q) location.hash = `#/search?${new URLSearchParams({ q })}`;
 });
 
+// Alt categories switch: off by default, remembered per browser
+const altBox = document.getElementById('alt-toggle');
+const ALT_KEY = 'nadeo.alt';
+altBox.addEventListener('change', () => {
+  try { localStorage.setItem(ALT_KEY, altBox.checked ? '1' : '0'); } catch { /* private mode: setting lasts this visit */ }
+  if (site) { setScope(site, altBox.checked); render(); }
+});
+
 let lastPath = null;
 window.addEventListener('hashchange', () => {
   const path = location.hash.split('?')[0];
@@ -60,6 +68,8 @@ window.addEventListener('hashchange', () => {
 load()
   .then((s) => {
     site = s;
+    try { altBox.checked = localStorage.getItem(ALT_KEY) === '1'; } catch { /* storage blocked: default off */ }
+    setScope(site, altBox.checked);
     document.getElementById('sheet-link').href = s.sheetUrl;
     document.getElementById('as-of').textContent = fmtDate(s.asOf);
     lastPath = location.hash.split('?')[0];

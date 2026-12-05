@@ -80,15 +80,5 @@
       "name": "ManiaPlanet / TrackMania\u00b2",
       "firstGroup": "Canyon Tracks"
     }
-  ],
-  "counted": {
-    "_comment": "Categories that count towards completion and the player leaderboard",
-    "default": [
-      "Standard"
-    ],
-    "tmnf": [
-      "Standard",
-      "No Cut"
-    ]
-  }
+  ]
 }

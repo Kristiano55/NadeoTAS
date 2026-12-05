@@ -11,7 +11,7 @@ export function render(site) {
 
   const html = `<section class="wrap">
     ${heading('Statistics')}
-    <p class="intro">Counted maps only (standard tracks, plus TMNF No Cut). Time saved is RTA minus TAS on maps that have both.</p>
+    <p class="intro">${site.alt ? 'All maps, alt categories and alternate runs included.' : 'Standard tracks only. Turn on “Alt categories” at the top to include the rest.'} Time saved is RTA minus TAS on maps that have both.</p>
     <div class="cols-2">
       <section>${heading('TASes by year')}
         ${columns(years, 'Current TASes, by the year they were set. Older records have since been beaten, so early years look smaller.')}</section>
@@ -30,7 +30,7 @@ export function render(site) {
         <tbody>${biggest.map((r) => `<tr><td><a href="${href.map(r)}">${esc(r.name)}</a> <small class="muted">${esc(site.gameById.get(r.game).short)}</small></td>
           <td class="c-num">${fmtValue(r.tas.v, r.kind)}</td><td class="c-num">${fmtValue(r.rta.v, r.kind)}</td>
           <td class="c-num"><b>${pct(savedPct(r))}</b></td><td>${people(site, r.tas.by)}</td></tr>`).join('')}</tbody></table></div></section>
-    <p class="note">${fmtNum(site.records.filter((r) => r.counted && r.tas).length)} counted TASes across ${site.games.length} games.</p>
+    <p class="note">${fmtNum(site.records.filter((r) => r.counted && r.tas).length)} TASes across ${site.games.length} games.</p>
   </section>`;
   return { html, title: 'Statistics' };
 }

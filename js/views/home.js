@@ -18,7 +18,7 @@ export function render(site) {
   const all = summarise(site.records);
   const year = site.asOf?.slice(0, 4);
   const thisYear = site.records.filter((r) => r.counted && r.tas?.date?.startsWith(year)).length;
-  const latest = site.records.filter((r) => r.tas?.date && !r.alt).sort(SORTS.recent).slice(0, 12);
+  const latest = site.records.filter((r) => r.tas?.date && r.counted).sort(SORTS.recent).slice(0, 12);
   const topTasers = site.players.slice(0, 8);
 
   const html = `

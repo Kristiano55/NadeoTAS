@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { esc, fmtTime, fmtTotal, fmtDiff, fmtValue, fmtDate, pct } from '../js/format.js';
-import { index, summarise, filterRecords, search, savedPct, tmtasAhead, perYear } from '../js/data.js';
+import { index, setScope, summarise, filterRecords, search, savedPct, tmtasAhead, perYear } from '../js/data.js';
 
 test('times', () => {
   assert.equal(fmtTime(17390), '17.39');
@@ -26,13 +26,13 @@ test('dates, percentages, escaping', () => {
   assert.equal(esc('<a href="x">&\'</a>'), '&lt;a href=&quot;x&quot;&gt;&amp;&#39;&lt;/a&gt;');
 });
 
-const rec = (id, o = {}) => ({ id, name: id, game: 'g', cat: 'Standard', group: 'Campaign', alt: false, counted: true, kind: 'time', tas: null, rta: null, saved: null, ...o });
+const rec = (id, o = {}) => ({ id, name: id, game: 'g', cat: 'Standard', group: 'Campaign', alt: false, kind: 'time', tas: null, rta: null, saved: null, ...o });
 const a = rec('A01', { tas: { v: 17390, by: ['Kimura'], date: '2026-11-29', links: { video: 'v' } }, rta: { v: 23770 }, saved: 6380 });
 const b = rec('A02', { rta: { v: 15000 } });
-const c = rec('A03 - 1 Lap', { cat: 'One Lap', counted: false, tas: { v: 9000, by: ['Alex'], date: '2025-01-01', links: {} } });
-const site = index({ records: [a, b, c], games: [{ id: 'g' }], players: [{ id: 'kimura', key: 'kimura', name: 'Kimura', aka: [] }] });
+const c = rec('A03 - 1 Lap', { cat: 'One Lap', tas: { v: 9000, by: ['Alex'], date: '2025-01-01', links: {} } });
+const site = index({ records: [a, b, c], games: [{ id: 'g' }], players: [{ id: 'kimura', key: 'kimura', name: 'Kimura', aka: [] }], playersAll: [{ id: 'kimura', key: 'kimura', name: 'Kimura', aka: [] }, { id: 'alex', key: 'alex', name: 'Alex', aka: [] }] });
 
-test('summaries count only counted maps', () => {
+test('default scope counts standard categories only', () => {
   assert.deepEqual(summarise(site.records), { total: 2, done: 1, saved: 6380, tasSum: 17390, rtaSum: 23770 });
   assert.equal(savedPct(a).toFixed(4), (6380 / 23770).toFixed(4));
   assert.deepEqual(perYear(site.records), [['2026', 1]]);
@@ -41,11 +41,23 @@ test('summaries count only counted maps', () => {
 test('filters and search', () => {
   assert.deepEqual(filterRecords(site.records, { status: 'open' }).map((r) => r.id), ['A02']);
   assert.deepEqual(filterRecords(site.records, { q: 'kimura' }).map((r) => r.id), ['A01']);
-  assert.deepEqual(filterRecords(site.records, { cat: 'One Lap' }).map((r) => r.id), ['A03 - 1 Lap']);
-  assert.deepEqual(filterRecords(site.records, { sort: 'recent' }).map((r) => r.id), ['A01', 'A03 - 1 Lap', 'A02']);
-  assert.deepEqual(search(site, 'a0').maps.length, 3);
+  assert.deepEqual(filterRecords(site.records, { cat: 'One Lap' }).map((r) => r.id), []);
+  assert.deepEqual(filterRecords(site.records, { sort: 'recent' }).map((r) => r.id), ['A01', 'A02']);
+  assert.deepEqual(search(site, 'a0').maps.length, 2);
   assert.deepEqual(search(site, 'k').maps.length, 0); // needs 2+ letters
   assert.equal(search(site, 'kim').players[0].name, 'Kimura');
+});
+
+test('alt categories switch widens every count and the leaderboard', () => {
+  assert.deepEqual(filterRecords(site.records, {}).map((r) => r.id), ['A01', 'A02']);
+  setScope(site, true);
+  assert.equal(summarise(site.records).total, 3);
+  assert.deepEqual(filterRecords(site.records, { cat: 'One Lap' }).map((r) => r.id), ['A03 - 1 Lap']);
+  assert.equal(search(site, 'a0').maps.length, 3);
+  assert.equal(site.playerByKey.get('alex').name, 'Alex');
+  setScope(site, false);
+  assert.equal(site.playerByKey.get('alex'), undefined);
+  assert.equal(summarise(site.records).total, 2);
 });
 
 test('TMTAS flag ignores ±10 ms storage rounding', () => {

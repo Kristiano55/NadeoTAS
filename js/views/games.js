@@ -6,7 +6,7 @@ import { gameRows } from './home.js';
 function list(site) {
   return { title: 'Games', html: `<section class="wrap">
     ${heading('Games')}
-    <p class="intro">Completion counts the standard tracks of each game, plus the No Cut versions of TMNF, as the sheet does. One Lap and alternate runs are listed on each game’s page but not counted.</p>
+    <p class="intro">${site.alt ? 'Completion counts every map in the sheet, including alt categories (No Cut, One Lap and others) and alternate runs.' : 'Completion counts the standard tracks of each game. Turn on “Alt categories” at the top to include No Cut, One Lap and alternate runs.'}</p>
     <ul class="game-list wide">${gameRows(site)}</ul></section>` };
 }
 
@@ -14,7 +14,7 @@ export function render(site, args, q, name) {
   if (name === 'games') return list(site);
   const g = site.gameById.get(args[0]);
   if (!g) return { title: 'Not found', html: `<section class="wrap notice"><h1>Game not found</h1>${empty('There is no game with that id.')}<p><a href="#/games">All games</a></p></section>` };
-  const recs = site.records.filter((r) => r.game === g.id);
+  const recs = site.records.filter((r) => r.game === g.id && r.counted);
   const s = summarise(recs);
   // sections in sheet order: (group, category), alternates last
   const keys = [...new Set(recs.map((r) => `${r.alt ? '~' : ''}${r.group}\u0000${r.cat}`))];

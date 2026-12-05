@@ -53,7 +53,9 @@ main { outline: none; min-height: 60vh; padding-bottom: var(--s8); }
 .nav { display: flex; gap: var(--s5); }
 .nav a { text-decoration: none; font-size: 15px; padding: 20px 0 18px; border-bottom: 3px solid transparent; }
 .nav a[aria-current] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 500; }
-.site-search { margin-left: auto; }
+.alt-toggle { margin-left: auto; display: flex; align-items: center; gap: var(--s2); font-size: 14px; color: var(--ink-2); cursor: pointer; min-height: 40px; }
+.alt-toggle input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+.alt-toggle:has(input:checked) { color: var(--ink); }
 .site-search input, .filters input[type=search], .filters select {
   font: inherit; font-size: 15px; color: var(--ink); background: var(--field);
   border: 1px solid var(--line-strong); border-radius: 0; padding: 7px 10px; min-height: 40px;
@@ -264,7 +266,7 @@ button.button { font: inherit; cursor: pointer; background: none; color: inherit
 /* Tablet */
 @media (max-width: 960px) {
   .mast-in { flex-wrap: wrap; gap: 0 var(--s5); padding-top: var(--s2); }
-  .site-search { order: 2; margin-left: auto; }
+  .alt-toggle, .site-search { order: 2; }
   .nav { order: 3; width: 100%; overflow-x: auto; gap: var(--s5); }
   .nav a { padding: 10px 0 8px; }
   .masthead { position: static; }

@@ -34,7 +34,7 @@ function profile(site, id) {
   if (!p) return { title: 'Not found', html: `<section class="wrap notice"><h1>TASer not found</h1>${empty('No TASer has that name in the current records.')}<p><a href="#/players">All TASers</a></p></section>` };
   const mine = site.records.filter((r) => r.tas?.by.some((n) => playerFor(site, n) === p));
   const counted = mine.filter((r) => r.counted).sort((a, b) => (b.tas.date || '').localeCompare(a.tas.date || ''));
-  const other = mine.filter((r) => !r.counted);
+  const hidden = mine.length - counted.length;
   const solo = counted.filter((r) => r.tas.by.length === 1).length;
   const rank = site.players.indexOf(p) + 1;
   const html = `<section class="wrap">
@@ -54,8 +54,8 @@ function profile(site, id) {
         ${p.partners.length ? `<ul class="kv">${p.partners.map(([n, c]) => { const o = playerFor(site, n); return `<li>${o ? `<a href="${href.player(o)}">${esc(n)}</a>` : esc(n)}<span>${c}</span></li>`; }).join('')}</ul>` : '<p class="note">All of these TASes are solo runs.</p>'}</div>
     </div>
     ${heading('TASes', `<span class="aside">${counted.length}</span>`)}
-    ${recordsTable(site, counted, { empty: 'No counted records.' })}
-    ${other.length ? `${heading('Other runs', `<span class="aside">${other.length}</span>`)}<p class="note">One Lap, alternate and other category runs. They are not counted in the leaderboard.</p>${recordsTable(site, other)}` : ''}
+    ${recordsTable(site, counted, { empty: 'No TASes in standard categories.' })}
+    ${hidden ? `<p class="note">${hidden} more ${hidden === 1 ? 'run' : 'runs'} in alt categories. Turn on “Alt categories” at the top to include them.</p>` : ''}
   </section>`;
   return { html, title: p.name };
 }

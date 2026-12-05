@@ -63,14 +63,16 @@ class Parsing(unittest.TestCase):
 
     def test_players_merge_spelling_only(self):
         recs = [
-            {"id": "1", "counted": True, "kind": "time", "game": "g", "tas": {"v": 10, "by": ["Fabi", "Kim"]}, "rta": {"v": 20}},
-            {"id": "2", "counted": True, "kind": "time", "game": "g", "tas": {"v": 10, "by": ["fabi "]}, "rta": {"v": 12}},
-            {"id": "3", "counted": False, "kind": "time", "game": "g", "tas": {"v": 1, "by": ["Kim"]}, "rta": None},
+            {"id": "1", "cat": "Standard", "alt": False, "kind": "time", "game": "g", "tas": {"v": 10, "by": ["Fabi", "Kim"]}, "rta": {"v": 20}},
+            {"id": "2", "cat": "Standard", "alt": False, "kind": "time", "game": "g", "tas": {"v": 10, "by": ["fabi "]}, "rta": {"v": 12}},
+            {"id": "3", "cat": "One Lap", "alt": False, "kind": "time", "game": "g", "tas": {"v": 1, "by": ["Kim"]}, "rta": None},
         ]
         ps = {p["key"]: p for p in build.build_players(recs)}
         self.assertEqual(set(ps), {"fabi", "kim"})
         self.assertEqual((ps["fabi"]["tases"], ps["fabi"]["contrib"], ps["fabi"]["saved"]), (2, 1.5, 7))
         self.assertEqual(ps["kim"]["tases"], 1)
+        every = {p["key"]: p for p in build.build_players(recs, lambda r: True)}
+        self.assertEqual(every["kim"]["tases"], 2)
 
 
 class AgainstTheSheet(unittest.TestCase):
@@ -80,8 +82,13 @@ class AgainstTheSheet(unittest.TestCase):
     def setUpClass(cls):
         cls.site = build.build()
 
+    @staticmethod
+    def sheet_rule(r):
+        """What the Main tab counts: standard tracks, plus TMNF No Cut."""
+        return build.is_standard(r) or (r["game"] == "tmnf" and r["cat"] == "No Cut")
+
     def done_total(self, game):
-        rs = [r for r in self.site["records"] if r["game"] == game and r["counted"]]
+        rs = [r for r in self.site["records"] if r["game"] == game and self.sheet_rule(r)]
         return sum(1 for r in rs if r["tas"]), len(rs)
 
     def test_completion_matches_main_tab(self):
@@ -110,7 +117,7 @@ class AgainstTheSheet(unittest.TestCase):
 
     def test_leaderboard_matches_main_for_unambiguous_players(self):
         main = {r[11].strip(): r for r in build.read_csv("Main") if len(r) > 14 and r[12].strip().isdigit()}
-        ps = {p["name"]: p for p in self.site["players"]}
+        ps = {p["name"]: p for p in build.build_players(self.site["records"], self.sheet_rule)}
         for name in ("Kimura", "DELETE_CLUB", "Arkes", "MidnightEuphoria"):
             row = main[name]
             with self.subTest(player=name):

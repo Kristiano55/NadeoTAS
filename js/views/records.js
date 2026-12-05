@@ -12,7 +12,7 @@ const uniq = (xs) => [...new Set(xs)];
 export function render(site, args, q) {
   const rows = filterRecords(site.records, q);
   const shown = Number(q.n) || PAGE;
-  const scope = q.game ? site.records.filter((r) => r.game === q.game) : site.records;
+  const scope = site.records.filter((r) => r.counted && (!q.game || r.game === q.game));
   const games = Object.fromEntries([['', 'All games'], ...site.games.map((g) => [g.id, g.short])]);
   const cats = Object.fromEntries([['', 'All categories'], ...uniq(scope.map((r) => r.cat)).map((c) => [c, c])]);
   const groups = Object.fromEntries([['', 'All groups'], ...uniq(scope.filter((r) => !r.alt).map((r) => r.group)).map((g) => [g, g])]);
@@ -26,7 +26,6 @@ export function render(site, args, q) {
       <label><span>Group</span><select name="group">${options(groups, q.group)}</select></label>
       <label><span>Status</span><select name="status">${options(STATUSES, q.status)}</select></label>
       <label><span>Sort</span><select name="sort">${options(SORT_LABELS, q.sort || 'sheet')}</select></label>
-      <label class="f-check"><input type="checkbox" name="alt" value="1"${q.alt === '1' ? ' checked' : ''}><span>Include alternate runs</span></label>
     </form>
     <p class="count" aria-live="polite"><b>${fmtNum(rows.length)}</b> ${rows.length === 1 ? 'map' : 'maps'}${Object.keys(q).some((k) => q[k] && k !== 'sort' && k !== 'n') ? ' · <a href="#/records">Clear filters</a>' : ''}</p>
     ${recordsTable(site, rows.slice(0, shown))}

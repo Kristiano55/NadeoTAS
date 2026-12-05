@@ -215,13 +215,17 @@ def player_key(name):
     return name.strip().lower()
 
 
-def build_players(records):
-    """Credit for every counted record: 1 TAS each, contribution 1/N, RTA-minus-TAS split N ways
+def is_standard(rec):
+    return rec["cat"] == "Standard" and not rec["alt"]
+
+
+def build_players(records, include=is_standard):
+    """Credit for every included record: 1 TAS each, contribution 1/N, RTA-minus-TAS split N ways
     (the Main tab's method, except that spellings differing only in case or spaces are merged)."""
     spellings = defaultdict(Counter)
     stats = {}
     for rec in records:
-        if not rec["counted"] or not rec["tas"]:
+        if not include(rec) or not rec["tas"]:
             continue
         by = rec["tas"]["by"]
         for name in by:
@@ -287,9 +291,6 @@ def build():
     records, groups = [], {}
     for g in cfg["games"]:
         recs, gr = parse_game(g["id"], read_csv(g["tab"]), links.get(g["tab"], {}), g.get("firstGroup", "Campaign"))
-        cats = cfg["counted"].get(g["id"], cfg["counted"]["default"])
-        for rec in recs:
-            rec["counted"] = not rec["alt"] and ("*" in cats or rec["cat"] in cats)
         if not recs:
             raise SystemExit(f"no records parsed from tab {g['tab']!r}: did its layout change?")
         records += recs
@@ -323,7 +324,8 @@ def build():
         "categoryDefs": defs,
         "resources": resources, "milestones": milestones, "maintainers": maintainers,
         "records": records,
-        "players": build_players(records),
+        "players": build_players(records),  # standard categories only (the site's default view)
+        "playersAll": build_players(records, lambda r: True),  # with alt categories and alternate runs
     }
     return site
 

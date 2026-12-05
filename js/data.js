@@ -8,8 +8,20 @@ export async function load(url = 'data/site.json') {
 
 /** Adds lookups to the raw site object. */
 export function index(site) {
+  site.playersStd = site.players;
   site.recordById = new Map(site.records.map((r) => [r.id, r]));
   site.gameById = new Map(site.games.map((g) => [g.id, g]));
+  return setScope(site, false);
+}
+
+/** Standard categories only, as the site shows by default. */
+export const isStandard = (r) => r.cat === 'Standard' && !r.alt;
+
+/** Switch between standard-only and everything (alt categories and alternate runs); sets r.counted. */
+export function setScope(site, alt) {
+  site.alt = !!alt;
+  for (const r of site.records) r.counted = site.alt || isStandard(r);
+  site.players = site.alt ? site.playersAll : site.playersStd;
   site.playerById = new Map(site.players.map((p) => [p.id, p]));
   site.playerByKey = new Map(site.players.map((p) => [p.key, p]));
   return site;
@@ -25,7 +37,7 @@ export const playerFor = (site, name) => site.playerByKey.get(name.trim().toLowe
 export const tmtasAhead = (r) =>
   !!(r.tmtas?.v && r.kind === 'time' && (r.tas ? r.tas.v - r.tmtas.v > 10 : true));
 
-/** Completion and time saved over a set of records (only those that count). */
+/** Completion and time saved over a set of records (only those in scope). */
 export function summarise(records) {
   const counted = records.filter((r) => r.counted);
   const done = counted.filter((r) => r.tas);
@@ -56,7 +68,7 @@ export function filterRecords(records, f) {
     (!f.game || r.game === f.game) &&
     (!f.cat || r.cat === f.cat) &&
     (!f.group || r.group === f.group) &&
-    (f.alt === '1' || !r.alt) &&
+    r.counted &&
     (!f.status || STATUS[f.status]?.(r)) &&
     (!q || r.name.toLowerCase().includes(q) || r.tas?.by.some((a) => a.toLowerCase().includes(q))));
   return f.sort && SORTS[f.sort] ? out.slice().sort(SORTS[f.sort]) : out;
@@ -67,7 +79,7 @@ export function search(site, query, limit = 50) {
   const q = query.trim().toLowerCase();
   if (q.length < 2) return { maps: [], players: [] };
   const score = (name) => (name.toLowerCase() === q ? 0 : name.toLowerCase().startsWith(q) ? 1 : 2);
-  const maps = site.records.filter((r) => r.name.toLowerCase().includes(q))
+  const maps = site.records.filter((r) => r.counted && r.name.toLowerCase().includes(q))
     .sort((a, b) => score(a.name) - score(b.name)).slice(0, limit);
   const players = site.players.filter((p) => [p.name, ...p.aka].some((n) => n.toLowerCase().includes(q)))
     .sort((a, b) => score(a.name) - score(b.name)).slice(0, limit);

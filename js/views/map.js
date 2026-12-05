@@ -43,10 +43,15 @@ function tmtas(r) {
   </aside>`;
 }
 
+// TMNF history categories that are not alt categories (the rest show only with alt categories on)
+const STD_CATS = new Set(['Open', 'WR Route', 'RTA']);
+const inScope = (site, c) => site.alt || STD_CATS.has(c);
+
 function cats(site, r) {
-  if (!r.cats) return '';
+  const rows = Object.entries(r.cats || {}).filter(([c]) => inScope(site, c));
+  if (!rows.length) return '';
   return `<section>${heading('Category records')}
-    <table class="plain"><tbody>${Object.entries(r.cats).map(([c, v]) => `<tr><th scope="row">${esc(c)}</th>
+    <table class="plain"><tbody>${rows.map(([c, v]) => `<tr><th scope="row">${esc(c)}</th>
       <td class="c-num">${fmtValue(v, r.kind)}</td><td class="muted">${esc(site.categoryDefs[c] || '')}</td></tr>`).join('')}</tbody></table></section>`;
 }
 
@@ -74,16 +79,17 @@ function progressionChart(hist) {
 }
 
 function history(site, r) {
-  if (!r.history?.length) return '';
-  return `<section>${heading('Progression', `<span class="aside">${r.history.length} runs in the sheet’s history, fastest first per category</span>`)}
-    ${progressionChart(r.history)}
+  const hist = (r.history || []).filter((h) => inScope(site, h.cat));
+  if (!hist.length) return '';
+  return `<section>${heading('Progression', `<span class="aside">${hist.length} runs in the sheet’s history, fastest first per category</span>`)}
+    ${progressionChart(hist)}
     <div class="table-wrap"><table class="plain hist"><thead><tr><th scope="col">Date</th><th scope="col" class="c-num">Time</th><th scope="col">Category</th><th scope="col">By</th><th scope="col">Links</th></tr></thead>
-    <tbody>${r.history.map((h) => `<tr><td>${fmtDate(h.date)}</td><td class="c-num">${fmtTime(h.v)}</td><td>${esc(h.cat)}</td><td>${people(site, h.by)}</td><td class="links">${linkSet(h.links, `${r.name} ${fmtTime(h.v)} ${h.cat}`)}</td></tr>`).join('')}</tbody></table></div></section>`;
+    <tbody>${hist.map((h) => `<tr><td>${fmtDate(h.date)}</td><td class="c-num">${fmtTime(h.v)}</td><td>${esc(h.cat)}</td><td>${people(site, h.by)}</td><td class="links">${linkSet(h.links, `${r.name} ${fmtTime(h.v)} ${h.cat}`)}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 
 function related(site, r) {
   const b = base(r.name);
-  const rel = site.records.filter((x) => x !== r && x.game === r.game && base(x.name) === b);
+  const rel = site.records.filter((x) => x !== r && x.counted && x.game === r.game && base(x.name) === b);
   if (!rel.length) return '';
   return `<section>${heading('Same track, other runs')}
     <ul class="related">${rel.map((x) => `<li><a href="${href.map(x)}">${esc(x.name)}</a><span>${esc(x.alt ? 'Alternate run' : x.cat)}</span><span class="c-num">${x.tas ? fmtValue(x.tas.v, x.kind) : 'No TAS yet'}</span></li>`).join('')}</ul></section>`;
