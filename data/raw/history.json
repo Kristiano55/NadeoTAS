@@ -44,5 +44,51 @@
 "replay": "https://drive.google.com/file/d/1mmrCXgfBOQno2oRMwUY4et2RtmExa5TJ/view?usp=drive_link"
 },
 "beatenOn": "2026-12-06"
+},
+{
+"id": "tmnf/a07",
+"cat": "Standard",
+"v": 21900,
+"by": [
+"Bice",
+"DELETE_CLUB",
+"MidnightEuphoria"
+],
+"date": "2026-12-03",
+"links": {
+"video": "https://youtu.be/vqCCIvI8Mwk",
+"replay": "https://drive.google.com/file/d/1H-CF9uod86ggich3Hc8ngr8ABm0Aovbn/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1H-CF9uod86ggich3Hc8ngr8ABm0Aovbn"
+},
+"beatenOn": "2026-12-06"
+},
+{
+"id": "tmnf/a11",
+"cat": "Standard",
+"v": 17800,
+"by": [
+"Qwerter25c"
+],
+"date": "2026-12-03",
+"links": {
+"video": "https://youtu.be/V7a1PkAnvmo?t=13",
+"replay": "https://drive.google.com/file/d/1dDGL_lJ8Cs6P8isdHZDPiQd7yl2chnGn/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1dDGL_lJ8Cs6P8isdHZDPiQd7yl2chnGn"
+},
+"beatenOn": "2026-12-06"
+},
+{
+"id": "tmuf/stadiuma5",
+"cat": "Standard",
+"v": 19770,
+"by": [
+"cj5716"
+],
+"date": "2025-10-26",
+"links": {
+"video": "https://youtu.be/rMcKplYtap0",
+"replay": "https://drive.google.com/file/d/1RA6_Jb3rnVYKKX-CWIGIcq-7GWIO8ui7/view?usp=drive_link"
+},
+"beatenOn": "2026-12-06"
 }
 ]
