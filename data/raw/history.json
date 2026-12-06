@@ -30,5 +30,19 @@
 "inputs": "https://pastebin.com/c6CKvvKC"
 },
 "beatenOn": "2026-12-05"
+},
+{
+"id": "tmuf/stadiumc2",
+"cat": "Standard",
+"v": 29390,
+"by": [
+"TTR_Mc 77"
+],
+"date": "2025-07-23",
+"links": {
+"video": "https://youtu.be/xy2yqhpoaXY",
+"replay": "https://drive.google.com/file/d/1mmrCXgfBOQno2oRMwUY4et2RtmExa5TJ/view?usp=drive_link"
+},
+"beatenOn": "2026-12-06"
 }
 ]
