@@ -90,5 +90,35 @@
 "replay": "https://drive.google.com/file/d/1RA6_Jb3rnVYKKX-CWIGIcq-7GWIO8ui7/view?usp=drive_link"
 },
 "beatenOn": "2026-12-06"
+},
+{
+"id": "tmuf/stadiuma3",
+"cat": "Standard",
+"v": 16810,
+"by": [
+"plastorex",
+"Alex",
+"Kimura"
+],
+"date": "2025-05-04",
+"links": {
+"video": "https://discord.com/channels/847108820479770686/847113079577903118/1368662718609096816",
+"replay": "https://drive.google.com/file/d/1pDEqfnYhdk5Im1yxnOnYEmNKa9YgUEro/view?usp=drive_link"
+},
+"beatenOn": "2026-12-07"
+},
+{
+"id": "tmuf/stadiumb1",
+"cat": "Standard",
+"v": 20450,
+"by": [
+"cj5716"
+],
+"date": "2025-07-24",
+"links": {
+"video": "https://youtu.be/worRfJN1h4g",
+"replay": "https://drive.google.com/file/d/1BL0sDHJWc-v_4tPBrP9N44_ZlYfKbslG/view?usp=drive_link"
+},
+"beatenOn": "2026-12-07"
 }
 ]
