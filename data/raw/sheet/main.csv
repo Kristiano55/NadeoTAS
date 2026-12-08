@@ -8,10 +8,10 @@
 ,TAS Replays,,Google Drive,,TMN ESWC,,,107 / 121,,,DELETE_CLUB,127,106.77,4:10.88,8
 ,Support donadigo,,PayPal,,TMN Remakes,,,110 / 120,,,BdcapTAS,118,97.12,1:48.10,7
 ,TAS Tutorial by igntuL,,Google Doc,,TMUF,,,255 / 266,,,Arkes,77,66.83,1:42.49,6
-,Spreadsheet maintained by:,,Link | Fabi | Bdcap | Alex | DELETE_CLUB | Miku,,StarTrack,,,133 / 147,,,MidnightEuphoria,74,66.28,3:15.86,6
+,Spreadsheet maintained by:,,Link | Fabi | Bdcap | Alex | DELETE_CLUB | Miku,,StarTrack,,,133 / 147,,,MidnightEuphoria,75,67.28,3:27.22,6
 ,,,,,TMS,,,132 / 182,,,TTR_Mc 77,72,60.16,1:36.27,6
 ,Submissions with no valid replay file/inputs will not replace the existing record!,,,,TMO,,,111 / 159,,,charlie,37,26.58,6:43.35,6
-,,,,,Demo,,,69 / 113,,,Alex,35,20.83,1:27.39,4
+,,,,,Demo,,,69 / 113,,,Alex,34,20.33,1:22.35,4
 ,Recent TASes and WRs are highlighted in blue for a month,,,,TM2,,,97 / 286,,,XvX,34,30.67,0:18.28,4
 ,,,,,Overall,,,1108 / 1495,,,mufattmf,30,14.31,4:56.16,5
 ,,,,,Completion :  74.11%,,,,,,igntuL,29,19.58,2:59.03,5
@@ -80,32 +80,32 @@
 ,StadiumD4,51.00,charlie + mufattmf,,,,,,,,Romoki.23,1,0.33,0:05.55,0
 ,B10,50.84,Meable,,Percentage Savings Leaderboard (No Uber/Noseboost/Backwards),,,,,,KRONGTEKK,1,0.33,0:05.55,0
 ,Pro A-8,50.79,Bice,,Nadeo Map,Savings (%),Author(s),,,,gingerroar,1,1.00,0:05.16,0
-,B08,50.73,Miku + mufattmf + Kimura + Thoman + xnferno,,B04,56.30,Thoman,,,,Winterly,1,0.50,0:05.04,0
-,Orbital,50.33,Kimura,,Platform B5,20.96,TTR_Mc 77,,,,Crayoon,1,0.50,0:04.75,0
-,,,,,C12,19.04,DELETE_CLUB,,,,Sheezu,1,0.13,0:03.27,0
-,,,,,Platform C2,14.90,DELETE_CLUB,,,,logout,1,0.13,0:03.27,0
-,,,,,Five Rows,14.09,DELETE_CLUB,,,,hhh,1,0.20,0:02.70,0
-,,,,,Platform B4,14.03,DELETE_CLUB,,,,Na'Guul,1,0.25,0:01.60,0
-,,,,,TMO Platform B3,13.76,DELETE_CLUB,,,,lwcus,1,1.00,0:01.53,0
-,,,,,Platform B3,13.03,DELETE_CLUB,,,,HbilTM,1,0.50,0:01.11,0
-,,,,,StarStadium E,12.94,Niro + Alex,,,,Adrien,1,1.00,0:00.97,0
-,,,,,Platform D4,12.57,DELETE_CLUB,,,,casper,1,0.50,0:00.88,0
-,,,,,Platform D5,12.41,DELETE_CLUB,,,,Versital,1,0.20,0:00.81,0
-,,,,,C09,12.33,DELETE_CLUB,,,,VertexTM,1,0.50,0:00.81,0
-,,,,,TMU Stadium A4,12.16,Winterly + Virtuoso,,,,Phip,1,1.00,0:00.52,0
-,,,,,HappyBay,12.07,DELETE_CLUB,,,,Gyrule,1,1.00,0:00.47,0
-,,,,,Vertigo,11.21,DELETE_CLUB,,,,MakoTM,1,1.00,0:00.39,0
-,,,,,TMU Platform C5,11.11,DELETE_CLUB + Mizu,,,,Leva,1,0.50,0:00.14,0
-,,,,,TMN Race G-0,10.96,Kimura,,,,BugBear,1,0.50,0:00.14,0
-,,,,,Platform D3,10.71,Kimura,,,,Itamar67,1,1.00,0:00.14,0
-,,,,,E03,10.37,DELETE_CLUB + Alex + aestas,,,,DarkLink,1,0.50,0:00.12,0
-,,,,,Platform C4,10.27,DELETE_CLUB + Schmaniol,,,,Jiklim,1,0.33,0:00.11,0
-,,,,,C14,10.12,aestas,,,,Oogy749,1,0.25,0:00.09,0
-,,,,,H-7,10.09,angry_birds_45,,,,Lanz,1,0.33,0:00.09,0
-,,,,,A12,9.61,Virtuoso + trabadia,,,,Artemis,1,0.50,0:00.02,0
-,,,,,E-0,9.45,angry_birds_45,,,,Tortellini,1,1.00,0:00.01,0
-,,,,,Puzzle C5,9.09,DELETE_CLUB,,,,fam.demon,1,1.00,0:00.00,0
-,,,,,Platform A4,8.25,DELETE_CLUB + plastorex,,,,Akantor,1,0.50,0:00.00,0
+,B08,50.73,Miku + mufattmf + Kimura + Thoman + xnferno,,B04,56.30,Thoman,,,,Crayoon,1,0.50,0:04.75,0
+,Orbital,50.33,Kimura,,Platform B5,20.96,TTR_Mc 77,,,,Sheezu,1,0.13,0:03.27,0
+,,,,,C12,19.04,DELETE_CLUB,,,,logout,1,0.13,0:03.27,0
+,,,,,Platform C2,14.90,DELETE_CLUB,,,,hhh,1,0.20,0:02.70,0
+,,,,,Five Rows,14.09,DELETE_CLUB,,,,Na'Guul,1,0.25,0:01.60,0
+,,,,,Platform B4,14.03,DELETE_CLUB,,,,lwcus,1,1.00,0:01.53,0
+,,,,,TMO Platform B3,13.76,DELETE_CLUB,,,,HbilTM,1,0.50,0:01.11,0
+,,,,,Platform B3,13.03,DELETE_CLUB,,,,Adrien,1,1.00,0:00.97,0
+,,,,,StarStadium E,12.94,Niro + Alex,,,,casper,1,0.50,0:00.88,0
+,,,,,Platform D4,12.57,DELETE_CLUB,,,,Versital,1,0.20,0:00.81,0
+,,,,,Platform D5,12.41,DELETE_CLUB,,,,VertexTM,1,0.50,0:00.81,0
+,,,,,C09,12.33,DELETE_CLUB,,,,Phip,1,1.00,0:00.52,0
+,,,,,TMU Stadium A4,12.16,Winterly + Virtuoso,,,,Gyrule,1,1.00,0:00.47,0
+,,,,,HappyBay,12.07,DELETE_CLUB,,,,MakoTM,1,1.00,0:00.39,0
+,,,,,Vertigo,11.21,DELETE_CLUB,,,,Leva,1,0.50,0:00.14,0
+,,,,,TMU Platform C5,11.11,DELETE_CLUB + Mizu,,,,BugBear,1,0.50,0:00.14,0
+,,,,,TMN Race G-0,10.96,Kimura,,,,Itamar67,1,1.00,0:00.14,0
+,,,,,Platform D3,10.71,Kimura,,,,DarkLink,1,0.50,0:00.12,0
+,,,,,E03,10.37,DELETE_CLUB + Alex + aestas,,,,Jiklim,1,0.33,0:00.11,0
+,,,,,Platform C4,10.27,DELETE_CLUB + Schmaniol,,,,Oogy749,1,0.25,0:00.09,0
+,,,,,C14,10.12,aestas,,,,Lanz,1,0.33,0:00.09,0
+,,,,,H-7,10.09,angry_birds_45,,,,Artemis,1,0.50,0:00.02,0
+,,,,,A12,9.61,Virtuoso + trabadia,,,,Tortellini,1,1.00,0:00.01,0
+,,,,,E-0,9.45,angry_birds_45,,,,fam.demon,1,1.00,0:00.00,0
+,,,,,Puzzle C5,9.09,DELETE_CLUB,,,,Akantor,1,0.50,0:00.00,0
+,,,,,Platform A4,8.25,DELETE_CLUB + plastorex,,,,,,,,
 ,,,,,A06,8.24,simo_900 + plastorex,,,,,,,,
 ,,,,,D07,7.56,Alex + MasnySunshine,,,,,,,,
 ,,,,,Desert E,7.19,DELETE_CLUB,,,,,,,,

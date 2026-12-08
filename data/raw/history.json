@@ -120,5 +120,21 @@
 "replay": "https://drive.google.com/file/d/1BL0sDHJWc-v_4tPBrP9N44_ZlYfKbslG/view?usp=drive_link"
 },
 "beatenOn": "2026-12-07"
+},
+{
+"id": "eswc/e-2",
+"cat": "Standard",
+"v": 25860,
+"by": [
+"Winterly",
+"Alex"
+],
+"date": "2026-11-29",
+"links": {
+"video": "https://youtu.be/cUd4QPVqYpY",
+"replay": "https://drive.google.com/file/d/1BVAUlY-MC2lOO7mkuBkzYBTF35RJ3rl7/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/TJ2LQZZY"
+},
+"beatenOn": "2026-12-08"
 }
 ]
