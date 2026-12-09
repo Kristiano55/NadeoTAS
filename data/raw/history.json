@@ -136,5 +136,19 @@
 "inputs": "https://pastebin.com/raw/TJ2LQZZY"
 },
 "beatenOn": "2026-12-08"
+},
+{
+"id": "tmuf/stadiumb2",
+"cat": "Standard",
+"v": 20450,
+"by": [
+"cj5716"
+],
+"date": "2025-06-15",
+"links": {
+"video": "https://youtu.be/Iu9RIZ8be6M",
+"replay": "https://drive.google.com/file/d/1j_mI3nq34LTSv_3nlpm7n0GxnUPoH2XJ/view?usp=drive_link"
+},
+"beatenOn": "2026-12-09"
 }
 ]
