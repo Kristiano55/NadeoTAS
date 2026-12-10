@@ -150,5 +150,20 @@
 "replay": "https://drive.google.com/file/d/1j_mI3nq34LTSv_3nlpm7n0GxnUPoH2XJ/view?usp=drive_link"
 },
 "beatenOn": "2026-12-09"
+},
+{
+"id": "remakes/tmn-race-e-2",
+"cat": "Standard",
+"v": 36330,
+"by": [
+"Alex"
+],
+"date": "2024-03-20",
+"links": {
+"video": "https://youtu.be/p4ksVFJmC_w",
+"replay": "https://drive.google.com/file/d/1WyN5Rd9qjtX0VKHL3hfimtVDGPj9UZh2/view?usp=drive_link",
+"inputs": "https://pastebin.com/vGPFx9Ua"
+},
+"beatenOn": "2026-12-10"
 }
 ]

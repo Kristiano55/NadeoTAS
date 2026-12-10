@@ -555,16 +555,17 @@
 "unlimiter": 0,
 "uid": "t6kPFNQiJTm3rFqjGRGHBxwZOkd",
 "tmx_exchange": "tmnf",
-"latest_replay_date": 1709078400,
-"uploader_id": "rwmarl2xy57vapiy2tozcnpw",
-"tas_time": 12970,
-"tas_raw_time": 12970,
+"latest_replay_date": 1796857200,
+"uploader_id": "r4evfkqpt3lh6kjszpzox2dz",
+"tas_time": 12630,
+"tas_raw_time": 12630,
 "tas_effective_status": null,
 "tas_detected_laps": null,
 "tas_target_laps": null,
 "environment": "7.0",
-"author": "igntuL",
-"delta": 10
+"author": "AlexanderB, MidnightEuphoria, Oogy749, ezmTAS",
+"delta": 320,
+"best_replay_id": 6163
 },
 {
 "track_id": 67,
