@@ -18,10 +18,10 @@
 ,TMI Released,,Date: 30 May 2021,,,,,,,,Bice,26,17.89,5:18.51,5
 ,Noseboost Discovery,,Date: 3 September 2021,,,,,,,,Ibozz91,23,20.33,0:21.63,4
 ,Stadium Start Trick Discovery,,Date: 3 February 2022,,Badges,TASes,Contribution,Time Saved,,,Thunder,22,15.83,0:12.16,3
-,Island/Coast Start Trick Discovery,,Date: 27 January 2023,,,2,1.5,5 sec,,,caleb,20,15.00,0:19.27,3
-,TMNF Sub 60 Minutes Campaign,,Date: 4 June 2023,,,5,2.5,15 sec,,,fabi,20,16.33,0:09.54,3
-,TMNF Sub 50 Minutes Campaign,,Date: 17 May 2025,,,10,5,30 sec,,,Fabi,20,16.33,0:09.54,3
-,1000 TASes Completed,,Date: 9 July 2025,,,20,10,60 sec,,,faiby,19,14.08,2:47.65,4
+,Island/Coast Start Trick Discovery,,Date: 27 January 2023,,,2,1.5,5 sec,,,fabi,20,16.33,0:09.54,3
+,TMNF Sub 60 Minutes Campaign,,Date: 4 June 2023,,,5,2.5,15 sec,,,Fabi,20,16.33,0:09.54,3
+,TMNF Sub 50 Minutes Campaign,,Date: 17 May 2025,,,10,5,30 sec,,,faiby,19,14.08,2:47.65,4
+,1000 TASes Completed,,Date: 9 July 2025,,,20,10,60 sec,,,caleb,19,14.00,0:18.56,3
 ,TMNF 1 Hour Time Save,,Date: 10 May 2026,,,40,20,90 sec,,,Kim,16,14.00,0:17.54,3
 ,TMNF Sub 45 Minutes Campaign,,Date: 1 December 2026,,,60,40,2 min,,,Thoman,14,7.43,1:01.68,3
 ,TMNF Sub 40 Minutes Campaign,,???,,,80,70,4 min,,,ezmTAS,13,6.35,0:56.37,3
@@ -84,28 +84,28 @@
 ,Orbital,50.33,Kimura,,Platform B5,20.96,TTR_Mc 77,,,,Sheezu,1,0.13,0:03.27,0
 ,,,,,C12,19.04,DELETE_CLUB,,,,logout,1,0.13,0:03.27,0
 ,,,,,Platform C2,14.90,DELETE_CLUB,,,,hhh,1,0.20,0:02.70,0
-,,,,,Five Rows,14.09,DELETE_CLUB,,,,Na'Guul,1,0.25,0:01.60,0
-,,,,,Platform B4,14.03,DELETE_CLUB,,,,lwcus,1,1.00,0:01.53,0
-,,,,,TMO Platform B3,13.76,DELETE_CLUB,,,,HbilTM,1,0.50,0:01.11,0
-,,,,,Platform B3,13.03,DELETE_CLUB,,,,Adrien,1,1.00,0:00.97,0
-,,,,,StarStadium E,12.94,Niro + Alex,,,,casper,1,0.50,0:00.88,0
-,,,,,Platform D4,12.57,DELETE_CLUB,,,,Versital,1,0.20,0:00.81,0
-,,,,,Platform D5,12.41,DELETE_CLUB,,,,VertexTM,1,0.50,0:00.81,0
-,,,,,C09,12.33,DELETE_CLUB,,,,Phip,1,1.00,0:00.52,0
-,,,,,TMU Stadium A4,12.16,Winterly + Virtuoso,,,,Gyrule,1,1.00,0:00.47,0
-,,,,,HappyBay,12.07,DELETE_CLUB,,,,MakoTM,1,1.00,0:00.39,0
-,,,,,Vertigo,11.21,DELETE_CLUB,,,,Leva,1,0.50,0:00.14,0
-,,,,,TMU Platform C5,11.11,DELETE_CLUB + Mizu,,,,BugBear,1,0.50,0:00.14,0
-,,,,,TMN Race G-0,10.96,Kimura,,,,Itamar67,1,1.00,0:00.14,0
-,,,,,Platform D3,10.71,Kimura,,,,DarkLink,1,0.50,0:00.12,0
-,,,,,E03,10.37,DELETE_CLUB + Alex + aestas,,,,Jiklim,1,0.33,0:00.11,0
-,,,,,Platform C4,10.27,DELETE_CLUB + Schmaniol,,,,Oogy749,1,0.25,0:00.09,0
-,,,,,C14,10.12,aestas,,,,Lanz,1,0.33,0:00.09,0
-,,,,,H-7,10.09,angry_birds_45,,,,Artemis,1,0.50,0:00.02,0
-,,,,,A12,9.61,Virtuoso + trabadia,,,,Tortellini,1,1.00,0:00.01,0
-,,,,,E-0,9.45,angry_birds_45,,,,fam.demon,1,1.00,0:00.00,0
-,,,,,Puzzle C5,9.09,DELETE_CLUB,,,,Akantor,1,0.50,0:00.00,0
-,,,,,Platform A4,8.25,DELETE_CLUB + plastorex,,,,,,,,
+,,,,,Five Rows,14.09,DELETE_CLUB,,,,happyTAS,1,1.00,0:01.73,0
+,,,,,Platform B4,14.03,DELETE_CLUB,,,,Na'Guul,1,0.25,0:01.60,0
+,,,,,TMO Platform B3,13.76,DELETE_CLUB,,,,lwcus,1,1.00,0:01.53,0
+,,,,,Platform B3,13.03,DELETE_CLUB,,,,HbilTM,1,0.50,0:01.11,0
+,,,,,StarStadium E,12.94,Niro + Alex,,,,Adrien,1,1.00,0:00.97,0
+,,,,,Platform D4,12.57,DELETE_CLUB,,,,casper,1,0.50,0:00.88,0
+,,,,,Platform D5,12.41,DELETE_CLUB,,,,Versital,1,0.20,0:00.81,0
+,,,,,C09,12.33,DELETE_CLUB,,,,VertexTM,1,0.50,0:00.81,0
+,,,,,TMU Stadium A4,12.16,Winterly + Virtuoso,,,,Phip,1,1.00,0:00.52,0
+,,,,,HappyBay,12.07,DELETE_CLUB,,,,Gyrule,1,1.00,0:00.47,0
+,,,,,Vertigo,11.21,DELETE_CLUB,,,,MakoTM,1,1.00,0:00.39,0
+,,,,,TMU Platform C5,11.11,DELETE_CLUB + Mizu,,,,Leva,1,0.50,0:00.14,0
+,,,,,TMN Race G-0,10.96,Kimura,,,,BugBear,1,0.50,0:00.14,0
+,,,,,Platform D3,10.71,Kimura,,,,Itamar67,1,1.00,0:00.14,0
+,,,,,E03,10.37,DELETE_CLUB + Alex + aestas,,,,DarkLink,1,0.50,0:00.12,0
+,,,,,Platform C4,10.27,DELETE_CLUB + Schmaniol,,,,Jiklim,1,0.33,0:00.11,0
+,,,,,C14,10.12,aestas,,,,Oogy749,1,0.25,0:00.09,0
+,,,,,H-7,10.09,angry_birds_45,,,,Lanz,1,0.33,0:00.09,0
+,,,,,A12,9.61,Virtuoso + trabadia,,,,Artemis,1,0.50,0:00.02,0
+,,,,,E-0,9.45,angry_birds_45,,,,Tortellini,1,1.00,0:00.01,0
+,,,,,Puzzle C5,9.09,DELETE_CLUB,,,,fam.demon,1,1.00,0:00.00,0
+,,,,,Platform A4,8.25,DELETE_CLUB + plastorex,,,,Akantor,1,0.50,0:00.00,0
 ,,,,,A06,8.24,simo_900 + plastorex,,,,,,,,
 ,,,,,D07,7.56,Alex + MasnySunshine,,,,,,,,
 ,,,,,Desert E,7.19,DELETE_CLUB,,,,,,,,

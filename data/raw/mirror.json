@@ -216,6 +216,10 @@
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/11nfP93Tf4DzPhTHlNFXZfducopLXMTJM/view?usp=drive_link": {
+"bytes": 10430,
+"path": "files/replays/c9e0291bc05cd02d.gbx"
+},
 "https://drive.google.com/file/d/11ofWtCDTmYbdyc4Sxig8GzttenXLAY5n/view?usp=drive_link": {
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
@@ -6819,6 +6823,10 @@
 "https://pastebin.com/xXPwcgRh": {
 "bytes": 10082,
 "path": "files/inputs/67d863fb48b3e4b7.txt"
+},
+"https://pastebin.com/xgbVagfF": {
+"bytes": 3734,
+"path": "files/inputs/6db1c0e975f7cdb4.txt"
 },
 "https://pastebin.com/xwpXkWJk": {
 "bytes": 7435,
