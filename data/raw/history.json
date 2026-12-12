@@ -179,5 +179,33 @@
 "replay": "https://drive.google.com/file/d/1y2kBXhoeghpIN_U4Iqv_S71ZuSDT4GDz/view?usp=drive_link"
 },
 "beatenOn": "2026-12-11"
+},
+{
+"id": "remakes/tmn-race-a-4",
+"cat": "Standard",
+"v": 7840,
+"by": [
+"igntuL"
+],
+"date": "2026-07-20",
+"links": {
+"replay": "https://drive.google.com/file/d/1qTgpwtX6wkEdnUk-CpZ9fjjDjUvfyuwB/view?usp=drive_link"
+},
+"beatenOn": "2026-12-12"
+},
+{
+"id": "remakes/tmn-race-e-0",
+"cat": "Standard",
+"v": 32770,
+"by": [
+"Alex",
+"BdcapTAS"
+],
+"date": "2025-12-27",
+"links": {
+"video": "https://youtu.be/6ThnVBpRRHw",
+"replay": "https://drive.google.com/file/d/1H52l8rvFUua4F4hmYSR_5_YkxtFdkXND/view?usp=drive_link"
+},
+"beatenOn": "2026-12-12"
 }
 ]
