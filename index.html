@@ -52,11 +52,17 @@
       <label><input type="radio" name="scope" value="std" checked><span>Standard</span></label>
       <label><input type="radio" name="scope" value="all"><span>All</span></label>
     </div>
-    <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" title="Daytime beach theme">
-      <span class="visually-hidden">Daytime theme</span>
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>
-    </button>
+    <div class="mast-tools">
+      <button type="button" class="petal-btn" id="petal-btn" aria-pressed="true" title="Turn falling petals off">
+        <span class="visually-hidden">Falling petals</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-bloom"><path id="petal-shape" d="M12 11.2C9.6 9.4 9 6.3 10.3 3.6L12 5l1.7-1.4C15 6.3 14.4 9.4 12 11.2z"/><use href="#petal-shape" transform="rotate(72 12 12)"/><use href="#petal-shape" transform="rotate(144 12 12)"/><use href="#petal-shape" transform="rotate(216 12 12)"/><use href="#petal-shape" transform="rotate(288 12 12)"/><circle cx="12" cy="12" r="1.1"/></g><path class="i-strike" d="M4 4l16 16"/></svg>
+      </button>
+      <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" title="Daytime beach theme">
+        <span class="visually-hidden">Daytime theme</span>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>
+      </button>
+    </div>
     <form class="site-search" id="site-search" role="search">
       <label class="visually-hidden" for="q">Search maps and TASers</label>
       <input id="q" name="q" type="search" placeholder="Search maps, TASers" autocomplete="off">
@@ -70,7 +76,7 @@
   <div class="wrap foot-in">
     <p class="foot-brand"><svg class="mark" viewBox="0 0 22 14" aria-hidden="true"><path d="M1 4.5c3.3-2.7 6.7-2.7 10 0s6.7 2.7 10 0M1 10.5c3.3-2.7 6.7-2.7 10 0s6.7 2.7 10 0"/></svg>Nadeo TAS</p>
     <p>Data from the community <a id="sheet-link" href="#/about" target="_blank" rel="noopener noreferrer">TAS TrackMania Nadeo</a> sheet and <a href="https://tmtas.exchange/" target="_blank" rel="noopener noreferrer">TMTAS Exchange</a>. Latest TAS: <span id="as-of">–</span>. <span id="checked"></span> <a href="#/checks">Sheet checks</a></p>
-    <p class="muted">An unofficial fan project, not affiliated with Nadeo or Ubisoft. <button type="button" class="link-btn petal-btn" id="petal-btn" aria-pressed="true">Falling petals: on</button></p>
+    <p class="muted">An unofficial fan project, not affiliated with Nadeo or Ubisoft.</p>
   </div>
 </footer>
 </body>
