@@ -158,7 +158,6 @@ main:focus-visible { outline: none; } /* focus moves here on navigation for scre
   background: linear-gradient(90deg, rgb(var(--veil) / .15), rgb(var(--veil) / .8) 12%, rgb(var(--veil) / .82) 50%, rgb(var(--veil) / .8) 88%, rgb(var(--veil) / .15)); }
 @media (max-width: 960px) { .scenery::after { background: rgb(var(--veil) / .62); } }
 :root[data-petals=off] .petals, :root[data-theme=day] .petal-btn { display: none; }
-.petal-btn { margin-left: var(--s2); }
 .petals { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .petal { position: absolute; top: -40px; will-change: translate, transform; width: var(--w); height: calc(var(--w) * .78); border-radius: 150% 0 150% 0;
   background: radial-gradient(circle at 30% 30%, #fbd9e5, #ef9dbb 60%, #d8729a); opacity: .85;
@@ -192,10 +191,16 @@ main:focus-visible { outline: none; } /* focus moves here on navigation for scre
 .scope span:not(.scope-label):hover { color: var(--ink); }
 .scope input:checked + span { background: var(--sea-wash); border-color: var(--accent); color: var(--ink); font-weight: 500; }
 .scope > label + label input:checked + span { margin-left: -1px; border-left: 1px solid var(--accent); }
-.theme-btn { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: calc(-1 * var(--s4)); border: 1px solid var(--line-strong); color: var(--ink-2); cursor: pointer; }
-.theme-btn:hover { color: var(--accent); border-color: var(--accent); }
-.theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.theme-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+/* Header icon buttons: petals (night only) and theme, kept together and pulled in close to the categories switch */
+.mast-tools { display: flex; gap: var(--s2); margin-left: calc(-1 * var(--s4)); }
+.theme-btn, .petal-btn { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-strong); color: var(--ink-2); cursor: pointer; }
+.theme-btn:hover, .petal-btn:hover { color: var(--accent); border-color: var(--accent); }
+.theme-btn:focus-visible, .petal-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-btn svg, .petal-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.petal-btn .i-bloom { fill: currentColor; stroke: none; }
+.petal-btn .i-strike { display: none; }
+.petal-btn[aria-pressed=false] .i-bloom { opacity: .45; }
+.petal-btn[aria-pressed=false] .i-strike { display: block; }
 .theme-btn .i-moon { display: none; fill: currentColor; stroke: none; }
 .theme-btn[aria-pressed=true] .i-sun { display: none; }
 .theme-btn[aria-pressed=true] .i-moon { display: block; }
@@ -543,7 +548,8 @@ a.col[aria-current] .col-l { color: var(--accent); font-weight: 500; }
 /* Tablet */
 @media (max-width: 960px) {
   .mast-in { flex-wrap: wrap; gap: 0 var(--s5); padding-top: var(--s2); }
-  .scope, .theme-btn, .site-search { order: 2; }
+  .scope, .mast-tools, .site-search { order: 2; }
+  .mast-tools { margin-left: 0; } /* may wrap to the start of a line, where a pull-in would push it past the edge */
   .nav { order: 3; width: 100%; overflow-x: auto; gap: var(--s5); }
   .nav a { padding: 10px 0 8px; }
   .masthead { position: static; }

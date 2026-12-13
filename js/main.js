@@ -98,7 +98,7 @@ const setPetals = (on) => {
   document.documentElement.toggleAttribute('data-petals', !on);
   if (!on) document.documentElement.dataset.petals = 'off';
   petalBtn.setAttribute('aria-pressed', String(on));
-  petalBtn.textContent = `Falling petals: ${on ? 'on' : 'off'}`;
+  petalBtn.title = `Turn falling petals ${on ? 'off' : 'on'}`;
 };
 setPetals(document.documentElement.dataset.petals !== 'off');
 petalBtn.addEventListener('click', () => {
