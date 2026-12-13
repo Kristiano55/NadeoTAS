@@ -7,7 +7,7 @@
 ,,GoodMorning,38.42,-1.33,Kimura,17-Mar-22,,,,,,39.75,joooooooooey,27-Jul-23,,,,Bonus,18:02.87,19:18.14,-1:15.27,,6.50,
 ,,DownTown,38.27,-5.00,BdcapTAS,10-Jul-26,,,,,,43.27,Proff,19-May-25,,,,Platform,21:15.58,22:47.74,-1:32.16,,6.74,
 ,,CrossOver,30.54,-2.88,DELETE_CLUB + Kimura,12-Jun-25,,,,,,33.42,Pavel,29-May-22,,,,Puzzle,9:29.78,9:53.71,-0:23.93,,4.03,
-,,FollowTheLeader,35.61,-0.97,TTR_Mc 77 + fabi + Arkes,19-Sep-26,,,,,,36.58,Pavel,15-Mar-22,,,,StuntRace,2:46.17,3:05.62,-0:19.45,,10.48,
+,,FollowTheLeader,35.61,-0.97,TTR_Mc 77 + Fabi + Arkes,19-Sep-26,,,,,,36.58,Pavel,15-Mar-22,,,,StuntRace,2:46.17,3:05.62,-0:19.45,,10.48,
 ,,TrickyTrack,31.17,-0.33,DELETE_CLUB,22-Nov-22,,,,,,31.50,mediocre_man,26-Apr-25,,,,Total,105:36.07,114:37.42,-9:01.35,,7.87,
 ,,OnTheRoofAgain,32.78,-1.56,DELETE_CLUB,24-Aug-22,,,,,,34.34,Pavel,16-Jul-23,,,,Nadeo Set,Stunt Score,,Gain (%),,,
 ,,QuietRide,22.90,-0.52,BdcapTAS,12-Jul-26,,,,,,23.42,Proff,24-Aug-24,,,,,TAS,RTA,Diff,,%,
@@ -19,7 +19,7 @@
 ,,Antigrav,36.80,-8.63,Kimura,19-Apr-24,,,,,,45.43,MEFjihr,14-Jan-21,,,,DELETE_CLUB,18,15.00,43.97,,MEFjihr,12
 ,,BeautifulDay,1:14.14,-1:17.49,Kimura,16-Jun-23,,,,,,2:31.63,joooooooooey,10-Aug-22,,,,TTR_Mc 77,13,10.33,19.48,,Edge.Fwo,12
 ,,Midnight,48.03,-5.71,Kimura,19-Jun-22,,,,,,53.74,Proff,5-Nov-23,,,,Arkes,6,4.33,13.22,,Crayoon,10
-,,RampRage,44.79,-8.15,Kimura,6-Jul-26,,,,,,52.94,RotakeR,18-Aug-19,,,,fabi,4,2.83,3.73,,Starut,8
+,,RampRage,44.79,-8.15,Kimura,6-Jul-26,,,,,,52.94,RotakeR,18-Aug-19,,,,Fabi,4,2.83,3.73,,Starut,8
 ,,HighStreet,1:34.27,-1.06,callofwa,26-Nov-26,,,,,,1:35.33,mediocre_man,25-Mar-23,,,,Thoman,3,2.00,0.84,,wildmagnusdk,8
 ,,TunnelEffect,57.72,-2.27,Kimura,3-Jun-24,,,,,,59.99,Proff,3-Jun-24,,,,Miku,3,2.00,9.53,,plastorex,5
 ,,Suburbs,47.70,-1.03,DELETE_CLUB + BdcapTAS,4-Jul-26,,,,,,48.73,Proff,10-Jul-24,,,,wildmagnusdk,3,3.00,2.07,,joooooooooey,4
@@ -108,7 +108,7 @@
 ,,BeachTime,21.23,-3.39,Kimura,10-Oct-22,,,,,,24.62,Crayoon,10-Aug-25,,,,,,,,,,
 ,,BigBopSound,22.90,-3.57,Arkes,16-Sep-24,,,,,,26.47,RotakeR,18-Mar-22,,,,,,,,,,
 ,,CleanLanding,23.89,-0.31,wildmagnusdk,14-Feb-25,,,,,,24.20,plastorex,21-Feb-25,,,,,,,,,,
-,,ClimbTheHill,22.99,-0.17,fabi + Thoman,16-May-26,,,,,,23.16,Proff,20-Dec-23,,,,,,,,,,
+,,ClimbTheHill,22.99,-0.17,Fabi + Thoman,16-May-26,,,,,,23.16,Proff,20-Dec-23,,,,,,,,,,
 ,,GoingHome,,,,,,,,,,21.78,_Hawk_,30-Nov-23,,,,,,,,,,
 ,,LoopN'Roof,19.17,-0.52,Qwerter25c,23-Nov-26,,,,,,19.69,r1nt3_,10-Mar-25,,,,,,,,,,
 ,,TownToTown,20.83,-0.51,DELETE_CLUB,23-Jan-25,,,,,,21.34,Proff,12-Feb-25,,,,,,,,,,
@@ -154,7 +154,7 @@
 ,,MissingBridge,,,,,,,,,,58.75,»Mec¬Phil.Fwo,15-Apr-19,,,,,,,,,,
 ,,LandingArea,48.32,-3.27,Kimura,10-Aug-22,,,,,,51.59,Pavel,3-Mar-20,,,,,,,,,,
 ,,DoubleLoop,48.53,-3.73,Kimura,10-Aug-22,,,,,,52.26,MEFjihr,2-Apr-21,,,,,,,,,,
-,,TrialTime,1:13.65,-3.25,fabi,10-May-26,,,,,,1:16.90,Proff,28-Dec-24,,,,,,,,,,
+,,TrialTime,1:13.65,-3.25,Fabi,10-May-26,,,,,,1:16.90,Proff,28-Dec-24,,,,,,,,,,
 ,,HitTheRamp,37.78,-1.87,Kimura,23-Feb-22,,,,,,39.65,Pavel,13-May-20,,,,,,,,,,
 ,,ThinkForward,54.74,-19.25,Kimura,10-Nov-22,,,,,,1:13.99,Pavel,29-Apr-21,,,,,,,,,,
 ,,TamTam,1:41.48,-8.47,Kimura,18-Feb-24,,,,,,1:49.95,Proff,22-May-24,,,,,,,,,,
@@ -227,7 +227,7 @@
 ,,,,,,,,,,,,,,,,,,,,,,,,
 ,Nadeo Map,,TAS Record,vs. RTA,Author(s),Date,Links,,,,,RTA Record,Player,Date,Links,,,,,,,,,
 ,,WarmUp Race,4.51,-0.01,Kimura,28-Jun-23,,,,,,4.52,WAB,13-Jun-22,,,,,,,,,,
-,,Rock'n'Roll Race,8.24,-0.07,fabi,10-May-26,,,,,,8.31,wildmagnusdk,8-Feb-23,,,,,,,,,,
+,,Rock'n'Roll Race,8.24,-0.07,Fabi,10-May-26,,,,,,8.31,wildmagnusdk,8-Feb-23,,,,,,,,,,
 ,,ChaosTheory Race,20.61,-2.63,Kimura,5-Jan-23,,,,,,23.24,wildmagnusdk,15-Dec-23,,,,,,,,,,
 ,,StuntPark Race,5.85,-0.05,Kimura,1-Aug-26,,,,,,5.90,Edge.Fwo,21-Aug-21,,,,,,,,,,
 ,,Aquaplanning Race,15.21,-2.86,BdcapTAS,22-Nov-25,,,,,,18.07,Star_FighterTM,16-Jul-25,,,,,,,,,,
