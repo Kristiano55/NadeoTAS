@@ -46,9 +46,9 @@
 :root[data-theme=day] .theme-btn { color: var(--accent); background: var(--field); }
 :root[data-theme=day] .site-search input, :root[data-theme=day] .filters input[type=search], :root[data-theme=day] .filters select { background: var(--field); }
 
-/* section heads: a small inked wave instead of the bar */
+/* section heads: a plain short inked bar (the wave was removed on request) */
 :root[data-theme=day] .sec-head { border-bottom-color: var(--line-strong); }
-:root[data-theme=day] .sec-head::after { width: 46px; height: 7px; bottom: -4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 7'%3E%3Cpath d='M1 4.5c3.7-3.6 7.3-3.6 11 0s7.3 3.6 11 0 7.3-3.6 11 0 7.3 3.6 11 0' fill='none' stroke='%232b4f72' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") left center / 46px 7px no-repeat; }
+:root[data-theme=day] .sec-head::after { background: var(--accent-2); }
 :root[data-theme=day] th { border-bottom: 3px double var(--line-strong); color: var(--ink-3); }
 
 /* printed blocks */
