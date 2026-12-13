@@ -1,8 +1,9 @@
 // Entry point: loads the data once, then renders the view named by the URL hash.
-import { load, setScope, markNew, loadDetails } from './data.js';
+import { load, setScope, markNew, loadDetails, search as find } from './data.js';
 import { esc, fmtDate } from './format.js';
 import { wire as wireInputs } from './inputs.js';
 import { wireSort } from './ui.js';
+import { attachSuggest, mix, playerItem, mapItem } from './suggest.js';
 import * as home from './views/home.js';
 import * as records from './views/records.js';
 import * as map from './views/map.js';
@@ -61,6 +62,13 @@ document.getElementById('site-search').addEventListener('submit', (e) => {
   e.preventDefault();
   const q = e.target.q.value.trim();
   if (q) location.hash = `#/search?${new URLSearchParams({ q })}`;
+});
+// suggestions under it: a few TASers, then maps; reads `site` each time (the Categories switch replaces it)
+const siteBox = document.getElementById('q');
+attachSuggest(siteBox, {
+  label: 'TASers and maps',
+  source: (q) => { if (!site) return []; const r = find(site, q, 8); return mix(r.players.map((p) => playerItem(p, q)), r.maps.map((m) => mapItem(site, m))); },
+  onPick: (it) => { location.hash = it.href; siteBox.value = ''; siteBox.blur(); },
 });
 
 // Categories switch (Standard | All): Standard by default, remembered per browser

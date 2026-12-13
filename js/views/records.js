@@ -1,6 +1,7 @@
 import { esc, fmtNum } from '../format.js';
-import { filterRecords } from '../data.js';
+import { filterRecords, search } from '../data.js';
 import { recordsTable, heading } from '../ui.js';
+import { attachSuggest, mapItem } from '../suggest.js';
 
 const PAGE = 100;
 const STATUSES = { '': 'Any status', tased: 'Has a TAS', open: 'No TAS yet', video: 'Has a video', tmtas: 'Faster upload on TMTAS', new: 'New since your last visit' };
@@ -34,9 +35,14 @@ export function render(site, args, q) {
   return { html, title: 'TASes' };
 }
 
-export function mount(el) {
+export function mount(el, site) {
   const form = el.querySelector('#filters');
   let timer;
+  attachSuggest(form.q, {
+    label: 'Maps',
+    source: (q) => search(site, q, 8).maps.map((r) => mapItem(site, r)),
+    onPick: (it) => { clearTimeout(timer); location.hash = it.href; },
+  });
   const apply = () => {
     const data = Object.fromEntries([...new FormData(form)].filter(([, v]) => v !== ''));
     if (data.sort === 'sheet') delete data.sort;

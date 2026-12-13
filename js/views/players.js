@@ -1,6 +1,7 @@
 import { fmtTotal, esc, fmtNum, fmtDate, fmtValue, pct } from '../format.js';
-import { playerFor, beatenRuns, perYear, summarise, savedPct, SORTS as SORT } from '../data.js';
+import { playerFor, beatenRuns, perYear, summarise, savedPct, search, SORTS as SORT } from '../data.js';
 import { heading, recordsTable, href, empty, gameName, columns, bars, envIcon } from '../ui.js';
+import { attachSuggest, playerItem } from '../suggest.js';
 
 const byShare = (k) => (a, b) => b[k] - a[k] || b.contrib - a.contrib || b.tases - a.tases;
 const SORTS = {
@@ -150,7 +151,7 @@ const playerLink = (site, n) => { const o = playerFor(site, n); return o ? `<a h
 
 export const render = (site, args, q, name) => (name === 'player' ? profile(site, args[0]) : list(site, q));
 
-export function mount(el) {
+export function mount(el, site) {
   const form = el.querySelector('#pfilter');
   if (!form) return;
   let timer;
@@ -160,6 +161,11 @@ export function mount(el) {
     const q = Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || ''));
     if (form.q.value) q.q = form.q.value; else delete q.q;
     location.hash = `#/players?${new URLSearchParams({ ...q, sort: form.elements.sort.value })}`;
+  });
+  attachSuggest(form.q, {
+    label: 'TASers',
+    source: (q) => search(site, q, 8).players.map((p) => playerItem(p, q, '')),
+    onPick: (it) => { clearTimeout(timer); location.hash = it.href; },
   });
   form.q.addEventListener('input', () => {
     clearTimeout(timer);

@@ -98,3 +98,8 @@
 :root[data-theme=day] .site-foot .mark { stroke: #9fd3d4; }
 :root[data-theme=day] .site-foot .muted { color: var(--ink-3); }
 @media (max-width: 640px) { :root[data-theme=day] .head-cover { width: 84px; border-width: 4px; top: 2px; } }
+
+/* Search suggestions: a printed block like the other panels */
+:root[data-theme=day] .suggest { background: var(--panel); border-color: var(--line-strong); box-shadow: var(--print); }
+:root[data-theme=day] .suggest [aria-selected=true] { background: var(--sea-wash); border-left-color: var(--accent); }
+:root[data-theme=day] .suggest .sg-tag { color: var(--accent-2); }
