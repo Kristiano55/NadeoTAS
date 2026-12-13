@@ -2,12 +2,25 @@ import { fmtTotal, esc, fmtNum, fmtDate, fmtValue, pct } from '../format.js';
 import { playerFor, beatenRuns, perYear, summarise, savedPct, SORTS as SORT } from '../data.js';
 import { heading, recordsTable, href, empty, gameName, columns, bars, envIcon } from '../ui.js';
 
+const byShare = (k) => (a, b) => b[k] - a[k] || b.contrib - a.contrib || b.tases - a.tases;
 const SORTS = {
   contrib: (a, b) => b.contrib - a.contrib || b.tases - a.tases,
   tases: (a, b) => b.tases - a.tases || b.contrib - a.contrib,
   saved: (a, b) => b.saved - a.saved,
+  solo: byShare('solo'), s2: byShare('s2'), s3: byShare('s3'), s4: byShare('s4'),
 };
-const SORT_LABELS = { contrib: 'Contribution', tases: 'TASes', saved: 'Time saved' };
+const SHARES = ['solo', 's2', 's3', 's4'];
+const SORT_LABELS = { contrib: 'Contribution', tases: 'TASes', saved: 'Time saved', solo: '1/1', s2: '1/2', s3: '1/3', s4: '1/4+' };
+const SORT_TITLES = { solo: 'Solo TASes', s2: 'TASes shared by 2 TASers', s3: 'TASes shared by 3 TASers', s4: 'TASes shared by 4 or more TASers' };
+const SORT_OPTIONS = { tases: 'TASes', contrib: 'Contribution', saved: 'Time saved', solo: 'Solo 1/1', s2: 'Shared 1/2', s3: 'Shared 1/3', s4: 'Shared 1/4+' };
+const POD_LABELS = { solo: 'solo TASes', s2: '1/2 shares', s3: '1/3 shares', s4: '1/4+ shares' };
+
+/** How many of a TASer's counted TASes they share with 0, 1, 2 or 3+ others (1/N of each, N = credited names). */
+function shareCounts(rs) {
+  const c = { solo: 0, s2: 0, s3: 0, s4: 0 };
+  for (const r of rs) c[SHARES[Math.min(r.tas.by.length, 4) - 1]]++;
+  return c;
+}
 
 /** Each player's counted runs, once per render: Map(player -> records), newest first. */
 function runsByPlayer(site) {
@@ -27,29 +40,33 @@ const topGame = (p) => Object.entries(p.games).sort((a, b) => b[1] - a[1])[0]?.[
 function list(site, q) {
   const sort = SORTS[q.sort] ? q.sort : 'contrib';
   const query = (q.q || '').toLowerCase();
-  const ranked = site.players.slice().sort(SORTS[sort]);
+  const runs = runsByPlayer(site);
+  const st = new Map(site.players.map((p) => [p, { tases: p.tases, contrib: p.contrib, saved: p.saved, ...shareCounts(runs.get(p)) }]));
+  const ranked = site.players.slice().sort((a, b) => SORTS[sort](st.get(a), st.get(b)));
   const rank = new Map(ranked.map((p, i) => [p, i + 1]));
   const rows = ranked.filter((p) => !query || [p.name, ...p.aka].some((n) => n.toLowerCase().includes(query)));
-  const runs = runsByPlayer(site);
-  const val = { contrib: (p) => p.contrib, tases: (p) => p.tases, saved: (p) => p.saved }[sort];
+  const val = (p) => st.get(p)[sort];
   const top = Math.max(...ranked.map(val), 1);
-  const shown = { contrib: (p) => fmtNum(p.contrib, 2), tases: (p) => fmtNum(p.tases), saved: (p) => fmtTotal(p.saved) }[sort];
-  const th = (k) => `<th scope="col" class="c-num"${k === sort ? ' aria-sort="descending"' : ''}><a href="#/players?${new URLSearchParams({ ...q, sort: k })}">${SORT_LABELS[k]}</a></th>`;
+  const shown = { contrib: (p) => fmtNum(p.contrib, 2), saved: (p) => fmtTotal(p.saved) }[sort] || ((p) => fmtNum(val(p)));
+  const th = (k) => `<th scope="col" class="c-num${SHARES.includes(k) ? ' c-share' : ''}"${k === sort ? ' aria-sort="descending"' : ''}${SORT_TITLES[k] ? ` title="${SORT_TITLES[k]}"` : ''}><a href="#/players?${new URLSearchParams({ ...q, sort: k })}">${SORT_LABELS[k]}</a></th>`;
+  const shareCell = (n) => (n ? `<td class="c-num c-share">${fmtNum(n)}</td>` : '<td class="c-num c-share zero">–</td>');
   const podium = query ? '' : `<ol class="podium">${ranked.slice(0, 3).map((p, i) => `<li class="pod pod-${i + 1}">
       <span class="pod-rank">${i + 1}</span>
       <a class="pod-name" href="${href.player(p)}">${esc(p.name)}</a>
-      <span class="pod-val">${shown(p)} <small>${SORT_LABELS[sort].toLowerCase()}</small></span>
+      <span class="pod-val">${shown(p)} <small>${POD_LABELS[sort] || SORT_LABELS[sort].toLowerCase()}</small></span>
       <span class="pod-meta">${fmtNum(p.tases)} TASes · mostly ${gameName(site, topGame(p))} · ${span(years(runs.get(p)))}</span></li>`).join('')}</ol>`;
   const html = `<section class="wrap">
     ${heading('TASers', `<span class="aside">${fmtNum(site.players.length)} credited</span>`, 'h1')}
-    <p class="intro">Every TASer credited on a current record. A TAS made by N people counts 1 TAS for each of them, a contribution of 1/N, and 1/N of its time saved against RTA. Names that differ only in capitals or spaces are merged.</p>
+    <p class="intro">Every TASer credited on a current record. A TAS made by N people counts 1 TAS for each of them, a contribution of 1/N, and 1/N of its time saved against RTA. The 1/1 to 1/4+ columns split each TASer's TASes by that share, from solo runs to teams of four or more. Names that differ only in capitals or spaces are merged.</p>
     ${podium}
-    <form class="filters" id="pfilter" role="search"><label class="f-q"><span>Find a TASer</span><input type="search" name="q" value="${esc(q.q || '')}" autocomplete="off"></label></form>
+    <form class="filters" id="pfilter" role="search"><label class="f-q"><span>Find a TASer</span><input type="search" name="q" value="${esc(q.q || '')}" autocomplete="off"></label>
+      <label class="f-sort"><span>Sort by</span><select name="sort">${Object.entries(SORT_OPTIONS).map(([k, l]) => `<option value="${k}"${k === sort ? ' selected' : ''}>${l}</option>`).join('')}</select></label></form>
     ${rows.length ? `<div class="table-wrap"><table class="board">
-      <thead><tr><th scope="col" class="c-rank">#</th><th scope="col">TASer</th>${th('tases')}${th('contrib')}${th('saved')}<th scope="col" class="c-active">Active</th><th scope="col">Games</th></tr></thead>
+      <thead><tr><th scope="col" class="c-rank">#</th><th scope="col">TASer</th>${th('tases')}${th('contrib')}${th('saved')}${SHARES.map(th).join('')}<th scope="col" class="c-active">Active</th><th scope="col">Games</th></tr></thead>
       <tbody>${rows.map((p) => `<tr><td class="c-rank">${rank.get(p)}</td>
         <td class="c-who"><a href="${href.player(p)}">${esc(p.name)}</a><span class="share" aria-hidden="true"><span style="width:${(100 * val(p)) / top}%"></span></span></td>
         <td class="c-num">${fmtNum(p.tases)}</td><td class="c-num">${fmtNum(p.contrib, 2)}</td><td class="c-num">${fmtTotal(p.saved)}</td>
+        ${SHARES.map((k) => shareCell(st.get(p)[k])).join('')}
         <td class="c-active">${span(years(runs.get(p)))}</td>
         <td class="c-games">${Object.entries(p.games).sort((a, b) => b[1] - a[1]).map(([g]) => gameName(site, g)).join(', ')}</td></tr>`).join('')}</tbody></table></div>` : empty('No TASer matches that name.')}
   </section>`;
@@ -138,6 +155,12 @@ export function mount(el) {
   if (!form) return;
   let timer;
   form.addEventListener('submit', (e) => e.preventDefault());
+  form.elements.sort.addEventListener('change', () => {
+    clearTimeout(timer);
+    const q = Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || ''));
+    if (form.q.value) q.q = form.q.value; else delete q.q;
+    location.hash = `#/players?${new URLSearchParams({ ...q, sort: form.elements.sort.value })}`;
+  });
   form.q.addEventListener('input', () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
