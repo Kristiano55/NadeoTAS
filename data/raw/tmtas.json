@@ -3245,16 +3245,17 @@
 "unlimiter": 0,
 "uid": "L90A1ap0t3DmDv5b47mAOT1uZwj",
 "tmx_exchange": "tmuf",
-"latest_replay_date": 1774396800,
-"uploader_id": "rwmarl2xy57vapiy2tozcnpw",
-"tas_time": 9700,
-"tas_raw_time": 9700,
+"latest_replay_date": 1797202800,
+"uploader_id": "r4evfkqpt3lh6kjszpzox2dz",
+"tas_time": 9420,
+"tas_raw_time": 9420,
 "tas_effective_status": null,
 "tas_detected_laps": null,
 "tas_target_laps": null,
 "environment": "7",
-"author": "igntuL",
-"delta": 70
+"author": "AlexanderB",
+"delta": 280,
+"best_replay_id": 6267
 },
 {
 "track_id": 464,
