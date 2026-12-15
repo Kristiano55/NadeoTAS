@@ -9,8 +9,8 @@
 ,,IslandA2,16.66,-0.88,BdcapTAS,3-Oct-26,,,,,,17.54,Crayoon,22-Aug-25,,,,TMU,5:00.57,5:05.84,-0:05.27,,1.72,,Coast,14:56.78,15:38.47,-0:41.69,4.44
 ,,IslandA3,15.00,-2.49,Kimura + Thoz,12-Sep-23,,,,,,17.49,Crayoon,13-Aug-25,,,,Platform,15:33.85,20:10.51,-4:36.66,,22.85,,Snow,11:01.65,11:18.60,-0:16.95,2.50
 ,,IslandA4,16.20,-1.48,Kimura,6-Apr-26,,,,,,17.68,Crayoon,1-Sep-25,,,,Puzzle,7:12.89,8:15.02,-1:02.13,,12.55,,Total,75:23.63,84:30.41,-9:06.78,10.78
-,,IslandA5,16.79,-0.59,Kimura,30-Nov-23,,,,,,17.38,Crayoon,1-May-25,,,,StuntRace,2:50.95,2:59.76,-0:08.81,,4.90,,,,,,
-,,DesertA1,15.91,-0.11,XvX,11-Oct-26,,,,,,16.02,r1nt3_,23-Sep-25,,,,Total,106:01.89,121:01.54,-14:59.65,,12.39,,,,,,
+,,IslandA5,16.79,-0.59,Kimura,30-Nov-23,,,,,,17.38,Crayoon,1-May-25,,,,StuntRace,2:50.84,2:59.76,-0:08.92,,4.96,,,,,,
+,,DesertA1,15.91,-0.11,XvX,11-Oct-26,,,,,,16.02,r1nt3_,23-Sep-25,,,,Total,106:01.78,121:01.54,-14:59.76,,12.39,,,,,,
 ,,DesertA2,15.62,-0.19,Kimura + TTR_Mc 77,19-Sep-26,,,,,,15.81,r1nt3_,28-May-25,,,,Nadeo Set,Stunt Score,,Gain (%),,,,,,,,
 ,,DesertA3,15.90,-0.08,XvX,9-Nov-26,,,,,,15.98,Neko98,14-Oct-24,,,,,TAS,RTA,Diff,,%,,,,,,
 ,,DesertA4,9.47,-0.95,Kimura,25-Jul-26,,,,,,10.42,r1nt3_,1-Sep-25,,,,Stunt,25911,24149,1762,,7.30,,,,,,
@@ -63,7 +63,7 @@
 ,,CoastB1,17.13,-0.50,Kimura,1-May-26,,,,,,17.63,r1nt3_,2-Nov-25,,,,Ibozz91,1,1.00,0.23,,NemesisTM,1,,,,,
 ,,CoastB2,18.11,-0.51,Kimura,12-Jul-25,,,,,,18.62,Neko98,14-Mar-23,,,,Fabi,1,1.00,0.72,,Lukefast,1,,,,,
 ,,CoastB3,26.07,-2.01,Kimura,8-Jul-25,,,,,,28.08,»Mec¬Phil.Fwo,5-Feb-25,,,,Akantor,1,0.50,0.00,,crosshairs,1,,,,,
-,,CoastB4,31.14,-0.81,Kimura,26-Apr-25,,,,,,31.95,Roa,24-Dec-22,,,,MakoTM,1,1.00,0.39,,1Zaitsev1,1,,,,,
+,,CoastB4,31.14,-0.81,Kimura,26-Apr-25,,,,,,31.95,Roa,24-Dec-22,,,,VertexTM,1,1.00,0.50,,1Zaitsev1,1,,,,,
 ,,CoastB5,28.87,-3.15,Kimura,1-Sep-24,,,,,,32.02,»Mec¬Phil.Fwo,8-Apr-25,,,,,,,,,Migister,1,,,,,
 ,,SnowB1,17.78,-0.03,XvX,21-Nov-26,,,,,,17.81,r1nt3_,15-Mar-25,,,,,,,,,Kimura,1,,,,,
 ,,SnowB2,18.12,-0.38,Kimura + BdcapTAS,27-Nov-26,,,,,,18.50,Crayoon,23-Mar-26,,,,,,,,,rellhoq!,1,,,,,
@@ -271,7 +271,7 @@
 ,,Stunt Tracks:,In Time Attack are played on the StuntRace tracks by Nadeo Category Extensions:,,,,TMX Pack,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,Nadeo Map,,TAS Record,vs. RTA,Author(s),Date,Links,,,,,RTA Record,Player,Date,Links,,,,,,,,,,,,,,
-,,StuntRaceA1,10.98,-0.39,MakoTM,27-Aug-25,,,,,,11.37,wildmagnusdk,23-Jan-23,,,,,,,,,,,,,,,
+,,StuntRaceA1,10.87,-0.50,VertexTM,12-Dec-26,,,,,,11.37,wildmagnusdk,23-Jan-23,,,,,,,,,,,,,,,
 ,,StuntRaceA2,10.51,-0.05,Q0uut,17-Aug-23,,,,,,10.56,wildmagnusdk,6-Jan-23,,,,,,,,,,,,,,,
 ,,StuntRaceA3,4.77,-0.05,Kimura,29-Jan-23,,,,,,4.82,DarkLink94,17-Aug-21,,,,,,,,,,,,,,,
 ,,StuntRaceA4,6.83,-0.08,TTR_Mc 77,8-Jan-25,,,,,,6.91,wildmagnusdk,23-Jan-23,,,,,,,,,,,,,,,

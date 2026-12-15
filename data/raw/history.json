@@ -385,5 +385,79 @@
 "replay": "https://drive.google.com/file/d/1hBreTmml2zSs-kJH6KfUp7pw1Aa1HHMb/view?usp=drive_link"
 },
 "beatenOn": "2026-12-14"
+},
+{
+"id": "tmnf/a12",
+"cat": "Standard",
+"v": 8730,
+"by": [
+"Meable"
+],
+"date": "2026-11-29",
+"links": {
+"video": "https://youtu.be/mMg_vTYcuYE",
+"replay": "https://drive.google.com/file/d/1xA6-kvY08_yqkhwKBU4Q8CwZobyZDRNg/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/yxbS4yjD",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1xA6-kvY08_yqkhwKBU4Q8CwZobyZDRNg"
+},
+"beatenOn": "2026-12-15"
+},
+{
+"id": "tmnf/b13",
+"cat": "Standard",
+"v": 12660,
+"by": [
+"xnferno",
+"charlie"
+],
+"date": "2026-11-21",
+"links": {
+"video": "https://youtu.be/8hi2fDacNIA",
+"replay": "https://drive.google.com/file/d/1BWL5AreARLK-7ReGeTdBmk_VUpvHrgou/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1BWL5AreARLK-7ReGeTdBmk_VUpvHrgou"
+},
+"beatenOn": "2026-12-15"
+},
+{
+"id": "eswc/b-2",
+"cat": "Standard",
+"v": 13630,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-08-11",
+"links": {
+"video": "https://youtu.be/UCySW1-hiOY",
+"replay": "https://drive.google.com/file/d/1YkV_qVPki5zGfwawFiHKwP8lPZKoxkLR/view?usp=drive_link"
+},
+"beatenOn": "2026-12-15"
+},
+{
+"id": "remakes/tmn-race-d-7",
+"cat": "Standard",
+"v": 21270,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-10-15",
+"links": {
+"video": "https://youtu.be/f8hU_Ufechs?t=103",
+"replay": "https://drive.google.com/file/d/1L0MGqCtVDafWUUXIB_LKfeaV-zTI837p/view?usp=drive_link"
+},
+"beatenOn": "2026-12-15"
+},
+{
+"id": "tmuf/stuntracea1",
+"cat": "Standard",
+"v": 10980,
+"by": [
+"MakoTM"
+],
+"date": "2025-08-27",
+"links": {
+"video": "https://www.youtube.com/watch?v=7IYWt56mc-0",
+"replay": "https://drive.google.com/file/d/1uWqBJnakg8q6qwpm_e96hEBYl-4u2zDi/view?usp=drive_link"
+},
+"beatenOn": "2026-12-15"
 }
 ]
