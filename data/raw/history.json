@@ -459,5 +459,20 @@
 "replay": "https://drive.google.com/file/d/1uWqBJnakg8q6qwpm_e96hEBYl-4u2zDi/view?usp=drive_link"
 },
 "beatenOn": "2026-12-15"
+},
+{
+"id": "eswc/b-6",
+"cat": "Standard",
+"v": 8110,
+"by": [
+"Alex"
+],
+"date": "2026-12-13",
+"links": {
+"video": "https://youtu.be/5IzX8-T6EQY",
+"replay": "https://drive.google.com/file/d/1s66LSjzLGmInYKFsQQ0doPz8ENNVWogI/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/cnFXAHKf"
+},
+"beatenOn": "2026-12-16"
 }
 ]

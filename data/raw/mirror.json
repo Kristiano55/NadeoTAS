@@ -472,6 +472,10 @@
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/148ZfHoAt6_OclIDb7btr60XKSui-TNv5/view?usp=drive_link": {
+"bytes": 28217,
+"path": "files/replays/2f6a14beeb8a7b9f.gbx"
+},
 "https://drive.google.com/file/d/14DVLvzlFpWChmDhaNTgrckpuKjiSEth6/view?usp=drive_link": {
 "bytes": 20903,
 "path": "files/replays/47c456ead15c8b25.gbx"
@@ -2335,6 +2339,10 @@
 "https://drive.google.com/file/d/1VDOk2GBhi2GVmhIYuYfNuATDdKCP5PVt/view?usp=drive_link": {
 "failed": 1796456490,
 "why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1VJsvn4K53XztmAScAzf7UfwNPpweZSTr/view?usp=drive_link": {
+"bytes": 9867,
+"path": "files/replays/53247647946f3614.gbx"
 },
 "https://drive.google.com/file/d/1VLv6ZUzTmBXEIPhe86PSnjAnmmfEXHh9/view?usp=drive_link": {
 "failed": 1796433225,
@@ -6683,6 +6691,10 @@
 "https://pastebin.com/raw/8GHJryuL": {
 "bytes": 13092,
 "path": "files/inputs/483b908a5dbba8b1.txt"
+},
+"https://pastebin.com/raw/GMsJnwer": {
+"bytes": 6124,
+"path": "files/inputs/40399aa2b47d618e.txt"
 },
 "https://pastebin.com/raw/Gz4RgTBs": {
 "bytes": 7194,
