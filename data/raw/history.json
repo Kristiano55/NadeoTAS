@@ -534,5 +534,33 @@
 "inputs": "https://pastebin.com/PWCgxEfL"
 },
 "beatenOn": "2026-12-17"
+},
+{
+"id": "eswc/f-3",
+"cat": "Standard",
+"v": 10640,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-11-01",
+"links": {
+"video": "https://youtu.be/-KNpCSZTQd0",
+"replay": "https://drive.google.com/file/d/1fa2hYShIbSebRjf72oyBnb2cUiSfCRqu/view?usp=drive_link"
+},
+"beatenOn": "2026-12-17"
+},
+{
+"id": "remakes/tmn-race-f-3",
+"cat": "Standard",
+"v": 10510,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-11-01",
+"links": {
+"video": "https://youtu.be/-KNpCSZTQd0?t=16",
+"replay": "https://drive.google.com/file/d/15SEvFlD8sbW8y6I-cGosMexG06EkghxM/view?usp=drive_link"
+},
+"beatenOn": "2026-12-17"
 }
 ]
