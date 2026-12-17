@@ -562,5 +562,33 @@
 "replay": "https://drive.google.com/file/d/15SEvFlD8sbW8y6I-cGosMexG06EkghxM/view?usp=drive_link"
 },
 "beatenOn": "2026-12-17"
+},
+{
+"id": "tmnf/a12",
+"cat": "Standard",
+"v": 8710,
+"by": [
+"Meable"
+],
+"date": "2026-12-14",
+"links": {
+"video": "https://youtu.be/91WyTloFidU?si=18LxWgBP1g6CZO9b",
+"replay": "https://drive.google.com/file/d/12r5D7k63szXKqQQnQ50Kan6TMsmq6eSR/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=12r5D7k63szXKqQQnQ50Kan6TMsmq6eSR"
+},
+"beatenOn": "2026-12-17"
+},
+{
+"id": "tmuf/rallyd3",
+"cat": "Standard",
+"v": 40080,
+"by": [
+"Thunder"
+],
+"date": "2025-03-26",
+"links": {
+"replay": "https://drive.google.com/file/d/1axe4h2MKHXFJS0uTdqFc180yy8bQrX4Y/view?usp=drive_link"
+},
+"beatenOn": "2026-12-17"
 }
 ]
