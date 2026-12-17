@@ -504,5 +504,35 @@
 "replay": "https://drive.google.com/file/d/1s7mOUtJvBf1jQ0YNzlA_3lDBMELmXJoH/view?usp=drive_link"
 },
 "beatenOn": "2026-12-16"
+},
+{
+"id": "eswc/h-1",
+"cat": "Standard",
+"v": 31180,
+"by": [
+"angry_birds_45"
+],
+"date": "2021-08-06",
+"links": {
+"video": "https://youtu.be/xH20-NjOyds",
+"replay": "https://drive.google.com/file/d/1TmJE9R_8TOuppTT90qT2zMxXc1pk-JSg/view?usp=share_link",
+"inputs": "https://pastebin.com/ssqZC0ab"
+},
+"beatenOn": "2026-12-17"
+},
+{
+"id": "remakes/tmn-race-h-1",
+"cat": "Standard",
+"v": 19180,
+"by": [
+"Bice"
+],
+"date": "2023-02-05",
+"links": {
+"video": "https://youtu.be/4gkUnQWCxwk",
+"replay": "https://drive.google.com/file/d/1llN8LdGFev4bkdGkftJ3gDimbeY9Ee2O/view?usp=share_link",
+"inputs": "https://pastebin.com/PWCgxEfL"
+},
+"beatenOn": "2026-12-17"
 }
 ]
