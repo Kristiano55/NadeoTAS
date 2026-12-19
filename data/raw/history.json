@@ -605,5 +605,49 @@
 "inputs": "https://pastebin.com/raw/zgT53scP"
 },
 "beatenOn": "2026-12-19"
+},
+{
+"id": "eswc/e-7",
+"cat": "Standard",
+"v": 21640,
+"by": [
+"Alex"
+],
+"date": "2026-12-13",
+"links": {
+"video": "https://youtu.be/pJ_trzLyKrc",
+"replay": "https://drive.google.com/file/d/1A11cs0bZmajQXx1hajvJt4GMlhEB7ZaN/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/kZBMx3yF"
+},
+"beatenOn": "2026-12-19"
+},
+{
+"id": "eswc/f-7",
+"cat": "Standard",
+"v": 20960,
+"by": [
+"Alex",
+"MidnightEuphoria"
+],
+"date": "2026-12-18",
+"links": {
+"video": "https://youtu.be/TiOY_g0-fTg",
+"replay": "https://drive.google.com/file/d/1rSDjIehdiofJkGdCj4oT6wl6lbeWuIs8/view?usp=drive_link"
+},
+"beatenOn": "2026-12-19"
+},
+{
+"id": "eswc/i-3",
+"cat": "Standard",
+"v": 9300,
+"by": [
+"Alex"
+],
+"date": "2025-06-25",
+"links": {
+"video": "https://youtu.be/0yO2KdA1mIw",
+"inputs": "https://pastebin.com/raw/8GHJryuL"
+},
+"beatenOn": "2026-12-19"
 }
 ]

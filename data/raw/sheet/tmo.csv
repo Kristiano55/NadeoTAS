@@ -9,7 +9,7 @@
 ,,RaceA7,30.66,-0.32,HappyHunter,4-Sep-24,,,,,,30.98,mediocre_man,11-Jun-23,,,,Total,85:04.18,87:57.42,-2:53.24,,3.28,
 ,,RaceA8,31.31,-0.66,DELETE_CLUB,10-Sep-22,,,,,,31.97,Infra,15-Oct-25,,,,Nadeo Set,Stunt Score,,Gain (%),,,
 ,,RaceB1,22.87,-0.31,TTR_Mc 77,31-Dec-24,,,,,,23.18,Waidi,6-Sep-23,,,,,TAS,RTA,Diff,,%,
-,,RaceB2,32.58,-1.20,BdcapTAS + Kimura,2-Mar-26,,,,,,33.78,Insan!ty.Maxi,12-Jun-21,,,,Stunt,5257,5100,157,,3.08,
+,,RaceB2,32.58,-1.20,BdcapTAS + Kimura,2-Mar-26,,,,,,33.78,Insan!ty.Maxi,12-Jun-21,,,,Stunt,5298,5100,198,,3.88,
 ,,RaceB3,30.06,-0.49,TTR_Mc 77,23-Feb-25,,,,,,30.55,Waidi,21-Jul-25,,,,,,,,,,
 ,,RaceB4,31.17,-1.53,callofwa,28-Nov-26,,,,,,32.70,»Mec¬Phil.Fwo,23-Jul-21,,,,Author,TASes,Contributions,Time Saved,,Driver,RTA WRs
 ,,RaceB5,19.08,-0.18,BdcapTAS,2-Mar-26,,,,,,19.26,Pavel,3-Dec-20,,,,Kimura,34,31.33,90.32,,Pavel,21
@@ -22,10 +22,10 @@
 ,,RaceC4,,,,,,,,,,43.15,Pavel,11-Dec-21,,,,HappyHunter,3,3.00,0.95,,instable,7
 ,,RaceC5,34.35,-1.04,DELETE_CLUB,3-Apr-25,,,,,,35.39,GranaDy!,8-Oct-19,,,,plastorex,3,1.50,3.15,,zorq,6
 ,,RaceC6,28.20,-2.02,BdcapTAS,13-Dec-25,,,,,,30.22,mec»shock,27-Jan-21,,,,Kim,2,2.00,7.59,,Gosankyo,6
-,,RaceC7,54.29,-0.46,DELETE_CLUB,15-Apr-24,,,,,,54.75,mec»shock,27-Jan-21,,,,wildmagnusdk,2,1.50,1.27,,plastorex,5
-,,RaceC8,,,,,,,,,,35.05,mec»shock,21-May-22,,,,callofwa,1,1.00,1.53,,Edge.Fwo,5
-,,RaceD1,30.00,-0.94,DELETE_CLUB,8-Jul-23,,,,,,30.94,Infra,13-Oct-25,,,,Vlader,1,0.50,0.63,,wildmagnusdk,5
-,,RaceD2,28.76,-0.06,DELETE_CLUB + TTR_Mc 77,19-Feb-25,,,,,,28.82,mediocre_man,5-Jan-25,,,,caleb,1,1.00,0.05,,Hbil,5
+,,RaceC7,54.29,-0.46,DELETE_CLUB,15-Apr-24,,,,,,54.75,mec»shock,27-Jan-21,,,,caleb,2,2.00,0.05,,plastorex,5
+,,RaceC8,,,,,,,,,,35.05,mec»shock,21-May-22,,,,wildmagnusdk,2,1.50,1.27,,Edge.Fwo,5
+,,RaceD1,30.00,-0.94,DELETE_CLUB,8-Jul-23,,,,,,30.94,Infra,13-Oct-25,,,,callofwa,1,1.00,1.53,,wildmagnusdk,5
+,,RaceD2,28.76,-0.06,DELETE_CLUB + TTR_Mc 77,19-Feb-25,,,,,,28.82,mediocre_man,5-Jan-25,,,,Vlader,1,0.50,0.63,,Hbil,5
 ,,RaceD3,24.34,-0.39,DELETE_CLUB,19-Jan-25,,,,,,24.73,GranaDy!,27-Oct-19,,,,Nersons,1,1.00,0.00,,woodniak,4
 ,,RaceD4,39.50,-2.86,Kimura,26-Oct-25,,,,,,42.36,zorq,20-Aug-24,,,,Rohodez,1,0.50,0.08,,Infra,3
 ,,RaceD5,41.93,-1.13,DELETE_CLUB,6-Oct-21,,,,,,43.06,RedShadow»UD,14-Oct-25,,,,HbilTM,1,0.50,1.11,,duelerkeonA,3
@@ -151,7 +151,7 @@
 ,,Stunt Tracks:,Stunts are ranked by highest score achieved when crossing the finish,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,
 ,Nadeo Map,,TAS Record,vs. RTA,Author(s),Date,Links,,,,,RTA Record,Player,Date,Links,,,,,,,,,
-,,StuntsA1,,,,,,,,,,152,Edge.Fwo,26-May-19,,,,,,,,,,
+,,StuntsA1,193,41,caleb,19-Dec-26,,,,,,152,Edge.Fwo,26-May-19,,,,,,,,,,
 ,,StuntsA2,,,,,,,,,,329,Zsoltee,27-Oct-24,,,,,,,,,,
 ,,StuntsA3,,,,,,,,,,181,woodniak,8-Dec-20,,,,,,,,,,
 ,,StuntsB1,,,,,,,,,,339,Poutrel,11-Oct-22,,,,,,,,,,
