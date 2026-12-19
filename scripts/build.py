@@ -6,6 +6,7 @@ Run: python3 scripts/build.py   (stdlib only)
 import csv
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -73,6 +74,34 @@ def col(i):
 
 def read_csv(tab):
     return list(csv.reader(io.StringIO((RAW / "sheet" / f"{slug(tab)}.csv").read_text(encoding="utf-8"))))
+
+
+def row_keys(rows):
+    """A name for each row that survives rows being added above it: its first filled cell, numbered when it repeats."""
+    seen, keys = Counter(), []
+    for row in rows:
+        first = next((c.strip() for c in row if c.strip()), "")
+        seen[first] += 1
+        keys.append(f"{first}#{seen[first]}")
+    return keys
+
+
+def links_by_row(rows, links):
+    """{"C103": url} -> {"StadiumA1#1!C": url}, so inserting a row in the sheet only changes that row in links.json."""
+    keys, out = row_keys(rows), {}
+    for coord, url in links.items():
+        c, r = re.fullmatch(r"([A-Z]+)(\d+)", coord).groups()
+        out[f"{keys[int(r) - 1]}!{c}" if int(r) <= len(keys) else coord] = url  # a row past the CSV keeps its address
+    return out
+
+
+def links_by_cell(rows, links):
+    """The inverse of links_by_row, read against the same CSV."""
+    index, out = {k: i for i, k in enumerate(row_keys(rows))}, {}
+    for key, url in links.items():
+        rk, _, c = key.rpartition("!")
+        out[f"{c}{index[rk] + 1}" if rk in index else key] = url
+    return out
 
 
 def cell(rows, r, c):
@@ -214,8 +243,12 @@ def saved(rec):
     return rec["rta"]["v"] - rec["tas"]["v"]
 
 
+SAME_PLAYER = {}  # alias key -> key of the name it is credited as, from data/overrides.json
+
+
 def player_key(name):
-    return name.strip().lower()
+    k = name.strip().lower()
+    return SAME_PLAYER.get(k, k)
 
 
 def is_standard(rec):
@@ -351,9 +384,31 @@ def data_checks(records, off):
     return out
 
 
+def load_overrides():
+    f = ROOT / "data" / "overrides.json"
+    o = json.loads(f.read_text()) if f.exists() else {}
+    return {k: o.get(k) or d for k, d in (("samePlayer", []), ("alt", {}), ("hide", []))}
+
+
+def apply_overrides(records, o):
+    """Hand fixes from data/overrides.json. Returns the records left, and raises on an id that matches no map,
+    so a renamed map in the sheet can't silently turn an override off."""
+    ids = {r["id"] for r in records}
+    unknown = sorted((set(o["alt"]) | set(o["hide"])) - ids)
+    if unknown:
+        raise SystemExit(f"data/overrides.json names maps that are not in the sheet: {unknown}")
+    SAME_PLAYER.clear()
+    for names in o["samePlayer"]:
+        SAME_PLAYER.update({n.strip().lower(): names[0].strip().lower() for n in names[1:]})
+    for r in records:
+        r["alt"] = o["alt"].get(r["id"], r["alt"])
+    return [r for r in records if r["id"] not in o["hide"]]
+
+
 def build():
     cfg = json.loads((ROOT / "data" / "config.json").read_text())
     links = json.loads((RAW / "sheet" / "links.json").read_text())
+    links = {tab: links_by_cell(read_csv(tab), l) for tab, l in links.items()}
     records, groups = [], {}
     for g in cfg["games"]:
         recs, gr = parse_game(g["id"], read_csv(g["tab"]), links.get(g["tab"], {}), g.get("firstGroup", "Campaign"))
@@ -362,6 +417,8 @@ def build():
         records += recs
         groups[g["id"]] = gr
     attach_ids(records)
+    overrides = load_overrides()
+    records = apply_overrides(records, overrides)
 
     hist, cats, defs = parse_tmnf_history(read_csv("TMNF Hist."), links.get("TMNF Hist.", {}))
     for rec in records:
@@ -397,6 +454,7 @@ def build():
         "resources": resources, "milestones": milestones, "maintainers": maintainers,
         "records": records,
         "checks": data_checks(records, set(off)),
+        "overrides": overrides,
         "players": build_players(records),  # standard categories only (the site's default view)
         "playersAll": build_players(records, lambda r: True),  # with alt categories and alternate runs
     }
@@ -457,10 +515,23 @@ def published_records():
     return core["records"]
 
 
+def shrink_problems(old, new):
+    """Big drops in what would be published; they usually mean a tab was cleared or re-sorted by accident."""
+    o, n = sum(1 for r in old if r.get("tas")), sum(1 for r in new if r.get("tas"))
+    out = [f"TASes would drop from {o} to {n}"] if n < o * 0.95 else []
+    og, ng = Counter(r["game"] for r in old), Counter(r["game"] for r in new)
+    return out + [f"{g} would drop from {c} to {ng[g]} maps" for g, c in og.items() if ng[g] < c * 0.75]
+
+
 if __name__ == "__main__":
     out = ROOT / "data" / "site.json"
     site = build()
-    if out.exists() and log_beaten(published_records(), site["records"], time.strftime("%Y-%m-%d")):
+    old = published_records() if out.exists() else None
+    problems = shrink_problems(old, site["records"]) if old and not os.environ.get("ALLOW_SHRINK") else []
+    if problems:
+        sys.exit("Not published, the sheet looks damaged: " + "; ".join(problems)
+                 + ". If this is intended, run the update by hand with 'allow shrink' ticked.")
+    if old and log_beaten(old, site["records"], time.strftime("%Y-%m-%d")):
         site = build()  # again, so the newly beaten runs are in the history
     core, details = split(site)
     out.write_text(json.dumps(core, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

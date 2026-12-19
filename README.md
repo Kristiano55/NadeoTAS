@@ -10,13 +10,17 @@ TMTAS API ────┘ (GitHub Actions) └─► data/raw/tmtas.json ──�
 ```
 
 ## How the data stays current
-`.github/workflows/update.yml` runs every 6 hours, and can be started by hand from the Actions tab:
+`.github/workflows/update.yml` runs every 4 hours, and can be started by hand from the Actions tab:
 1. `scripts/sync.py` downloads every sheet tab as CSV, the cell hyperlinks from the `.xlsx` export (video, replay, inputs and TMX links exist only as hyperlinks), and every Nadeo track on TMTAS Exchange. No credentials are needed because the sheet is link-viewable.
 2. `scripts/build.py` turns `data/raw/` into `data/site.json`.
 3. The tests run, including checks that the totals still match the sheet's Main tab. If they fail, nothing is committed and the site keeps the last good data.
 4. The job commits only when something actually changed.
 
 To add or fix a record, edit the spreadsheet. The site picks it up on the next run.
+
+If an update is blocked (failing tests, or the sheet suddenly lost more than 5% of its TASes or a quarter of a game's maps), the job opens one `data-health` issue assigned to Kristiano55 and closes it when a later run works. If the drop is real, start the workflow by hand with **Allow shrink** ticked.
+
+Fixes that don't belong in the sheet go in `data/overrides.json` (merged TASer names, a map counted as standard or alternate, hidden maps). The Sheet checks page lists every one in use.
 
 ## Project layout
 | Path | What it is |
@@ -30,6 +34,7 @@ To add or fix a record, edit the spreadsheet. The site picks it up on the next r
 | `scripts/sync.py` | Raw download (needs `openpyxl`) |
 | `scripts/build.py` | Raw → `data/site.json` (standard library only) |
 | `data/config.json` | Sheet id, tab ids, games, which categories count |
+| `data/overrides.json` | Hand fixes on top of the sheet |
 | `data/raw/` | Exactly what the sources returned, committed so every change can be reviewed |
 | `docs/ANALYSIS.md`, `docs/DESIGN.md` | Data analysis, and the design system and site plan |
 

@@ -10,6 +10,8 @@ from pathlib import Path
 
 import openpyxl
 
+from build import links_by_row
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 UA = "NadeoTAS-site/1.0 (github.com/Kristiano55/NadeoTAS)"
@@ -62,7 +64,6 @@ def sync_sheet():
                     found[c.coordinate] = url
         links[name] = found
         digest.update(json.dumps([name, list(values[ws.title].iter_rows(values_only=True))], default=str).encode())
-    (out / "links.json").write_text(json.dumps(links, indent=0, sort_keys=True), encoding="utf-8")
     missing = set(CFG["tabs"]) - set(links)
     print(f"links: {sum(map(len, links.values()))}" + (f" (no xlsx sheet for {sorted(missing)}; xlsx has {wb.sheetnames})" if missing else ""))
 
@@ -71,7 +72,16 @@ def sync_sheet():
     have = all((out / f"{slug(n)}.csv").exists() for n in CFG["tabs"])
     if have and not missing and stamp.exists() and stamp.read_text().strip() == fp:
         print(f"sheet unchanged since last run: 1 request, {len(CFG['tabs'])} CSV downloads skipped")
-        return
+    else:
+        download_csvs(base, out)
+        stamp.write_text(fp + "\n", encoding="utf-8")
+    # keyed by row against the CSVs build.py will read, so an inserted row doesn't rewrite every link below it
+    rows = {n: list(csv.reader(io.StringIO(p.read_text(encoding="utf-8")))) for n in links if (p := out / f"{slug(n)}.csv").exists()}
+    keyed = {n: links_by_row(rows[n], l) if n in rows else l for n, l in links.items()}
+    (out / "links.json").write_text(json.dumps(keyed, indent=0, sort_keys=True), encoding="utf-8")
+
+
+def download_csvs(base, out):
     for name, gid in CFG["tabs"].items():
         text = get(f"{base}?format=csv&gid={gid}").decode("utf-8")
         if text.lstrip().lower().startswith(("<!doctype", "<html")):
@@ -79,7 +89,6 @@ def sync_sheet():
         rows = list(csv.reader(io.StringIO(text)))
         (out / f"{slug(name)}.csv").write_text(text, encoding="utf-8")
         print(f"sheet {name}: {len(rows)} rows")
-    stamp.write_text(fp + "\n", encoding="utf-8")
 
 
 def tmtas(path, **q):

@@ -186,6 +186,46 @@ class SheetSync(unittest.TestCase):
         self.assertEqual(counts, [n, 1, n])  # unchanged sheet: only the xlsx is downloaded
 
 
+class DataSafety(unittest.TestCase):
+    def test_links_keyed_by_row_survive_an_inserted_row(self):
+        rows = [["", "Nadeo Map"], ["", "", "A01"], ["", "", "A02"], ["", "", "A01"]]
+        links = {"C2": "u1", "D3": "u2", "C4": "u3", "C9": "far"}
+        keyed = build.links_by_row(rows, links)
+        self.assertEqual(keyed, {"A01#1!C": "u1", "A02#1!D": "u2", "A01#2!C": "u3", "C9": "far"})
+        self.assertEqual(build.links_by_cell(rows, keyed), links)
+        inserted = rows[:1] + [["", "", "A00"]] + rows[1:]
+        self.assertEqual(build.links_by_row(inserted, {"C3": "u1", "D4": "u2", "C5": "u3"}), {k: v for k, v in keyed.items() if k != "C9"})
+
+    def test_overrides(self):
+        recs = [{"id": "x/a", "alt": False, "tas": {"by": ["Kim"]}}, {"id": "x/b", "alt": True, "tas": {"by": ["kimura"]}}]
+        o = {"samePlayer": [["Kimura", "Kim"]], "alt": {"x/b": False}, "hide": ["x/a"]}
+        try:
+            left = build.apply_overrides(recs, o)
+            self.assertEqual([(r["id"], r["alt"]) for r in left], [("x/b", False)])
+            self.assertEqual(build.player_key(" KIM "), "kimura")
+            with self.assertRaises(SystemExit):
+                build.apply_overrides(recs, o | {"hide": ["x/gone"]})
+        finally:
+            build.SAME_PLAYER.clear()
+
+    def test_shrink_guard(self):
+        old = [{"game": "a", "tas": {"v": 1}}] * 8 + [{"game": "b", "tas": {"v": 1}}] * 12
+        self.assertEqual(build.shrink_problems(old, old), [])
+        self.assertEqual(len(build.shrink_problems(old, old[:-1])), 0)  # one map gone: fine
+        self.assertEqual(build.shrink_problems(old, old[:8] + old[8:14]), ["TASes would drop from 20 to 14", "b would drop from 12 to 6 maps"])
+
+    def test_logged_history_never_shrinks(self):
+        """data/raw/history.json can't be rebuilt from the sources, so no run may drop an entry from it."""
+        import subprocess
+        try:
+            before = subprocess.run(["git", "show", "HEAD:data/raw/history.json"], cwd=ROOT, capture_output=True, check=True).stdout
+        except (OSError, subprocess.CalledProcessError):
+            self.skipTest("no committed history.json to compare with")
+        now = {json.dumps(h, sort_keys=True) for h in json.loads((ROOT / "data/raw/history.json").read_text())}
+        lost = [h for h in json.loads(before) if json.dumps(h, sort_keys=True) not in now]
+        self.assertEqual(lost, [])
+
+
 class History(unittest.TestCase):
     def test_beaten_runs_are_logged_once_and_attached(self):
         import tempfile

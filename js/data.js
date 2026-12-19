@@ -53,7 +53,7 @@ export function setScope(site, alt) {
   for (const r of site.records) r.counted = site.alt || isStandard(r);
   site.players = (site.alt && site.playersAll) || site.playersStd;
   site.playerById = new Map(site.players.map((p) => [p.id, p]));
-  site.playerByKey = new Map(site.players.map((p) => [p.key, p]));
+  site.playerByKey = new Map(site.players.flatMap((p) => [[p.key, p], ...p.aka.map((a) => [a.trim().toLowerCase(), p])]));  // aka: other spellings and data/overrides.json merges
   return site;
 }
 

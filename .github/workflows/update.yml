@@ -2,24 +2,44 @@ name: Update data
 
 # Every 4 hours: reads the Google Sheet and TMTAS Exchange (incrementally), stores copies of any new
 # replays and inputs in files/, a picture per game in img/games/, rebuilds data/site.json and commits only real changes.
+# If anything blocks the update, one "data-health" issue is opened for Kris and closed by the next run that works.
 on:
   schedule:
     - cron: '17 */4 * * *'
   workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: 'Allow shrink: publish even if many TASes or maps disappeared (only when the sheet really lost them)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: update-${{ github.ref }}
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash  # with pipefail, so a step that fails still fails through "| tee"
+
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
+      # The TMTAS cursor changes on almost every run. Kept in the Actions cache, so a run that only moved it commits nothing.
+      - uses: actions/cache@v4
+        with:
+          path: data/raw/tmtas_state.json
+          key: tmtas-state-${{ github.run_id }}
+          restore-keys: tmtas-state-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -28,21 +48,40 @@ jobs:
           node-version: 22
       - run: pip install --quiet openpyxl pillow
       - name: Download the sheet and TMTAS Exchange tracks
-        run: python3 scripts/sync.py
+        run: python3 scripts/sync.py 2>&1 | tee -a run.log
       - name: Game pictures and environment icons (only ones not stored yet)
-        run: python3 scripts/covers.py
+        run: python3 scripts/covers.py 2>&1 | tee -a run.log
       - name: Store new replays and inputs (only links not stored yet)
-        run: python3 scripts/mirror.py
+        run: python3 scripts/mirror.py 2>&1 | tee -a run.log
       - name: Build data/site.json
-        run: python3 scripts/build.py
+        env:
+          ALLOW_SHRINK: ${{ inputs.allow_shrink && '1' || '' }}
+        run: python3 scripts/build.py 2>&1 | tee -a run.log
       - name: Test (a bad sheet edit never reaches the site)
-        run: npm test
-      - name: Commit (only when something changed)
+        run: npm test 2>&1 | tee -a run.log
+      - name: Commit (only when something besides the TMTAS cursor changed)
         run: |
           git config user.name "nadeotas-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data $( [ -d files ] && echo files ) $( [ -d img ] && echo img )
-          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          if [ -z "$(git diff --cached --name-only | grep -vx data/raw/tmtas_state.json)" ]; then echo "no changes"; exit 0; fi
           git commit -m "data: sync sheet and TMTAS"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Tell Kris the update is blocked
+        if: failure()
+        run: |
+          { echo "The data update failed, so the site still shows the last good data. This issue closes by itself once an update works again."
+            echo; echo "Run: $RUN_URL"; echo; echo "Last lines of the log:"; echo; echo '```'; tail -n 40 run.log 2>/dev/null; echo '```'; } > body.md
+          n=$(gh issue list --label data-health --state open --json number -q '.[].number' | head -n1)
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file body.md  # update quietly, no email every 4 hours
+          else
+            gh label create data-health --color B60205 --description "The data update is blocked" --force
+            gh issue create --title "Data update blocked" --label data-health --assignee Kristiano55 --body-file body.md
+          fi
+      - name: Close the data-health issue once updates work again
+        if: success()
+        run: |
+          for n in $(gh issue list --label data-health --state open --json number -q '.[].number'); do
+            gh issue close "$n" --comment "Updates work again: $RUN_URL"
+          done

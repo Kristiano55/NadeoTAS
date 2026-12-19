@@ -19,6 +19,21 @@ function deadLinks(site) {
   return out;
 }
 
+/** Hand fixes from data/overrides.json, so it's always visible what differs from the sheet. */
+function overrides(site) {
+  const o = site.overrides || {};
+  const byId = new Map(site.records.map((r) => [r.id, r]));
+  const rows = [
+    ...(o.samePlayer || []).map((names) => ['Same TASer', names.map(esc).join(' = ')]),
+    ...Object.entries(o.alt || {}).map(([id, alt]) => ['Counted as ' + (alt ? 'alternate' : 'standard'), byId.has(id) ? mapCell(site, byId.get(id)) : esc(id)]),
+    ...(o.hide || []).map((id) => ['Hidden from the site', esc(id)]),
+  ];
+  if (!rows.length) return '';
+  return `<section>${heading('Hand fixes', `<span class="aside">${fmtNum(rows.length)}</span>`)}
+      <p class="note">Set in the site’s <code>data/overrides.json</code>, on top of what the sheet says.</p>
+      <ul class="kv">${rows.map(([what, v]) => `<li><span>${what}</span><span>${v}</span></li>`).join('')}</ul></section>`;
+}
+
 const mapCell = (site, r) => `<a href="${href.map(r)}">${esc(r.name)}</a> <small class="muted">${gameName(site, r.game)}${r.cat !== 'Standard' ? ` · ${esc(r.cat)}` : ''}</small>`;
 
 export function render(site) {
@@ -41,6 +56,8 @@ export function render(site) {
       ${missing.length ? `<div class="table-wrap"><table class="plain"><thead><tr><th scope="col">Map</th><th scope="col" class="c-num">Sheet</th><th scope="col" class="c-num">TMTAS</th><th scope="col">TMTAS by</th><th scope="col">Upload</th></tr></thead>
         <tbody>${missing.map((r) => `<tr><td>${mapCell(site, r)}</td><td class="c-num">${r.tas ? fmtValue(r.tas.v, r.kind) : '–'}</td><td class="c-num"><b>${fmtValue(r.tmtas.v, r.kind)}</b></td>
           <td>${esc(r.tmtas.by || '')}</td><td>${r.tmtas.url ? ext(r.tmtas.url, 'TMTAS') : ''}</td></tr>`).join('')}</tbody></table></div>` : empty('Nothing found.')}</section>
+
+    ${overrides(site)}
 
     <section>${heading('Dead replay and input links', `<span class="aside">${fmtNum(dead.length)}</span>`)}
       <p class="note">The host answered “not found”: the file was removed or made private. Map pages show these as “gone”. The site never asks for a dead link again; a new link in the sheet is picked up at the next update.</p>

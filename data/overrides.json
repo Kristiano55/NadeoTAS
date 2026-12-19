@@ -1,0 +1,6 @@
+{
+  "_help": "Hand fixes applied by scripts/build.py on every update, listed on the site's Sheet checks page. samePlayer: groups of names for one person, shown under the name the sheet uses most, e.g. [[\"Kimura\", \"Kim\"]]. alt: map id -> true (count as alternate, hidden by default) or false (count as standard), e.g. {\"tmnf/a01-no-cut\": false}. hide: map ids to leave off the site. A map id is the end of its page address, e.g. #/map/tmnf/a01 is tmnf/a01. An id that matches no map stops the update, so a renamed map can't silently drop a fix.",
+  "samePlayer": [],
+  "alt": {},
+  "hide": []
+}
