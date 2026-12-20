@@ -649,5 +649,37 @@
 "inputs": "https://pastebin.com/raw/8GHJryuL"
 },
 "beatenOn": "2026-12-19"
+},
+{
+"id": "tmnf/a01",
+"cat": "Standard",
+"v": 17390,
+"by": [
+"igntuL",
+"Na'Guul",
+"trabadia",
+"Rio"
+],
+"date": "2026-11-29",
+"links": {
+"video": "https://youtu.be/6802Hc5tQ5s",
+"replay": "https://drive.google.com/file/d/1nKMkzDRQurAC14so1DSB7ddpyWg4Sr7V/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/xsqbFbXq",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1nKMkzDRQurAC14so1DSB7ddpyWg4Sr7V"
+},
+"beatenOn": "2026-12-20"
+},
+{
+"id": "tms/shoppingcenter",
+"cat": "Standard",
+"v": 32110,
+"by": [
+"Kimura"
+],
+"date": "2025-08-07",
+"links": {
+"replay": "https://drive.google.com/file/d/10B_fVPKQDOB2ZriofzNV3k8oML8TbpaJ/view?usp=drive_link"
+},
+"beatenOn": "2026-12-20"
 }
 ]

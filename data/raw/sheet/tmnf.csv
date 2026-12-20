@@ -1,15 +1,15 @@
 ,,,,,,,,,,,,,,,,,,,,,,,,,, ,,
 ,Nadeo Map,,TAS Record,vs. RTA,Author(s),Date,Links,,,,,RTA Record,Player,Date,Links,,,Nadeo Set,Total Time,,Time Saved,,,,,Top 10 TMNF TAS Savings,,
-,,A01,17.39,-6.38,igntuL + Na'Guul + trabadia + Rio,29-Nov-26,,,,,,23.77,Axell,16-Sep-25,,,,,TAS,RTA,Diff,,%,,,Map,% Saved,Authors
-,,A02,13.16,-2.10,igntuL,13-Dec-26,,,,,,15.26,Fwo.Link,27-Apr-24,,,,White,3:49.06,5:21.15,-1:32.09,,28.68,,,E02,78.15,Virtuoso
+,,A01,15.89,-7.88,igntuL + Jsap + hm,20-Dec-26,,,,,,23.77,Axell,16-Sep-25,,,,,TAS,RTA,Diff,,%,,,Map,% Saved,Authors
+,,A02,13.16,-2.10,igntuL,13-Dec-26,,,,,,15.26,Fwo.Link,27-Apr-24,,,,White,3:47.56,5:21.15,-1:33.59,,29.14,,,E02,78.15,Virtuoso
 ,,A03,17.20,-1.03,trabadia + Alex,20-Nov-26,,,,,,18.23,oli10,31-Mar-24,,,,Green,5:03.40,7:44.22,-2:40.82,,34.64,,,E04,73.11,charlie + faiby
 ,,A04,5.50,-0.28,Leva + igntuL,26-May-26,,,,,,5.78,Virtuoso,1-Mar-22,,,,Blue,4:54.96,10:36.32,-5:41.36,,53.65,,,D14,72.77,charlie + Miku + Kimura + Bice + TTR_Mc 77 + Thoman + Louis + BdcapTAS
 ,,A05,15.49,-0.56,Kristiano,4-Dec-26,,,,,,16.05,Fwo.Link,19-Oct-19,,,,Red,8:04.95,20:13.52,-12:08.57,,60.04,,,D15,70.69,charlie + mufattmf
 ,,A06,16.96,-10.54,Qwerter25c + Alex,30-Nov-26,,,,,,27.50,Fwo.Link,28-Nov-22,,,,Black,22:40.93,63:34.73,-40:53.80,,64.32,,,C14,69.41,xnferno
-,,A07,19.39,-6.78,igntuL,6-Dec-26,,,,,,26.17,raceta,17-Jun-26,,,,Total,44:33.30,107:29.94,-62:56.64,,58.55,,,C05,68.06,Meable
+,,A07,19.39,-6.78,igntuL,6-Dec-26,,,,,,26.17,raceta,17-Jun-26,,,,Total,44:31.80,107:29.94,-62:58.14,,58.58,,,C05,68.06,Meable
 ,,A08,31.24,-24.47,charlie,3-Dec-26,,,,,,55.71,Almighty Hefest,7-May-20,,,,,,,,,,,,E05,65.38,mufattmf + igntuL + Vogtek + charlie + Jsap + Thoman
 ,,A09,16.77,-7.47,Bice,26-Nov-25,,,,,,24.24,trinitymot,9-Apr-25,,,,Author,TASes,Contributions,Time Saved,,Driver,RTA WRs,,C13,65.31,igntuL + charlie
-,,A10,8.70,-0.10,caleb,1-Dec-26,,,,,,8.80,Phip-Lounge,8-Nov-24,,,,igntuL,16,9.83,86.68,,Fwo.Link,12,,D10,64.50,charlie + Meable
+,,A10,8.70,-0.10,caleb,1-Dec-26,,,,,,8.80,Phip-Lounge,8-Nov-24,,,,igntuL,16,9.92,87.71,,Fwo.Link,12,,D10,64.50,charlie + Meable
 ,,A11,17.13,-1.22,CrizpyCheese + Alex,6-Dec-26,,,,,,18.35,instable!,12-Jan-25,,,,charlie,15,7.75,221.59,,Wave.Ðemon,9,,D06,63.61,GoldenOwl + Rio
 ,,A12,8.69,-1.72,Meable,17-Dec-26,,,,,,10.41,L0gicaTM,18-Dec-25,,,,mufattmf,9,2.78,88.43,,dennis090,5,,,,
 ,,A13,16.43,-9.97,MidnightEuphoria,23-Nov-26,,,,,,26.40,Axell,1-Nov-26,,,,Meable,7,6.50,181.59,,Almighty Hefest,4,,,,
@@ -21,31 +21,31 @@
 ,,B04,5.40,-7.07,igntuL,13-Dec-26,,,,,,12.47,Fwo.Link,23-Feb-22,,,,Alex,5,2.75,18.16,,jan.,2,,,,
 ,,B05,21.99,-3.02,didiking + Rio,14-Oct-26,,,,,,25.01,Lukefast,3-Sep-25,,,,xnferno,4,2.70,102.12,,Virtuoso,1,,,,
 ,,B06,25.79,-0.91,threadd + Kimura + BdcapTAS,29-Jan-26,,,,,,26.70,Stix.,1-Nov-24,,,,lukalyc,4,2.50,65.48,,raceta,1,,,,
-,,B07,22.22,-5.12,Thoman + MidnightEuphoria,25-Aug-26,,,,,,27.34,reden.simis,6-Apr-25,,,,Rio,4,1.45,21.93,,trinitymot,1,,,,
-,,B08,43.45,-44.74,Miku + mufattmf + Kimura + Thoman + xnferno,1-Jan-26,,,,,,1:28.19,Wave.Ðemon,2-Jul-25,,,,MidnightEuphoria,4,1.95,13.43,,instable!,1,,,,
-,,B09,12.63,-0.36,Alex + MidnightEuphoria + Oogy749 + ezmTAS,18-Nov-26,,,,,,12.99,HolubSK,17-Jul-26,,,,Miku,3,0.83,34.78,,L0gicaTM,1,,,,
+,,B07,22.22,-5.12,Thoman + MidnightEuphoria,25-Aug-26,,,,,,27.34,reden.simis,6-Apr-25,,,,MidnightEuphoria,4,1.95,13.43,,trinitymot,1,,,,
+,,B08,43.45,-44.74,Miku + mufattmf + Kimura + Thoman + xnferno,1-Jan-26,,,,,,1:28.19,Wave.Ðemon,2-Jul-25,,,,Miku,3,0.83,34.78,,instable!,1,,,,
+,,B09,12.63,-0.36,Alex + MidnightEuphoria + Oogy749 + ezmTAS,18-Nov-26,,,,,,12.99,HolubSK,17-Jul-26,,,,Jsap,3,1.50,32.35,,L0gicaTM,1,,,,
 ,,B10,16.93,-17.51,Meable,17-Aug-26,,,,,,34.44,Fwo.Link,9-Aug-25,,,,GoldenOwl,3,0.88,29.52,,Maniac',1,,,,
 ,,B11,22.83,-6.79,faiby + BdcapTAS + igntuL + Skycrafter,25-Jul-26,,,,,,29.62,Fwo.Link,14-Mar-24,,,,Kimura,3,0.66,23.26,,Lukefast,1,,,,
-,,B12,19.65,-19.34,lukalyc + charlie,17-Mar-25,,,,,,38.99,Jowmama',20-Mar-26,,,,didiking,3,1.03,8.28,,Stix.,1,,,,
-,,B13,12.65,-12.26,xnferno + charlie,21-Nov-26,,,,,,24.91,Fwo.aest4s,27-Mar-25,,,,ezmTAS,3,1.08,1.87,,reden.simis,1,,,,
-,,B14,14.18,-16.44,igntuL + faiby,28-Apr-26,,,,,,30.62,Wave.Ðemon,16-Dec-25,,,,Virtuoso,2,1.50,171.63,,HolubSK,1,,,,
-,,B15,20.60,-17.88,igntuL + mufattmf + didiking,5-Jul-24,,,,,,38.48,Almighty Hefest,21-Dec-23,,,,Louis,2,0.46,31.70,,Jowmama',1,,,,
-,,C01,18.73,-7.90,mufattmf + igntuL,24-Feb-24,,,,,,26.63,KarjeN,9-Mar-21,,,,Jsap,2,1.17,29.72,,KarjeN,1,,,,
+,,B12,19.65,-19.34,lukalyc + charlie,17-Mar-25,,,,,,38.99,Jowmama',20-Mar-26,,,,Rio,3,1.20,20.34,,Stix.,1,,,,
+,,B13,12.65,-12.26,xnferno + charlie,21-Nov-26,,,,,,24.91,Fwo.aest4s,27-Mar-25,,,,didiking,3,1.03,8.28,,reden.simis,1,,,,
+,,B14,14.18,-16.44,igntuL + faiby,28-Apr-26,,,,,,30.62,Wave.Ðemon,16-Dec-25,,,,ezmTAS,3,1.08,1.87,,HolubSK,1,,,,
+,,B15,20.60,-17.88,igntuL + mufattmf + didiking,5-Jul-24,,,,,,38.48,Almighty Hefest,21-Dec-23,,,,Virtuoso,2,1.50,171.63,,Jowmama',1,,,,
+,,C01,18.73,-7.90,mufattmf + igntuL,24-Feb-24,,,,,,26.63,KarjeN,9-Mar-21,,,,Louis,2,0.46,31.70,,KarjeN,1,,,,
 ,,C02,18.18,-19.71,Bice + Sneak,8-Aug-26,,,,,,37.89,jan.,4-Oct-24,,,,Sneak,2,0.63,13.12,,Ornyx,1,,,,
 ,,C03,10.03,-2.01,charlie + ezmTAS + igntuL,13-Apr-26,,,,,,12.04,Ornyx,29-Sep-19,,,,CrizpyCheese,2,0.75,8.85,,racehans,1,,,,
-,,C04,19.00,-15.61,charlie,28-Jan-26,,,,,,34.61,Fwo.Link,17-Aug-24,,,,trabadia,2,0.75,2.11,,Solution,1,,,,
-,,C05,32.98,-1:10.29,Meable,1-Dec-26,,,,,,1:43.27,racehans,12-Jun-22,,,,Vogtek,1,0.17,18.03,,Rollin,1,,,,
-,,C06,19.65,-31.78,Meable,27-Sep-26,,,,,,51.43,Wave.Ðemon,30-May-21,,,,Phantinul,1,1.00,17.26,,pastagrows,1,,,,
-,,C07,23.96,-11.50,Meable,2-Dec-26,,,,,,35.46,dennis090,6-Jul-21,,,,TTR_Mc 77,1,0.13,14.01,,Wirtual #mot,1,,,,
-,,C08,11.75,-13.18,Don Johnson,17-Jul-23,,,,,,24.93,Phip-Lounge,4-Nov-25,,,,Don Johnson,1,1.00,13.18,,Nexogg,1,,,,
-,,C09,19.95,-19.26,xnferno,16-Nov-26,,,,,,39.21,Phip-Lounge,16-Jul-25,,,,Qwerter25c,1,0.50,5.27,,,,,,,
-,,C10,9.94,-1.71,igntuL,4-Dec-26,,,,,,11.65,dennis090,20-Sep-23,,,,maB-TM,1,0.13,3.27,,,,,,,
-,,C11,22.24,-23.64,Miku + charlie,23-Jan-26,,,,,,45.88,Wave.Ðemon,20-Oct-20,,,,Sheezu,1,0.13,3.27,,,,,,,
-,,C12,17.18,-11.69,Jsap,5-Dec-23,,,,,,28.87,Solution,1-Aug-25,,,,logout,1,0.13,3.27,,,,,,,
+,,C04,19.00,-15.61,charlie,28-Jan-26,,,,,,34.61,Fwo.Link,17-Aug-24,,,,Vogtek,1,0.17,18.03,,Solution,1,,,,
+,,C05,32.98,-1:10.29,Meable,1-Dec-26,,,,,,1:43.27,racehans,12-Jun-22,,,,Phantinul,1,1.00,17.26,,Rollin,1,,,,
+,,C06,19.65,-31.78,Meable,27-Sep-26,,,,,,51.43,Wave.Ðemon,30-May-21,,,,TTR_Mc 77,1,0.13,14.01,,pastagrows,1,,,,
+,,C07,23.96,-11.50,Meable,2-Dec-26,,,,,,35.46,dennis090,6-Jul-21,,,,Don Johnson,1,1.00,13.18,,Wirtual #mot,1,,,,
+,,C08,11.75,-13.18,Don Johnson,17-Jul-23,,,,,,24.93,Phip-Lounge,4-Nov-25,,,,Qwerter25c,1,0.50,5.27,,Nexogg,1,,,,
+,,C09,19.95,-19.26,xnferno,16-Nov-26,,,,,,39.21,Phip-Lounge,16-Jul-25,,,,maB-TM,1,0.13,3.27,,,,,,,
+,,C10,9.94,-1.71,igntuL,4-Dec-26,,,,,,11.65,dennis090,20-Sep-23,,,,Sheezu,1,0.13,3.27,,,,,,,
+,,C11,22.24,-23.64,Miku + charlie,23-Jan-26,,,,,,45.88,Wave.Ðemon,20-Oct-20,,,,logout,1,0.13,3.27,,,,,,,
+,,C12,17.18,-11.69,Jsap,5-Dec-23,,,,,,28.87,Solution,1-Aug-25,,,,hm,1,0.33,2.63,,,,,,,
 ,,C13,13.92,-26.21,igntuL + charlie,15-May-26,,,,,,40.13,Wave.Ðemon,24-Jan-25,,,,Skycrafter,1,0.25,1.70,,,,,,,
-,,C14,29.87,-1:07.78,xnferno,23-Oct-26,,,,,,1:37.65,dennis090,20-Sep-23,,,,Na'Guul,1,0.25,1.60,,,,,,,
-,,C15,27.58,-19.09,BdcapTAS + lukalyc,14-Feb-26,,,,,,46.67,Wave.Ðemon,24-Sep-24,,,,Versital,1,0.20,0.81,,,,,,,
-,,D01,1:22.55,-53.08,threadd + Louis + Bice,12-Oct-22,,,,,,2:15.63,Wave.Ðemon,7-Nov-25,,,,Kristiano,1,1.00,0.56,,,,,,,
+,,C14,29.87,-1:07.78,xnferno,23-Oct-26,,,,,,1:37.65,dennis090,20-Sep-23,,,,Versital,1,0.20,0.81,,,,,,,
+,,C15,27.58,-19.09,BdcapTAS + lukalyc,14-Feb-26,,,,,,46.67,Wave.Ðemon,24-Sep-24,,,,Kristiano,1,1.00,0.56,,,,,,,
+,,D01,1:22.55,-53.08,threadd + Louis + Bice,12-Oct-22,,,,,,2:15.63,Wave.Ðemon,7-Nov-25,,,,trabadia,1,0.50,0.52,,,,,,,
 ,,D02,18.26,-26.98,charlie,22-Mar-25,,,,,,45.24,raizo)),29-Jun-25,,,,Leva,1,0.50,0.14,,,,,,,
 ,,D03,7.94,-6.30,igntuL,13-Dec-26,,,,,,14.24,Almighty Hefest,23-May-25,,,,caleb,1,1.00,0.10,,,,,,,
 ,,D04,24.05,-17.63,mufattmf + Thoman,24-Feb-25,,,,,,41.68,Fwo.Link,24-Jan-26,,,,Oogy749,1,0.25,0.09,,,,,,,
