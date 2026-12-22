@@ -696,5 +696,51 @@
 "inputs": "https://pastebin.com/kmjBua50"
 },
 "beatenOn": "2026-12-20"
+},
+{
+"id": "tmnf/a03",
+"cat": "Standard",
+"v": 17200,
+"by": [
+"trabadia",
+"Alex"
+],
+"date": "2026-11-20",
+"links": {
+"video": "https://youtu.be/k06Ckd-IBkg",
+"replay": "https://drive.google.com/file/d/1dGYsri4vBKg3jhLKQQ3rn1tROAnMM3sl/view?usp=drive_link",
+"inputs": "https://discord.com/channels/847108820479770686/1353792521779806341/1573299099711569990",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1dGYsri4vBKg3jhLKQQ3rn1tROAnMM3sl"
+},
+"beatenOn": "2026-12-22"
+},
+{
+"id": "eswc/g-9",
+"cat": "Standard",
+"v": 23250,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-10-28",
+"links": {
+"video": "https://youtu.be/-6-L2OrfjY8",
+"replay": "https://drive.google.com/file/d/1nQUXWcauhmu1QA3Zrf46cA5U16L93iBn/view?usp=drive_link"
+},
+"beatenOn": "2026-12-22"
+},
+{
+"id": "tmuf/rallyb2",
+"cat": "Standard",
+"v": 17280,
+"by": [
+"Kimura",
+"DELETE_CLUB"
+],
+"date": "2025-02-08",
+"links": {
+"video": "https://www.youtube.com/watch?v=IsFk7eLfVlU",
+"replay": "https://drive.google.com/file/d/1jV3JLIQC9dsBZzwhbnakLvCZMPAoLIfY/view?usp=drive_link"
+},
+"beatenOn": "2026-12-22"
 }
 ]
