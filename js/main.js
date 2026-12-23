@@ -115,6 +115,9 @@ petalBtn.addEventListener('click', () => {
   try { localStorage.setItem('nadeo.petals', on ? 'on' : 'off'); } catch { /* private mode: lasts this visit */ }
 });
 
+// "Skip to content": its #view address would be read as a page name, so move focus without following the link
+document.querySelector('.skip').addEventListener('click', (e) => { e.preventDefault(); view.focus(); });
+
 let lastPath = null;
 window.addEventListener('hashchange', () => {
   const path = location.hash.split('?')[0];

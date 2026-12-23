@@ -42,6 +42,7 @@ Fixes that don't belong in the sheet go in `data/overrides.json` (merged TASer n
 ```bash
 npm run build     # rebuild data/site.json from data/raw
 npm test          # JS (node --test) and Python (unittest) tests
+npm run test:browser  # opens the site in Chrome (npm install --no-save playwright first)
 npm run serve     # http://localhost:8000
 npm run sync      # re-download raw data (pip install openpyxl first)
 ```

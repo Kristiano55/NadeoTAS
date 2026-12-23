@@ -1,6 +1,6 @@
 import { esc, fmtNum } from '../format.js';
 import { filterRecords, search } from '../data.js';
-import { recordsTable, heading } from '../ui.js';
+import { recordsTable, heading, redraw } from '../ui.js';
 import { attachSuggest, mapItem } from '../suggest.js';
 
 const PAGE = 100;
@@ -29,8 +29,8 @@ export function render(site, args, q) {
       <label><span>Sort</span><select name="sort">${options(SORT_LABELS, q.sort || 'sheet')}</select></label>
     </form>
     <p class="count" aria-live="polite"><b>${fmtNum(rows.length)}</b> ${rows.length === 1 ? 'map' : 'maps'}${Object.keys(q).some((k) => q[k] && k !== 'sort' && k !== 'n') ? ' · <a href="#/records">Clear filters</a>' : ''}</p>
-    ${recordsTable(site, rows.slice(0, shown), { sorted: q.sort, sortHref: (k) => `#/records?${new URLSearchParams(Object.fromEntries(Object.entries({ ...q, sort: k, n: '' }).filter(([, v]) => v)))}`, empty: !site.alt && q.cat && !cats[q.cat] ? `${q.cat} is an alt category. Switch “Categories” at the top to All to see these maps.` : undefined })}
-    ${rows.length > shown ? `<p class="more-row"><a class="button" href="#/records?${new URLSearchParams({ ...q, n: shown + PAGE })}">Show ${Math.min(PAGE, rows.length - shown)} more</a></p>` : ''}
+    <div id="results">${recordsTable(site, rows.slice(0, shown), { sorted: q.sort, sortHref: (k) => `#/records?${new URLSearchParams(Object.fromEntries(Object.entries({ ...q, sort: k, n: '' }).filter(([, v]) => v)))}`, empty: !site.alt && q.cat && !cats[q.cat] ? `${q.cat} is an alt category. Switch “Categories” at the top to All to see these maps.` : undefined })}
+    ${rows.length > shown ? `<p class="more-row"><a class="button" href="#/records?${new URLSearchParams({ ...q, n: shown + PAGE })}">Show ${Math.min(PAGE, rows.length - shown)} more</a></p>` : ''}</div>
   </section>`;
   return { html, title: 'TASes' };
 }
@@ -44,19 +44,15 @@ export function mount(el, site) {
     onPick: (it) => { clearTimeout(timer); location.hash = it.href; },
   });
   const apply = () => {
+    clearTimeout(timer);
+    if (!form.isConnected || !location.hash.startsWith('#/records')) return; // the visitor has already left this page
     const data = Object.fromEntries([...new FormData(form)].filter(([, v]) => v !== ''));
     if (data.sort === 'sheet') delete data.sort;
-    const next = `#/records${Object.keys(data).length ? '?' + new URLSearchParams(data) : ''}`;
-    const focused = document.activeElement?.name;
-    history.replaceState(null, '', next);
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-    if (focused) { // re-rendering replaces the form: give focus back where it was
-      const f = document.querySelector(`#filters [name="${focused}"]`);
-      f?.focus();
-      if (f?.type === 'search') f.setSelectionRange(f.value.length, f.value.length);
-    }
+    history.replaceState(null, '', `#/records${Object.keys(data).length ? '?' + new URLSearchParams(data) : ''}`);
+    redraw(el, render(site, [], data).html, ['.count', '#results', '[name=cat]', '[name=group]']);
   };
   form.addEventListener('change', (e) => {
+    if (e.target.type === 'search') return; // handled by input; a redraw on blur would swallow the click that caused it
     if (e.target.name === 'game') { form.cat.value = ''; form.group.value = ''; }
     apply();
   });

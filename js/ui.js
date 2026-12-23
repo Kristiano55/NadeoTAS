@@ -146,6 +146,18 @@ export function wireSort(root) {
   });
 }
 
+/** Redraws only the parts of a page matching `selectors` from its new HTML. Filter forms use it so the box being
+ * typed in, its suggestions and a click already under way are left alone. */
+export function redraw(el, html, selectors) {
+  const next = document.createElement('template');
+  next.innerHTML = html;
+  for (const s of selectors) {
+    const to = el.querySelector(s), from = next.content.querySelector(s), { value } = from;
+    to.replaceChildren(...from.childNodes);
+    if (value != null) to.value = value; // a <select> forgets its choice when its options move
+  }
+}
+
 export const empty = (msg) => `<p class="empty">${esc(msg)}</p>`;
 
 /** Horizontal bars; rows = [[labelHtml, value, valueText]]. */

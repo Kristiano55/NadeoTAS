@@ -1,6 +1,6 @@
 import { fmtTotal, esc, fmtNum, fmtDate, fmtValue, pct } from '../format.js';
 import { playerFor, beatenRuns, perYear, summarise, savedPct, search, SORTS as SORT } from '../data.js';
-import { heading, recordsTable, href, empty, gameName, columns, bars, envIcon } from '../ui.js';
+import { heading, recordsTable, href, empty, gameName, columns, bars, envIcon, redraw } from '../ui.js';
 import { attachSuggest, playerItem } from '../suggest.js';
 
 const byShare = (k) => (a, b) => b[k] - a[k] || b.contrib - a.contrib || b.tases - a.tases;
@@ -59,17 +59,17 @@ function list(site, q) {
   const html = `<section class="wrap">
     ${heading('TASers', `<span class="aside">${fmtNum(site.players.length)} credited</span>`, 'h1')}
     <p class="intro">Every TASer credited on a current record. A TAS made by N people counts 1 TAS for each of them, a contribution of 1/N, and 1/N of its time saved against RTA. The 1/1 to 1/4+ columns split each TASer's TASes by that share, from solo runs to teams of four or more. Names that differ only in capitals or spaces are merged.</p>
-    ${podium}
+    <div id="podium">${podium}</div>
     <form class="filters" id="pfilter" role="search"><label class="f-q"><span>Find a TASer</span><input type="search" name="q" value="${esc(q.q || '')}" autocomplete="off"></label>
       <label class="f-sort"><span>Sort by</span><select name="sort">${Object.entries(SORT_OPTIONS).map(([k, l]) => `<option value="${k}"${k === sort ? ' selected' : ''}>${l}</option>`).join('')}</select></label></form>
-    ${rows.length ? `<div class="table-wrap"><table class="board">
+    <div id="results">${rows.length ? `<div class="table-wrap"><table class="board">
       <thead><tr><th scope="col" class="c-rank">#</th><th scope="col">TASer</th>${th('tases')}${th('contrib')}${th('saved')}${SHARES.map(th).join('')}<th scope="col" class="c-active">Active</th><th scope="col">Games</th></tr></thead>
       <tbody>${rows.map((p) => `<tr><td class="c-rank">${rank.get(p)}</td>
         <td class="c-who"><a href="${href.player(p)}">${esc(p.name)}</a><span class="share" aria-hidden="true"><span style="width:${(100 * val(p)) / top}%"></span></span></td>
         <td class="c-num">${fmtNum(p.tases)}</td><td class="c-num">${fmtNum(p.contrib, 2)}</td><td class="c-num">${fmtTotal(p.saved)}</td>
         ${SHARES.map((k) => shareCell(st.get(p)[k])).join('')}
         <td class="c-active">${span(years(runs.get(p)))}</td>
-        <td class="c-games">${Object.entries(p.games).sort((a, b) => b[1] - a[1]).map(([g]) => gameName(site, g)).join(', ')}</td></tr>`).join('')}</tbody></table></div>` : empty('No TASer matches that name.')}
+        <td class="c-games">${Object.entries(p.games).sort((a, b) => b[1] - a[1]).map(([g]) => gameName(site, g)).join(', ')}</td></tr>`).join('')}</tbody></table></div>` : empty('No TASer matches that name.')}</div>
   </section>`;
   return { html, title: 'TASers' };
 }
@@ -170,13 +170,11 @@ export function mount(el, site) {
   form.q.addEventListener('input', () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
+      if (!form.isConnected || !location.hash.startsWith('#/players')) return; // the visitor has already left this page
       const q = Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || ''));
       if (form.q.value) q.q = form.q.value; else delete q.q;
       history.replaceState(null, '', `#/players${Object.keys(q).length ? '?' + new URLSearchParams(q) : ''}`);
-      window.dispatchEvent(new HashChangeEvent('hashchange'));
-      const f = document.querySelector('#pfilter [name=q]');
-      f.focus();
-      f.setSelectionRange(f.value.length, f.value.length);
+      redraw(el, list(site, q).html, ['#podium', '#results']);
     }, 200);
   });
 }

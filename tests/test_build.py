@@ -17,12 +17,14 @@ class Parsing(unittest.TestCase):
         self.assertEqual(build.parse_value("23.642"), ("time", 23642))
         self.assertEqual(build.parse_value("-1:10.29"), ("time", -70290))
         self.assertEqual(build.parse_value("607"), ("score", 607))
-        for bad in ("", "-", "???", "abc"):
+        self.assertEqual(build.parse_value("1,171"), ("score", 1171))
+        for bad in ("", "-", "???", "abc", "17,39", "1,17"):
             self.assertIsNone(build.parse_value(bad))
 
     def test_dates_and_authors(self):
         self.assertEqual(build.parse_date("29-Nov-26"), "2026-11-29")
         self.assertEqual(build.parse_date("26-Jan-07"), "2007-01-26")
+        self.assertEqual(build.parse_date("29-Nov-2026"), "2026-11-29")
         self.assertIsNone(build.parse_date("-"))
         self.assertEqual(build.split_authors("Alex  + Bice + "), ["Alex", "Bice"])
 
@@ -60,6 +62,22 @@ class Parsing(unittest.TestCase):
         self.assertEqual((recs[2]["group"], recs[2]["cat"], recs[2]["rta"]), ("Pro Tracks", "One Lap", None))
         self.assertEqual(groups, {"Pro Tracks": "Some note"})
         self.assertTrue(recs[3]["alt"])
+
+    def test_unreadable_cells_are_reported(self):
+        rows = [
+            ["", "Nadeo Map", "", "TAS Record", "vs. RTA", "Author(s)", "Date", "Links", "", "", "", "", "RTA Record", "Player", "Date"],
+            ["", "", "A01", "17.39", "", "a", "29 Nvo 26", "", "", "", "", "", "23.7x", "b", "-"],
+            ["", "", "A02", "17.39", "", "a", "", "", "", "", "", "", "-", "", "-"],
+        ]
+        recs, _ = build.parse_game("x", rows, {})
+        build.attach_ids(recs)
+        for r in recs:
+            r["saved"] = build.saved(r)
+        issues = [(c["id"], c["issue"]) for c in build.data_checks(recs, set())]
+        self.assertIn(("x/a01", "TAS date can’t be read: “29 Nvo 26”"), issues)
+        self.assertIn(("x/a01", "RTA time can’t be read: “23.7x”"), issues)
+        self.assertIn(("x/a02", "No TAS date"), issues)
+        self.assertNotIn("unreadable", recs[0])
 
     def test_players_merge_spelling_only(self):
         recs = [
@@ -103,11 +121,12 @@ class AgainstTheSheet(unittest.TestCase):
             with self.subTest(game=game):
                 self.assertEqual(self.done_total(game), (done, total))
 
-    def test_every_tas_has_authors_and_a_date(self):
-        for r in self.site["records"]:
-            if r["tas"]:
-                self.assertTrue(r["tas"]["by"], r["id"])
-                self.assertTrue(r["tas"]["date"], r["id"])
+    def test_nearly_every_tas_has_authors_and_a_date(self):
+        """A few gaps are typos, listed on the Checks page; many mean the sheet's columns moved, which must block the update."""
+        tases = [r["tas"] for r in self.site["records"] if r["tas"]]
+        for field in ("by", "date"):
+            missing = sum(1 for t in tases if not t[field])
+            self.assertLessEqual(missing, len(tases) * 0.02, f"{missing} TASes without {field!r}")
 
     def test_ids_unique(self):
         ids = [r["id"] for r in self.site["records"]]
@@ -241,6 +260,16 @@ class History(unittest.TestCase):
         self.assertTrue(new[0]["logged"])
         self.assertEqual([h["v"] for h in new[0]["history"]], [19000, 20000])
         self.assertEqual(new[0]["history"][1]["links"], {"replay": "u"})
+
+    def test_a_run_whose_faster_successor_was_withdrawn_is_not_beaten(self):
+        import tempfile
+        from unittest import mock
+        run = {"v": 20000, "by": ["A"], "date": "2026-01-01", "links": {}}
+        rec = {"id": "x/a1", "kind": "time", "cat": "Standard", "tas": dict(run)}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(build, "HISTORY", Path(tmp) / "h.json"):
+            build.HISTORY.write_text(json.dumps([run | {"id": "x/a1", "cat": "Standard", "beatenOn": "2026-02-02"}]))
+            build.attach_logged_history([rec])
+        self.assertNotIn("history", rec)
 
 
 class Split(unittest.TestCase):

@@ -33,10 +33,10 @@ def slug(s):
 
 
 def parse_value(s):
-    """'1:22.55' -> ('time', 82550); '607' -> ('score', 607); anything else -> None."""
+    """'1:22.55' -> ('time', 82550); '607' and '1,171' -> ('score', 607 / 1171); anything else -> None."""
     s = (s or "").strip()
-    if re.fullmatch(r"\d+", s):
-        return ("score", int(s))
+    if re.fullmatch(r"\d+|\d{1,3}(,\d{3})+", s):
+        return ("score", int(s.replace(",", "")))
     m = TIME_RE.match(s)
     if not m:
         return None
@@ -46,10 +46,17 @@ def parse_value(s):
 
 
 def parse_date(s):
-    try:
-        return datetime.strptime((s or "").strip(), "%d-%b-%y").date().isoformat()
-    except ValueError:
-        return None
+    for fmt in ("%d-%b-%y", "%d-%b-%Y"):  # 29-Nov-26, or typed out as 29-Nov-2026
+        try:
+            return datetime.strptime((s or "").strip(), fmt).date().isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def unreadable(what, s, parse):
+    """A message for the Checks page when a cell holds something with digits that `parse` can't read, else None."""
+    return f"{what} can’t be read: “{s}”" if re.search(r"\d", s) and not parse(s) else None
 
 
 def split_authors(s):
@@ -170,6 +177,11 @@ def parse_game(game, rows, links, first_group="Campaign"):
             if rta_v:
                 rec["rta"] = {"v": rta_v[1], "by": cell(rows, i, r + 1),
                               "date": parse_date(cell(rows, i, r + 2)), "links": links_from(links, i, r + 3, RTA_LINKS)}
+            rec["unreadable"] = [m for m in (
+                unreadable("TAS time", cell(rows, i, t), parse_value),
+                unreadable("TAS date", cell(rows, i, t + 3), parse_date),
+                r and unreadable("RTA time", cell(rows, i, r), parse_value),
+                r and unreadable("RTA date", cell(rows, i, r + 2), parse_date)) if m]
             out.append(rec)
             i += 1
         label, desc = None, ""
@@ -328,16 +340,20 @@ HISTORY = RAW / "history.json"
 
 def attach_logged_history(records):
     """Maps without a history in the sheet get the runs this site saw being beaten (see log_beaten),
-    followed by the current TAS, in the same shape as the sheet's TMNF history."""
+    followed by the current TAS, in the same shape as the sheet's TMNF history. A logged run that isn't slower than the
+    current TAS is left out: the faster run that beat it was taken out of the sheet again."""
     logged = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     by_id = {}
     for h in logged:
         by_id.setdefault(h["id"], []).append({k: v for k, v in h.items() if k != "id"})
     for rec in records:
-        if rec.get("history") or rec["id"] not in by_id or not rec["tas"]:
+        if rec.get("history") or not rec["tas"]:
+            continue
+        beaten = [h for h in by_id.get(rec["id"], []) if h["v"] > rec["tas"]["v"]]
+        if not beaten:
             continue
         cur = {"cat": rec["cat"], "v": rec["tas"]["v"], "by": rec["tas"]["by"], "date": rec["tas"]["date"], "links": rec["tas"]["links"]}
-        rec["history"] = sorted(by_id[rec["id"]] + [cur], key=lambda h: h["v"])
+        rec["history"] = sorted(beaten + [cur], key=lambda h: h["v"])
         rec["logged"] = True
 
 
@@ -368,6 +384,8 @@ def data_checks(records, off):
     today = time.strftime("%Y-%m-%d")
     out = []
     for r in records:
+        bad = r.pop("unreadable")
+        out += [{"id": r["id"], "issue": m} for m in bad]
         t = r["tas"]
         if not t:
             continue
@@ -377,6 +395,8 @@ def data_checks(records, off):
             out.append({"id": r["id"], "issue": "No RTA time"})
         if not t["by"]:
             out.append({"id": r["id"], "issue": "No TASer named"})
+        if not t["date"] and not any(m.startswith("TAS date") for m in bad):
+            out.append({"id": r["id"], "issue": "No TAS date"})
         if t["date"] and t["date"] > today:
             out.append({"id": r["id"], "issue": "TAS date is in the future"})
         if r["id"] in off:
