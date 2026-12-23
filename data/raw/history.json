@@ -742,5 +742,49 @@
 "replay": "https://drive.google.com/file/d/1jV3JLIQC9dsBZzwhbnakLvCZMPAoLIfY/view?usp=drive_link"
 },
 "beatenOn": "2026-12-22"
+},
+{
+"id": "tmuf/bayc2",
+"cat": "Standard",
+"v": 37970,
+"by": [
+"Kimura"
+],
+"date": "2024-03-08",
+"links": {
+"video": "https://youtu.be/56l3WhMvBB0",
+"replay": "https://drive.google.com/file/d/1TvFGqybs07OF_TyY_LgJo1LL8o287SRl/view?usp=drive_link"
+},
+"beatenOn": "2026-12-23"
+},
+{
+"id": "tmuf/snowd4",
+"cat": "Standard",
+"v": 36600,
+"by": [
+"XvX",
+"TTR_Mc 77"
+],
+"date": "2025-07-08",
+"links": {
+"video": "https://www.youtube.com/watch?v=0E_psAjDFx8",
+"replay": "https://drive.google.com/file/d/1OyJKBNn1OF1f3RiPUhMIHH2b5BisS3xJ/view?usp=drive_link"
+},
+"beatenOn": "2026-12-23"
+},
+{
+"id": "startrack/starbayb4",
+"cat": "Standard",
+"v": 19660,
+"by": [
+"Arkes"
+],
+"date": "2023-05-10",
+"links": {
+"video": "https://www.youtube.com/watch?v=Pt8Vl_PnAR0",
+"replay": "https://drive.google.com/file/d/1GwdOe5HpH5B-AaibFgl9SV-CFMKqaPfy/view?usp=share_link",
+"inputs": "https://pastebin.com/vgpmBXmW"
+},
+"beatenOn": "2026-12-23"
 }
 ]

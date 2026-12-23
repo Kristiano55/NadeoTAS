@@ -2,11 +2,11 @@
 ,Nadeo Map,,TAS Record,vs. RTA,Author(s),Date,Links,,,,,RTA Record,Player,Date,Links,,,Nadeo Set,Total Time,,Time Saved,,,
 ,,StarStadiumA1,14.94,-0.08,Thoman,3-Apr-26,,,,,,15.02,plastorex,6-May-20,,,,,TAS,RTA,Diff,,%,
 ,,StarStadiumA2,15.51,-0.11,MidnightEuphoria,7-Jun-26,,,,,,15.62,instable,30-Jul-25,,,,White,9:39.36,9:46.91,-0:07.55,,1.29,
-,,StarStadiumA3,17.68,-0.36,Kim,3-Nov-26,,,,,,18.04,instable,8-Mar-23,,,,Green,13:55.83,14:26.62,-0:30.79,,3.55,
+,,StarStadiumA3,17.68,-0.36,Kim,3-Nov-26,,,,,,18.04,instable,8-Mar-23,,,,Green,13:52.96,14:26.62,-0:33.66,,3.88,
 ,,StarStadiumA4,16.55,-0.48,Kim,3-Nov-26,,,,,,17.03,plastorex,14-Jan-20,,,,Blue,19:28.89,20:22.66,-0:53.77,,4.40,
 ,,StarStadiumA5,17.70,-0.21,trabadia + BdcapTAS,21-Jul-25,,,,,,17.91,raizo)),11-Jan-26,,,,Red,25:16.79,27:18.44,-2:01.65,,7.42,
 ,,StarIslandA1,15.93,-0.18,Kimura,24-May-24,,,,,,16.11,Crayoon,12-Nov-25,,,,Black,7:06.12,8:12.39,-1:06.27,,13.46,
-,,StarIslandA2,16.88,-0.68,Kimura,6-Feb-23,,,,,,17.56,TmLuffy,10-Apr-23,,,,Total,75:26.99,80:07.02,-4:40.03,,5.83,
+,,StarIslandA2,16.88,-0.68,Kimura,6-Feb-23,,,,,,17.56,TmLuffy,10-Apr-23,,,,Total,75:24.12,80:07.02,-4:42.90,,5.89,
 ,,StarIslandA3,17.10,-0.26,Kimura + BdcapTAS,29-Jan-26,,,,,,17.36,Crayoon,24-Jul-25,,,,,,,,,,
 ,,StarIslandA4,16.67,-0.09,Kimura,22-Mar-23,,,,,,16.76,TmLuffy,5-Jun-22,,,,Author,TASes,Contributions,Time Saved,,Driver,RTA WRs
 ,,StarIslandA5,15.64,-0.72,Kimura,16-Apr-23,,,,,,16.36,Crayoon,25-Feb-25,,,,Kimura,52,49.00,110.28,,Neko98,27
@@ -17,7 +17,7 @@
 ,,StarDesertA5,15.45,-0.04,Kimura,26-Jul-23,,,,,,15.49,r1nt3_,8-Apr-25,,,,charlie,8,7.33,11.15,,Roa,7
 ,,StarRallyA1,17.16,-0.49,Kimura,15-Sep-24,,,,,,17.65,mec»shock,30-Mar-25,,,,mufattmf,4,2.00,41.76,,r1nt3_,6
 ,,StarRallyA2,16.73,-0.08,Vlader,24-Apr-25,,,,,,16.81,mec»shock,26-Mar-25,,,,XvX,4,4.00,2.09,,»Mec¬Phil.Fwo,5
-,,StarRallyA3,17.52,-0.11,BdcapTAS,16-Jan-25,,,,,,17.63,Nersons,13-Jul-25,,,,Arkes,4,2.67,8.20,,RotakeR,4
+,,StarRallyA3,17.52,-0.11,BdcapTAS,16-Jan-25,,,,,,17.63,Nersons,13-Jul-25,,,,Arkes,4,2.17,7.39,,RotakeR,4
 ,,StarRallyA4,17.54,-0.28,TTR_Mc 77 + Kimura,26-Mar-25,,,,,,17.82,Kazuto <3,27-Mar-25,,,,Mizu,4,2.50,2.17,,Proff,4
 ,,StarRallyA5,17.00,-0.07,BdcapTAS,7-Jul-25,,,,,,17.07,Nersons,6-Jul-25,,,,Bice,3,2.50,44.65,,instable,3
 ,,StarBayA1,15.96,-0.02,TTR_Mc 77,4-Jan-25,,,,,,15.98,ZjoN,24-Mar-25,,,,Alex,2,1.50,1.88,,raizo)),3
@@ -30,13 +30,13 @@
 ,,StarCoastA3,16.49,-0.41,Kim,1-Nov-26,,,,,,16.90,r1nt3_,25-Apr-25,,,,caleb,1,0.50,0.56,,Kimura,2
 ,,StarCoastA4,15.58,-0.30,Kim,28-Oct-26,,,,,,15.88,Neko98,23-Oct-24,,,,Thunder,1,0.33,0.99,,reden.simis,2
 ,,StarCoastA5,14.59,-0.59,Kim,2-Nov-26,,,,,,15.18,Neko98,28-Apr-25,,,,plastorex,1,0.33,0.94,,JustWhatever.,2
-,,StarSnowA1,16.40,-0.08,TTR_Mc 77 + BdcapTAS,19-Aug-25,,,,,,16.48,RedShadow»UD,10-Nov-24,,,,VertexTM,1,0.50,0.81,,Knights | Wag,2
-,,StarSnowA2,16.92,-0.15,BdcapTAS,1-Feb-26,,,,,,17.07,Nersons,6-Mar-23,,,,Louis,1,0.50,0.14,,Lucario^,2
-,,StarSnowA3,18.07,-0.02,charlie,16-May-26,,,,,,18.09,zoltan,22-Dec-18,,,,BugBear,1,0.50,0.14,,exetic,2
-,,StarSnowA4,18.83,-0.06,TTR_Mc 77,19-Sep-26,,,,,,18.89,zoltan,24-Aug-20,,,,lwcus,1,1.00,1.53,,Lolita,2
-,,StarSnowA5,17.96,-0.04,TTR_Mc 77,15-Oct-25,,,,,,18.00,Nersons,1-Feb-25,,,,Faasquit,1,0.33,7.44,,Schmaniol,2
-,,StarStadiumB1,17.52,-3.06,Jsap + mufattmf + Rio,24-May-26,,,,,,20.58,Maniakelys,18-May-20,,,,wildmagnusdk,1,1.00,4.70,,RedShadow»UD,1
-,,StarStadiumB2,20.06,-1.12,Kim + caleb,9-Nov-26,,,,,,21.18,jordy97,7-Feb-25,,,,,,,,,Maniakelys,1
+,,StarSnowA1,16.40,-0.08,TTR_Mc 77 + BdcapTAS,19-Aug-25,,,,,,16.48,RedShadow»UD,10-Nov-24,,,,yumisu,1,0.50,3.68,,Knights | Wag,2
+,,StarSnowA2,16.92,-0.15,BdcapTAS,1-Feb-26,,,,,,17.07,Nersons,6-Mar-23,,,,VertexTM,1,0.50,0.81,,Lucario^,2
+,,StarSnowA3,18.07,-0.02,charlie,16-May-26,,,,,,18.09,zoltan,22-Dec-18,,,,Louis,1,0.50,0.14,,exetic,2
+,,StarSnowA4,18.83,-0.06,TTR_Mc 77,19-Sep-26,,,,,,18.89,zoltan,24-Aug-20,,,,BugBear,1,0.50,0.14,,Lolita,2
+,,StarSnowA5,17.96,-0.04,TTR_Mc 77,15-Oct-25,,,,,,18.00,Nersons,1-Feb-25,,,,lwcus,1,1.00,1.53,,Schmaniol,2
+,,StarStadiumB1,17.52,-3.06,Jsap + mufattmf + Rio,24-May-26,,,,,,20.58,Maniakelys,18-May-20,,,,Faasquit,1,0.33,7.44,,RedShadow»UD,1
+,,StarStadiumB2,20.06,-1.12,Kim + caleb,9-Nov-26,,,,,,21.18,jordy97,7-Feb-25,,,,wildmagnusdk,1,1.00,4.70,,Maniakelys,1
 ,,StarStadiumB3,20.75,-0.12,TTR_Mc 77,3-Dec-24,,,,,,20.87,Alexx.,23-Sep-21,,,,,,,,,jordy97,1
 ,,StarStadiumB4,22.62,-2.96,charlie + BdcapTAS + Thunder,24-Aug-26,,,,,,25.58,instable,17-Dec-25,,,,,,,,,Alexx.,1
 ,,StarStadiumB5,21.74,-1.51,Bice + Kimura,21-Sep-25,,,,,,23.25,raizo)),10-Feb-25,,,,,,,,,ZappZ,1
@@ -58,7 +58,7 @@
 ,,StarBayB1,19.11,-0.06,Arkes,11-May-23,,,,,,19.17,ZjoN,1-Oct-24,,,,,,,,,,
 ,,StarBayB2,21.97,-2.83,Arkes + plastorex + DELETE_CLUB,7-Feb-23,,,,,,24.80,Nersons,20-Dec-24,,,,,,,,,,
 ,,StarBayB3,24.37,-0.10,Kimura,26-Oct-25,,,,,,24.47,RotakeR,23-Feb-22,,,,,,,,,,
-,,StarBayB4,19.66,-4.49,Arkes,10-May-23,,,,,,24.15,reden.simis,13-Jan-23,,,,,,,,,,
+,,StarBayB4,16.79,-7.36,Arkes + yumisu,22-Dec-26,,,,,,24.15,reden.simis,13-Jan-23,,,,,,,,,,
 ,,StarBayB5,29.67,-0.13,BdcapTAS,20-Nov-25,,,,,,29.80,»Mec¬Phil.Fwo,20-Mar-25,,,,,,,,,,
 ,,StarCoastB1,21.56,-0.52,charlie,18-May-26,,,,,,22.08,Neko98,30-Oct-24,,,,,,,,,,
 ,,StarCoastB2,21.56,-0.36,charlie,15-May-26,,,,,,21.92,Neko98,28-Oct-24,,,,,,,,,,
