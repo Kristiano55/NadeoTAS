@@ -802,5 +802,62 @@
 "viewer": "https://3d.gbx.tools/view/replay?gd=1BR74yq0k561dtwX4u7wVeVlNSUtYdVn-"
 },
 "beatenOn": "2026-12-23"
+},
+{
+"id": "eswc/g-9",
+"cat": "Standard",
+"v": 17300,
+"by": [
+"Meable"
+],
+"date": "2026-12-21",
+"links": {
+"video": "https://youtu.be/5bkghIDu3j4",
+"replay": "https://drive.google.com/file/d/1x7OKBAQ0hgA6VxeCXmMw-8dK-3-1wtdk/view?usp=drive_link"
+},
+"beatenOn": "2026-12-24"
+},
+{
+"id": "tmuf/baya2",
+"cat": "Standard",
+"v": 17030,
+"by": [
+"Kimura"
+],
+"date": "2024-03-13",
+"links": {
+"replay": "https://drive.google.com/file/d/1yZ3FNQhDtpYBGQ2yhQDubuUJS6WXZef5/view?usp=drive_link"
+},
+"beatenOn": "2026-12-24"
+},
+{
+"id": "tms/nightflight",
+"cat": "Standard",
+"v": 29960,
+"by": [
+"TTR_Mc 77",
+"Kimura"
+],
+"date": "2025-02-19",
+"links": {
+"video": "https://discord.com/channels/847108820479770686/847113079577903118/1341547989856157817",
+"replay": "https://drive.google.com/file/d/1y5S1mNZL6VlYDW0ZOdCUL71CSLSSCIAR/view?usp=drive_link"
+},
+"beatenOn": "2026-12-24"
+},
+{
+"id": "tms/shoppingcenter",
+"cat": "Standard",
+"v": 30250,
+"by": [
+"Kimura",
+"yumisu"
+],
+"date": "2026-12-20",
+"links": {
+"video": "https://discord.com/channels/847108820479770686/847113079577903118/1584201225807724644",
+"replay": "https://drive.google.com/file/d/1RD0KeteK32fgAMYYXKAlMolBQI95hMPr/view?usp=drive_link"
+},
+"beatenOn": "2026-12-24"
 }
 ]

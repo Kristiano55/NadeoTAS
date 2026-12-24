@@ -4842,16 +4842,17 @@
 "unlimiter": 0,
 "uid": "6buhcEyIPyS_xoKlt8OQKiGjY5k",
 "tmx_exchange": "tmuf",
-"latest_replay_date": 1710284400,
-"uploader_id": "fsohmfvnqnf4ow5anv4qrnzy",
-"tas_time": 17030,
-"tas_raw_time": 17030,
+"latest_replay_date": 1798088400,
+"uploader_id": "gtowf4aiqdkb5usbjk2mg6yq",
+"tas_time": 17020,
+"tas_raw_time": 17020,
 "tas_effective_status": null,
 "tas_detected_laps": null,
 "tas_target_laps": null,
 "environment": "6",
-"author": "kimura",
-"delta": 2760
+"author": "BoredCapturer",
+"delta": 10,
+"best_replay_id": 6416
 },
 {
 "track_id": 550,
