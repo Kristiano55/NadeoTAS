@@ -859,5 +859,33 @@
 "replay": "https://drive.google.com/file/d/1RD0KeteK32fgAMYYXKAlMolBQI95hMPr/view?usp=drive_link"
 },
 "beatenOn": "2026-12-24"
+},
+{
+"id": "eswc/g-9",
+"cat": "Standard",
+"v": 17150,
+"by": [
+"Meable"
+],
+"date": "2026-12-21",
+"links": {
+"video": "https://youtu.be/5bkghIDu3j4",
+"replay": "https://drive.google.com/file/d/1gdi-e1imZzvSLcjqfX8T4abLf9FRib8z/view?usp=drive_link"
+},
+"beatenOn": "2026-12-24"
+},
+{
+"id": "tmuf/snowc4",
+"cat": "Standard",
+"v": 48980,
+"by": [
+"TTR_Mc 77"
+],
+"date": "2025-07-15",
+"links": {
+"video": "https://youtu.be/MPZ5vMUmMG4",
+"replay": "https://drive.google.com/file/d/1FqY1SWm0tYXwKQ5Kn1Ej5xb2uFWCnm2K/view?usp=drive_link"
+},
+"beatenOn": "2026-12-24"
 }
 ]
