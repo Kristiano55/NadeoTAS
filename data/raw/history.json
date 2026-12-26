@@ -915,5 +915,34 @@
 "replay": "https://drive.google.com/file/d/1gdi-e1imZzvSLcjqfX8T4abLf9FRib8z/view?usp=drive_link"
 },
 "beatenOn": "2026-12-25"
+},
+{
+"id": "tmnf/a03",
+"cat": "Standard",
+"v": 17190,
+"by": [
+"trabadia",
+"Alex"
+],
+"date": "2026-11-20",
+"links": {
+"video": "https://youtu.be/k06Ckd-IBkg",
+"replay": "https://drive.google.com/file/d/18CjBdWbUjPyojTVmCvri530eAZbmuFAy/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=18CjBdWbUjPyojTVmCvri530eAZbmuFAy"
+},
+"beatenOn": "2026-12-26"
+},
+{
+"id": "tmuf/baya2",
+"cat": "Standard",
+"v": 17020,
+"by": [
+"BdcapTAS"
+],
+"date": "2026-12-24",
+"links": {
+"replay": "https://drive.google.com/file/d/13DxXf_GRZzRmf11-bE1Ku8R7e3C9QU1V/view?usp=drive_link"
+},
+"beatenOn": "2026-12-26"
 }
 ]
