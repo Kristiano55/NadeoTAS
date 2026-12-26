@@ -944,5 +944,52 @@
 "replay": "https://drive.google.com/file/d/13DxXf_GRZzRmf11-bE1Ku8R7e3C9QU1V/view?usp=drive_link"
 },
 "beatenOn": "2026-12-26"
+},
+{
+"id": "tmnf/b07",
+"cat": "Standard",
+"v": 22220,
+"by": [
+"Thoman",
+"MidnightEuphoria"
+],
+"date": "2026-08-25",
+"links": {
+"video": "https://youtu.be/8rlAxGGbEAI",
+"replay": "https://drive.google.com/file/d/1IKjXQdDLc3ZS71djQmR86TPc7pbNbyTm/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1IKjXQdDLc3ZS71djQmR86TPc7pbNbyTm"
+},
+"beatenOn": "2026-12-26"
+},
+{
+"id": "tmnf/d05-no-cut",
+"cat": "No Cut",
+"v": 62440,
+"by": [
+"fam.demon"
+],
+"date": "2022-02-09",
+"links": {
+"video": "https://www.youtube.com/watch?v=U0E1i8f5izg",
+"replay": "https://drive.google.com/file/d/1sdcnFddWDYnYevlIrMHyMxsiBQHeA-M-/view?usp=share_link",
+"inputs": "https://pastebin.com/6aVsH2MZ",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1sdcnFddWDYnYevlIrMHyMxsiBQHeA-M-"
+},
+"beatenOn": "2026-12-26"
+},
+{
+"id": "eswc/h-1",
+"cat": "Standard",
+"v": 16740,
+"by": [
+"Alex"
+],
+"date": "2026-12-16",
+"links": {
+"video": "https://youtu.be/gbi0uTvQKUc",
+"replay": "https://drive.google.com/file/d/1SMWQNZmrMc5Sqwps_8w0w3U_aFg_Uog2/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/gMCeU85z"
+},
+"beatenOn": "2026-12-26"
 }
 ]
