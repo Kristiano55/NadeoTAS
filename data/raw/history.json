@@ -1018,5 +1018,20 @@
 "replay": "https://drive.google.com/file/d/1SwZr4fHVJxDq8RynzXeBI1VjfMH_FDC0/view?usp=drive_link"
 },
 "beatenOn": "2026-12-27"
+},
+{
+"id": "tmuf/rallyc2",
+"cat": "Standard",
+"v": 31170,
+"by": [
+"XvX"
+],
+"date": "2022-04-29",
+"links": {
+"video": "https://www.youtube.com/watch?v=wIgRYT7eiEg",
+"replay": "https://drive.google.com/file/d/1Bem96xZu_XLoW3P7v6v7Nw397LKfUtG-/view?usp=share_link",
+"inputs": "https://pastebin.com/7yaQmDGD"
+},
+"beatenOn": "2026-12-27"
 }
 ]
