@@ -991,5 +991,32 @@
 "inputs": "https://pastebin.com/raw/gMCeU85z"
 },
 "beatenOn": "2026-12-26"
+},
+{
+"id": "eswc/g-1",
+"cat": "Standard",
+"v": 46260,
+"by": [
+"igntuL"
+],
+"date": "2026-08-02",
+"links": {
+"replay": "https://drive.google.com/file/d/1fv7LfxUs-CKbiZ-hAJW2ORxFdg_R3T4m/view?usp=drive_link"
+},
+"beatenOn": "2026-12-27"
+},
+{
+"id": "eswc/g-9",
+"cat": "Standard",
+"v": 16260,
+"by": [
+"Meable"
+],
+"date": "2026-12-24",
+"links": {
+"video": "https://youtu.be/5bkghIDu3j4",
+"replay": "https://drive.google.com/file/d/1SwZr4fHVJxDq8RynzXeBI1VjfMH_FDC0/view?usp=drive_link"
+},
+"beatenOn": "2026-12-27"
 }
 ]
