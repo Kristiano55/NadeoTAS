@@ -9,16 +9,17 @@
 "unlimiter": 0,
 "uid": "BeySZdnfuSh4nHY5xztiXLmlrXe",
 "tmx_exchange": "tmnf",
-"latest_replay_date": 1789012800,
-"uploader_id": "rwmarl2xy57vapiy2tozcnpw",
-"tas_time": 17610,
-"tas_raw_time": 17610,
+"latest_replay_date": 1798412400,
+"uploader_id": "gjstosfoolfh7r6cy467p3po",
+"tas_time": 15890,
+"tas_raw_time": 15890,
 "tas_effective_status": null,
 "tas_detected_laps": null,
 "tas_target_laps": null,
 "environment": "7",
-"author": "igntuL, lukalyc, Na'Guul, trabadia",
-"delta": 760
+"author": "igntuL, Jsap, flapflapp",
+"delta": 1720,
+"best_replay_id": 6346
 },
 {
 "track_id": 2,

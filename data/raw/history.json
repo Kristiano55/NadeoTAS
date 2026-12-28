@@ -1033,5 +1033,123 @@
 "inputs": "https://pastebin.com/7yaQmDGD"
 },
 "beatenOn": "2026-12-27"
+},
+{
+"id": "tmnf/a01",
+"cat": "Standard",
+"v": 15890,
+"by": [
+"igntuL",
+"Jsap",
+"hm"
+],
+"date": "2026-12-20",
+"links": {
+"video": "https://youtu.be/ziHkoJkx2Cc",
+"replay": "https://drive.google.com/file/d/1tPumoU3ee7J-cOA4-QrVmI_gXB3mfqS_/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1tPumoU3ee7J-cOA4-QrVmI_gXB3mfqS_"
+},
+"beatenOn": "2026-12-28"
+},
+{
+"id": "tmnf/a12",
+"cat": "Standard",
+"v": 8690,
+"by": [
+"Meable"
+],
+"date": "2026-12-17",
+"links": {
+"video": "https://youtu.be/MrU1-k6WcNs",
+"replay": "https://drive.google.com/file/d/1gs8_C2QNmTZ82auZKFQ8VDo1pMDK6WF_/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1gs8_C2QNmTZ82auZKFQ8VDo1pMDK6WF_"
+},
+"beatenOn": "2026-12-28"
+},
+{
+"id": "tmuf/stadiuma2",
+"cat": "Standard",
+"v": 13830,
+"by": [
+"TTR_Mc 77",
+"Kimura",
+"Alex"
+],
+"date": "2026-12-04",
+"links": {
+"video": "https://youtu.be/juB-C7rhE_k",
+"replay": "https://drive.google.com/file/d/14O5U3xhyEJUTrUpDVbWguoUsMfyT9O-Y/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/dxHyw8gA"
+},
+"beatenOn": "2026-12-28"
+},
+{
+"id": "tmuf/deserta1",
+"cat": "Standard",
+"v": 15910,
+"by": [
+"XvX"
+],
+"date": "2026-10-11",
+"links": {
+"video": "https://youtu.be/S6rrMAy5ChU",
+"replay": "https://drive.google.com/file/d/1jx2IlG0n9NsyIJKDQS1_WALUd4ZunR1f/view?usp=drive_link"
+},
+"beatenOn": "2026-12-28"
+},
+{
+"id": "tmuf/snowa1",
+"cat": "Standard",
+"v": 17400,
+"by": [
+"XvX"
+],
+"date": "2026-11-03",
+"links": {
+"replay": "https://drive.google.com/file/d/1xp2mABNol67dMy_zF_YWVcw6th6yHjZX/view?usp=drive_link"
+},
+"beatenOn": "2026-12-28"
+},
+{
+"id": "tmuf/coastb1",
+"cat": "Standard",
+"v": 17130,
+"by": [
+"Kimura"
+],
+"date": "2026-05-01",
+"links": {
+"video": "https://discord.com/channels/847108820479770686/847113079577903118/1499722606566178816",
+"replay": "https://drive.google.com/file/d/1K_Z-DYbG8m4iDbi7D_kGOjZ40TR_JnHT/view?usp=drive_link"
+},
+"beatenOn": "2026-12-28"
+},
+{
+"id": "tmuf/tmu-deserta1",
+"cat": "Standard",
+"v": 8970,
+"by": [
+"XvX"
+],
+"date": "2026-10-04",
+"links": {
+"video": "https://youtu.be/DKoh4EI82Yo",
+"replay": "https://drive.google.com/file/d/1rxOS0fIXLJQJ8F3yz8MDwV7JyZkjB1-p/view?usp=drive_link"
+},
+"beatenOn": "2026-12-28"
+},
+{
+"id": "startrack/starrallya1",
+"cat": "Standard",
+"v": 17160,
+"by": [
+"Kimura"
+],
+"date": "2024-09-15",
+"links": {
+"video": "https://youtu.be/jBHWEQNOMiY",
+"replay": "https://drive.google.com/file/d/1aPF4EUsoJrM9ZkPlw2Yb0y0Y7ZDvXlR6/view?usp=drive_link"
+},
+"beatenOn": "2026-12-28"
 }
 ]
