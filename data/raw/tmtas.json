@@ -6965,16 +6965,17 @@
 "unlimiter": 0,
 "uid": "lJ2JoZIDgByhcYENcmQBL0WWHb2",
 "tmx_exchange": "tmuf",
-"latest_replay_date": 1796101200,
+"latest_replay_date": 1798434000,
 "uploader_id": "gtowf4aiqdkb5usbjk2mg6yq",
-"tas_time": 9350,
-"tas_raw_time": 9350,
+"tas_time": 9340,
+"tas_raw_time": 9340,
 "tas_effective_status": null,
 "tas_detected_laps": null,
 "tas_target_laps": null,
 "environment": "7",
 "author": "BoredCapturer",
-"delta": 10
+"delta": 10,
+"best_replay_id": 6477
 },
 {
 "track_id": 654,

@@ -1151,5 +1151,68 @@
 "replay": "https://drive.google.com/file/d/1aPF4EUsoJrM9ZkPlw2Yb0y0Y7ZDvXlR6/view?usp=drive_link"
 },
 "beatenOn": "2026-12-28"
+},
+{
+"id": "remakes/tmn-race-g-7",
+"cat": "Standard",
+"v": 9680,
+"by": [
+"Bice",
+"Alex"
+],
+"date": "2025-09-28",
+"links": {
+"video": "https://youtu.be/dp7nb1Trbfk",
+"replay": "https://drive.google.com/file/d/1JXPrz-FLNw8WcI1qL1P5QRAFLz_CPoQs/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/wFzLGkWG"
+},
+"beatenOn": "2026-12-28"
+},
+{
+"id": "tmuf/stadiuma2",
+"cat": "Standard",
+"v": 13780,
+"by": [
+"TTR_Mc 77",
+"Kimura",
+"Alex"
+],
+"date": "2026-12-27",
+"links": {
+"video": "https://youtu.be/eh4bozQTSSw",
+"replay": "https://drive.google.com/file/d/1bo5M4nVnSkDrUvd7-xIilfCeue_wQyV_/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/SvPwPNuR"
+},
+"beatenOn": "2026-12-28"
+},
+{
+"id": "tmuf/stadiuma3",
+"cat": "Standard",
+"v": 15790,
+"by": [
+"plastorex",
+"Alex"
+],
+"date": "2026-12-07",
+"links": {
+"video": "https://youtu.be/gZAhBwQduKE",
+"replay": "https://drive.google.com/file/d/1o6GEpwQ6K5nUN7rF3hnt6kizMec7e1jF/view?usp=drive_link",
+"inputs": "https://pastebin.com/dEV0TbkQ"
+},
+"beatenOn": "2026-12-28"
+},
+{
+"id": "tmuf/tmu-stadiuma1",
+"cat": "Standard",
+"v": 9350,
+"by": [
+"BdcapTAS"
+],
+"date": "2026-12-01",
+"links": {
+"video": "https://youtu.be/k1M3r9j5AZA",
+"replay": "https://drive.google.com/file/d/1gPRN_pWg0h9kHylclx5nXS5QkgKwHsJn/view?usp=drive_link"
+},
+"beatenOn": "2026-12-28"
 }
 ]
