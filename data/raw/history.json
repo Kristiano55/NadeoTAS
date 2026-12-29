@@ -1229,5 +1229,36 @@
 "replay": "https://drive.google.com/file/d/1U-1V0dxijqq7pVlzKj0-TnUa8AeIh92h/view?usp=drive_link"
 },
 "beatenOn": "2026-12-29"
+},
+{
+"id": "tmnf/a14",
+"cat": "Standard",
+"v": 12370,
+"by": [
+"igntuL"
+],
+"date": "2026-12-13",
+"links": {
+"video": "https://youtu.be/fcS3Af2wW18?t=17",
+"replay": "https://drive.google.com/file/d/16j5sK7v7KzwG_84t0Y4b_KVaTcx4VZTg/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=16j5sK7v7KzwG_84t0Y4b_KVaTcx4VZTg"
+},
+"beatenOn": "2026-12-29"
+},
+{
+"id": "tmnf/b13",
+"cat": "Standard",
+"v": 12650,
+"by": [
+"xnferno",
+"charlie"
+],
+"date": "2026-11-21",
+"links": {
+"video": "https://youtu.be/8hi2fDacNIA",
+"replay": "https://drive.google.com/file/d/1XaHLAjcMieTusfuDI2pAMrTUdw9fsxce/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1XaHLAjcMieTusfuDI2pAMrTUdw9fsxce"
+},
+"beatenOn": "2026-12-29"
 }
 ]
