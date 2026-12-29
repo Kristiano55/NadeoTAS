@@ -1260,5 +1260,136 @@
 "viewer": "https://3d.gbx.tools/view/replay?gd=1XaHLAjcMieTusfuDI2pAMrTUdw9fsxce"
 },
 "beatenOn": "2026-12-29"
+},
+{
+"id": "tmnf/a01",
+"cat": "Standard",
+"v": 15850,
+"by": [
+"igntuL",
+"Jsap",
+"hm"
+],
+"date": "2026-12-27",
+"links": {
+"video": "https://youtu.be/ziHkoJkx2Cc",
+"replay": "https://drive.google.com/file/d/1MCFNfO5LndKq1NoDMz_MN4Oov8Dxkm24/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1MCFNfO5LndKq1NoDMz_MN4Oov8Dxkm24"
+},
+"beatenOn": "2026-12-29"
+},
+{
+"id": "eswc/d-3",
+"cat": "Standard",
+"v": 12470,
+"by": [
+"igntuL"
+],
+"date": "2026-04-07",
+"links": {
+"video": "https://youtu.be/T_ZrZyNL_ak?t=152",
+"replay": "https://drive.google.com/file/d/1HGcNk_9rHblkcanxgB9MLcgUarFPxmLU/view?usp=drive_link"
+},
+"beatenOn": "2026-12-29"
+},
+{
+"id": "eswc/d-7",
+"cat": "Standard",
+"v": 19960,
+"by": [
+"caleb"
+],
+"date": "2026-10-18",
+"links": {
+"video": "https://youtu.be/droG6EeyOLg",
+"replay": "https://drive.google.com/file/d/1WujdGb4UvJqph6dolSKjIfrw0u4OY_0K/view?usp=drive_link"
+},
+"beatenOn": "2026-12-29"
+},
+{
+"id": "eswc/d-8",
+"cat": "Standard",
+"v": 8620,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-09-22",
+"links": {
+"video": "https://youtu.be/VQ3TVfs_BgA?t=391",
+"replay": "https://drive.google.com/file/d/1eSsKytMdqRa-_y7y2ZLAEwUivUREjbFh/view?usp=drive_link"
+},
+"beatenOn": "2026-12-29"
+},
+{
+"id": "eswc/f-8",
+"cat": "Standard",
+"v": 17540,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-09-09",
+"links": {
+"video": "https://youtu.be/VQ3TVfs_BgA?t=633",
+"replay": "https://drive.google.com/file/d/1B5DCrcxm0TwpNn-6drxyqgi85cQG2MfV/view?usp=drive_link"
+},
+"beatenOn": "2026-12-29"
+},
+{
+"id": "remakes/tmn-race-d-8",
+"cat": "Standard",
+"v": 8640,
+"by": [
+"faiby"
+],
+"date": "2026-07-23",
+"links": {
+"replay": "https://drive.google.com/file/d/16d77NgP_Rx6G885vQKgyRBHMmuk_UOjf/view?usp=drive_link"
+},
+"beatenOn": "2026-12-29"
+},
+{
+"id": "remakes/tmn-race-g-7",
+"cat": "Standard",
+"v": 9360,
+"by": [
+"Bice",
+"Alex"
+],
+"date": "2026-12-28",
+"links": {
+"video": "https://youtu.be/dp7nb1Trbfk",
+"replay": "https://drive.google.com/file/d/1j0ptsfGC0HgfMC7EOFdvymfbnEEOYDTN/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/WAD6pMpt"
+},
+"beatenOn": "2026-12-29"
+},
+{
+"id": "tmuf/stadiuma4",
+"cat": "Standard",
+"v": 20140,
+"by": [
+"cj5716"
+],
+"date": "2025-11-07",
+"links": {
+"video": "https://youtu.be/b0EqMsbPl3I",
+"replay": "https://drive.google.com/file/d/13n5jJcR13F0w8Z0NTnhwsW5Jv2C7-5Un/view?usp=drive_link"
+},
+"beatenOn": "2026-12-29"
+},
+{
+"id": "tmuf/desertd5",
+"cat": "Standard",
+"v": 34990,
+"by": [
+"Kimura"
+],
+"date": "2023-07-26",
+"links": {
+"video": "https://youtu.be/dHyNhlnCoRY?t=261",
+"replay": "https://drive.google.com/file/d/1NBO8xQ82SP0r6YU7iD3bi1mr4Smf9GIv/view?usp=drive_link",
+"inputs": "https://pastebin.com/VxWYzHMG"
+},
+"beatenOn": "2026-12-29"
 }
 ]
