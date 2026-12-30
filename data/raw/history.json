@@ -1439,5 +1439,48 @@
 "inputs": "https://pastebin.com/raw/vNjXFcuk"
 },
 "beatenOn": "2026-12-30"
+},
+{
+"id": "tmnf/a02",
+"cat": "Standard",
+"v": 13160,
+"by": [
+"igntuL"
+],
+"date": "2026-12-13",
+"links": {
+"video": "https://youtu.be/fcS3Af2wW18",
+"replay": "https://drive.google.com/file/d/1IgMHyhqaGOkvMrzSNC-4KLtGPCnc4WVG/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1IgMHyhqaGOkvMrzSNC-4KLtGPCnc4WVG"
+},
+"beatenOn": "2026-12-30"
+},
+{
+"id": "eswc/b-1",
+"cat": "Standard",
+"v": 9180,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-09-14",
+"links": {
+"video": "https://youtu.be/VQ3TVfs_BgA?t=73",
+"replay": "https://drive.google.com/file/d/1JYpY8R89oalHwR4xhsbO1XPATejPG66Q/view?usp=drive_link"
+},
+"beatenOn": "2026-12-30"
+},
+{
+"id": "remakes/tmn-race-b-1",
+"cat": "Standard",
+"v": 9180,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-09-14",
+"links": {
+"video": "https://youtu.be/VQ3TVfs_BgA?t=73",
+"replay": "https://drive.google.com/file/d/1Cs4wahWAGG9zdeSYFwzmw0fTPQh0lNgG/view?usp=drive_link"
+},
+"beatenOn": "2026-12-30"
 }
 ]
