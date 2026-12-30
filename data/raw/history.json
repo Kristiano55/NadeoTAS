@@ -1391,5 +1391,53 @@
 "inputs": "https://pastebin.com/VxWYzHMG"
 },
 "beatenOn": "2026-12-29"
+},
+{
+"id": "tmnf/a15",
+"cat": "Standard",
+"v": 12640,
+"by": [
+"Alex"
+],
+"date": "2026-11-30",
+"links": {
+"video": "https://youtu.be/OvPmSWfEW4I",
+"replay": "https://drive.google.com/file/d/136PzIluwT0ldYjg99wZ3I9BFUz0Zhmxj/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/z4VSyEJe",
+"viewer": "https://3d.gbx.tools/view/replay?gd=136PzIluwT0ldYjg99wZ3I9BFUz0Zhmxj"
+},
+"beatenOn": "2026-12-30"
+},
+{
+"id": "tmnf/d11",
+"cat": "Standard",
+"v": 8940,
+"by": [
+"faiby"
+],
+"date": "2026-01-01",
+"links": {
+"video": "https://www.youtube.com/watch?v=m5KOlaJ4GDI",
+"replay": "https://drive.google.com/file/d/1RA1JNaFWzBMtN3N-ftqS7M1ivcRUVqxg/view?usp=drive_link",
+"inputs": "https://pastebin.com/FckFHTEB",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1RA1JNaFWzBMtN3N-ftqS7M1ivcRUVqxg"
+},
+"beatenOn": "2026-12-30"
+},
+{
+"id": "tmuf/stadiuma5",
+"cat": "Standard",
+"v": 18100,
+"by": [
+"cj5716",
+"Alex"
+],
+"date": "2026-12-06",
+"links": {
+"video": "https://youtu.be/jtez22Je-z0",
+"replay": "https://drive.google.com/file/d/1N5KdQUPFp7P1of_KYEMagqakFI92xnsf/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/vNjXFcuk"
+},
+"beatenOn": "2026-12-30"
 }
 ]
