@@ -38,6 +38,9 @@
 "https://discord.com/channels/847108820479770686/1586878263056269322/1586878506783088641": {
 "skip": true
 },
+"https://discord.com/channels/847108820479770686/1588005534760697866/1588005667338321980": {
+"skip": true
+},
 "https://discord.com/channels/847108820479770686/847113079577903118/1410287829053083699": {
 "skip": true
 },
@@ -789,6 +792,10 @@
 "bytes": 17630,
 "path": "files/replays/1112850b778cc62d.gbx"
 },
+"https://drive.google.com/file/d/18-0fHjieJfiDMZXtXe4KrNaeYy-7fUZp/view?usp=drive_link": {
+"bytes": 21564,
+"path": "files/replays/57406474ff5bcc79.gbx"
+},
 "https://drive.google.com/file/d/180uy8JpoiVR1ioZDchfX-8XZBTErYrWU/view?usp=drive_link": {
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
@@ -916,6 +923,10 @@
 "https://drive.google.com/file/d/19a3VhBTJmFZzWENw-j1hfTclQlXr91V0/view?usp=share_link": {
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/19pKI0DqnCwd4k2BGwPc0xxaEOgpmsdou/view?usp=drive_link": {
+"bytes": 19731,
+"path": "files/replays/6059939fdc8b7936.gbx"
 },
 "https://drive.google.com/file/d/19rqAVmAS8cH9MEohVI4T3YQGCskInIM_/view?usp=drive_link": {
 "bytes": 29128,
@@ -1453,6 +1464,10 @@
 "bytes": 15744,
 "path": "files/replays/dccaaa7a3b4b891c.gbx"
 },
+"https://drive.google.com/file/d/1GvKIpzQJnTszw8n4ieM35t8r9JLWcW_o/view?usp=drive_link": {
+"bytes": 35918,
+"path": "files/replays/e86ae766e50f498f.gbx"
+},
 "https://drive.google.com/file/d/1GwdOe5HpH5B-AaibFgl9SV-CFMKqaPfy/view?usp=share_link": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
@@ -1488,6 +1503,10 @@
 "https://drive.google.com/file/d/1HQuTdJv-K1WGxqILtQF98hQvz4oWCDmv/view?usp=drive_link": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1HQwE6s_PHGTy7XBSZPx3Y_gquh4uCc9l/view?usp=drive_link": {
+"bytes": 41800,
+"path": "files/replays/b9f8f6f2a0abfda4.gbx"
 },
 "https://drive.google.com/file/d/1HR0zv0yFIO_cCNsNEF8lccV0yeSHEx7I/view?usp=drive_link": {
 "failed": 1796432136,
@@ -2377,6 +2396,10 @@
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1TSPowmXMwSEHy3vMQ4b8lvpSE7ab8RV-/view?usp=drive_link": {
+"bytes": 13696,
+"path": "files/replays/e02cb76b2d80b58a.gbx"
+},
 "https://drive.google.com/file/d/1TUvYQjcUvPl-ACdkgGk3CI30dn_EEj-f/view?usp=share_link": {
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
@@ -2808,6 +2831,10 @@
 "https://drive.google.com/file/d/1Ym3hlhZ9dE8MczWEG_XGEeYW6qQAXCd1/view?usp=drive_link": {
 "failed": 1796433225,
 "why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1YwoH89AdgG_bQmmyGa8zCnIWgV3PUWnS/view?usp=drive_link": {
+"bytes": 21313,
+"path": "files/replays/b16a4559c03c04e6.gbx"
 },
 "https://drive.google.com/file/d/1Z3GqwCJn5rDht-hPuqW3ILaYcM1Mi1YE/view?usp=drive_link": {
 "bytes": 9456,
@@ -4145,6 +4172,10 @@
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1nswqKiwaqZWj7Sy9gOhDhcdAn65WfzC2/view?usp=drive_link": {
+"bytes": 96347,
+"path": "files/replays/eef3bcf4a29339be.gbx"
+},
 "https://drive.google.com/file/d/1nyJMGDyaCLhtXmu7EprOEU_y6EowSjU7/view?usp=drive_link": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
@@ -4613,6 +4644,10 @@
 "bytes": 12958,
 "path": "files/replays/219ea6706e0e3f05.gbx"
 },
+"https://drive.google.com/file/d/1tvxOBNKA6JA3mjYUC7_jNLH67U6EH4qb/view?usp=drive_link": {
+"bytes": 46421,
+"path": "files/replays/ed8fce945943c025.gbx"
+},
 "https://drive.google.com/file/d/1tyBkNboudZ6mGFmpsDTyEoFZ0NKdrptP/view?usp=sharing": {
 "failed": 1798350041,
 "why": "an HTML page, not the file (private, or a Drive warning page)"
@@ -5076,6 +5111,10 @@
 "https://drive.google.com/file/d/1yz-I5ncFylq26yqUWw3i56h6KOtKy7Wc/view?usp=drive_link": {
 "bytes": 18481,
 "path": "files/replays/498ed0206b1d8e9e.gbx"
+},
+"https://drive.google.com/file/d/1z5AZNLwvogddsONGq8E4iIsrCn-KdLGl/view?usp=drive_link": {
+"bytes": 35544,
+"path": "files/replays/6555dec49392c652.gbx"
 },
 "https://drive.google.com/file/d/1zD9iYMhvrBR-3Vu2kM8O5ZFLhCM8zkg7/view?usp=drive_link": {
 "failed": 1796433225,

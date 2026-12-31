@@ -1208,16 +1208,17 @@
 "unlimiter": 0,
 "uid": "vKf7eiC82A343d7TpKyMS52Ddyc",
 "tmx_exchange": "tmnf",
-"latest_replay_date": 1719100800,
-"uploader_id": "eytdxstl6nfolswhkbl4fvme",
-"tas_time": 29590,
-"tas_raw_time": 29590,
+"latest_replay_date": 1798671600,
+"uploader_id": "p23rber3ektintov3jkbcpji",
+"tas_time": 21520,
+"tas_raw_time": 21520,
 "tas_effective_status": null,
 "tas_detected_laps": null,
 "tas_target_laps": null,
 "environment": "7.0",
-"author": "Bice, CrizpyCheese, mufattmf, goldenowl",
-"delta": 8430
+"author": "Bice",
+"delta": 8070,
+"best_replay_id": 6537
 },
 {
 "track_id": 99,

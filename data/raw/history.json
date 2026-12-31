@@ -1482,5 +1482,176 @@
 "replay": "https://drive.google.com/file/d/1Cs4wahWAGG9zdeSYFwzmw0fTPQh0lNgG/view?usp=drive_link"
 },
 "beatenOn": "2026-12-30"
+},
+{
+"id": "tmnf/a05",
+"cat": "Standard",
+"v": 15490,
+"by": [
+"Kristiano"
+],
+"date": "2026-12-04",
+"links": {
+"video": "https://youtu.be/9LFP0xzGI5E",
+"replay": "https://drive.google.com/file/d/1c1C-H3BgDbVw187S5VprB42-DklJ1fcc/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1c1C-H3BgDbVw187S5VprB42-DklJ1fcc"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "tmnf/b11",
+"cat": "Standard",
+"v": 22830,
+"by": [
+"faiby",
+"BdcapTAS",
+"igntuL",
+"Skycrafter"
+],
+"date": "2026-07-25",
+"links": {
+"video": "https://youtu.be/7Uaxnb2sDMU",
+"replay": "https://drive.google.com/file/d/1yVebRzjk4iRNvu2ga-h6xaaE4N_9W44c/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1yVebRzjk4iRNvu2ga-h6xaaE4N_9W44c"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "tmnf/d01",
+"cat": "Standard",
+"v": 82550,
+"by": [
+"threadd",
+"Louis",
+"Bice"
+],
+"date": "2022-10-12",
+"links": {
+"video": "https://www.youtube.com/watch?v=a33-_yxhceI",
+"replay": "https://drive.google.com/file/d/13aBGOjbLwRK_K7mgtGrWGB9IO-Towytk/view?usp=drive_link",
+"inputs": "https://pastebin.com/neXkLUn4",
+"viewer": "https://3d.gbx.tools/view/replay?gd=13aBGOjbLwRK_K7mgtGrWGB9IO-Towytk"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "tmnf/d13",
+"cat": "Standard",
+"v": 29590,
+"by": [
+"Bice",
+"CrizpyCheese",
+"mufattmf",
+"GoldenOwl"
+],
+"date": "2024-06-23",
+"links": {
+"video": "https://www.youtube.com/watch?v=ZBGmNyiAe3w",
+"replay": "https://drive.google.com/file/d/1mjmXaswDar10equsNY1D7BdNM5Qv9T07/view?usp=drive_link",
+"inputs": "https://pastebin.com/kHdVNX5X",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1mjmXaswDar10equsNY1D7BdNM5Qv9T07"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "tmnf/e03",
+"cat": "Standard",
+"v": 165050,
+"by": [
+"lukalyc"
+],
+"date": "2026-08-13",
+"links": {
+"video": "https://medal.tv/games/trackmania-nations-forever/clips/njxNht342jPVpELgB",
+"replay": "https://drive.google.com/file/d/1FABaY7VgILhPkkaJ3e31Nn3kjOXvTbE0/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1FABaY7VgILhPkkaJ3e31Nn3kjOXvTbE0"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "eswc/b-1",
+"cat": "Standard",
+"v": 9130,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-12-30",
+"links": {
+"video": "https://medal.tv/games/trackmania-nations-forever/clips/1C4jF7kg5EjEMFOGlQi",
+"replay": "https://drive.google.com/file/d/1sC07tM8bNi0xsCDat_xpG0XXFY9AWTg5/view?usp=drive_link"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "eswc/c-5",
+"cat": "Standard",
+"v": 12480,
+"by": [
+"Kim",
+"Kristiano"
+],
+"date": "2026-11-14",
+"links": {
+"video": "https://youtu.be/6W9hk8q7ZlE",
+"replay": "https://drive.google.com/file/d/1e0HvVxQSz9919qwqeBbcNxbgxCH9W4gL/view?usp=drive_link"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "remakes/tmn-race-b-1",
+"cat": "Standard",
+"v": 9130,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-12-30",
+"links": {
+"video": "https://medal.tv/games/trackmania-nations-forever/clips/1C4jF7kg5EjEMFOGlQi",
+"replay": "https://drive.google.com/file/d/1u157rezfeQeZ-MEZTh3PBKP1TtDrDmiQ/view?usp=drive_link"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "remakes/tmn-race-c-5",
+"cat": "Standard",
+"v": 12480,
+"by": [
+"Kim",
+"Kristiano"
+],
+"date": "2026-11-14",
+"links": {
+"video": "https://youtu.be/6W9hk8q7ZlE",
+"replay": "https://drive.google.com/file/d/1-su5kOCJf1Pyyb2dlhEx-jh93Qkcxelr/view?usp=drive_link"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "startrack/starcoasta3",
+"cat": "Standard",
+"v": 16490,
+"by": [
+"Kim"
+],
+"date": "2026-11-01",
+"links": {
+"video": "https://youtu.be/oy_lxLoUwlc",
+"replay": "https://drive.google.com/file/d/1y20EVlaj6kQY_o7fVL-iK5IAIMhewUCe/view?usp=drive_link"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "startrack/starcoasta4",
+"cat": "Standard",
+"v": 15580,
+"by": [
+"Kim"
+],
+"date": "2026-10-28",
+"links": {
+"video": "https://youtu.be/AHHCWsZSMTQ",
+"replay": "https://drive.google.com/file/d/18DclIKA7f6F3V8b1KbesGNSGgXkAecc-/view?usp=drive_link"
+},
+"beatenOn": "2026-12-31"
 }
 ]

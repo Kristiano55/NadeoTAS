@@ -6,63 +6,65 @@
 ,TAS Tool,,TMInterface,,TMNF,,,65 / 65,,Badge,Author,TASes,Contributions,Time Saved,
 ,TAS Discord,,Discord,,TMNF No Cut,,,29 / 36,,,Kimura,323,296.59,19:08.43,8
 ,TAS Replays,,Google Drive,,TMN ESWC,,,108 / 121,,,DELETE_CLUB,128,107.10,4:19.42,8
-,Support donadigo,,PayPal,,TMN Remakes,,,110 / 120,,,BdcapTAS,121,99.62,1:47.96,7
+,Support donadigo,,PayPal,,TMN Remakes,,,110 / 120,,,BdcapTAS,120,99.37,1:46.26,7
 ,TAS Tutorial by igntuL,,Google Doc,,TMUF,,,255 / 266,,,Arkes,77,66.33,1:41.68,6
-,Spreadsheet maintained by:,,Link | Fabi | Bdcap | Alex | DELETE_CLUB | Miku,,StarTrack,,,133 / 147,,,MidnightEuphoria,70,62.28,4:43.76,6
+,Spreadsheet maintained by:,,Link | Fabi | Bdcap | Alex | DELETE_CLUB | Miku,,StarTrack,,,133 / 147,,,MidnightEuphoria,70,62.28,4:43.82,6
 ,,,,,TMS,,,133 / 182,,,TTR_Mc 77,70,58.16,1:35.78,6
 ,Submissions with no valid replay file/inputs will not replace the existing record!,,,,TMO,,,114 / 159,,,Alex,48,31.25,2:22.28,5
-,,,,,Demo,,,74 / 113,,,charlie,41,28.83,6:51.11,6
+,,,,,Demo,,,74 / 113,,,charlie,43,30.83,6:51.90,6
 ,Recent TASes and WRs are highlighted in blue for a month,,,,TM2,,,97 / 286,,,XvX,38,34.67,0:23.37,4
-,,,,,Overall,,,1118 / 1495,,,mufattmf,30,14.31,4:56.16,5
-,,,,,Completion :  74.78%,,,,,,igntuL,27,17.83,2:16.56,5
-,TMI Released,,Date: 30 May 2021,,,,,,,,Ibozz91,27,24.33,0:31.25,4
-,Noseboost Discovery,,Date: 3 September 2021,,,,,,,,Bice,24,15.89,4:58.90,5
-,Stadium Start Trick Discovery,,Date: 3 February 2022,,Badges,TASes,Contribution,Time Saved,,,caleb,24,17.83,0:43.53,4
+,,,,,Overall,,,1118 / 1495,,,mufattmf,29,14.06,4:47.92,5
+,,,,,Completion :  74.78%,,,,,,Ibozz91,27,24.33,0:31.25,4
+,TMI Released,,Date: 30 May 2021,,,,,,,,igntuL,26,17.58,2:14.86,5
+,Noseboost Discovery,,Date: 3 September 2021,,,,,,,,caleb,24,17.83,0:43.53,4
+,Stadium Start Trick Discovery,,Date: 3 February 2022,,Badges,TASes,Contribution,Time Saved,,,Bice,23,16.31,5:13.98,5
 ,Island/Coast Start Trick Discovery,,Date: 27 January 2023,,,2,1.5,5 sec,,,Thunder,22,15.83,0:12.70,3
-,TMNF Sub 60 Minutes Campaign,,Date: 4 June 2023,,,5,2.5,15 sec,,,faiby,18,12.33,2:51.16,4
-,TMNF Sub 50 Minutes Campaign,,Date: 17 May 2025,,,10,5,30 sec,,,Kim,16,14.00,0:17.54,3
-,1000 TASes Completed,,Date: 9 July 2025,,,20,10,60 sec,,,Fabi,15,11.67,0:11.72,3
-,TMNF 1 Hour Time Save,,Date: 10 May 2026,,,40,20,90 sec,,,Meable,13,10.33,4:46.11,5
-,TMNF Sub 45 Minutes Campaign,,Date: 1 December 2026,,,60,40,2 min,,,Thoman,13,6.93,1:00.23,3
+,TMNF Sub 60 Minutes Campaign,,Date: 4 June 2023,,,5,2.5,15 sec,,,faiby,17,12.08,2:49.46,4
+,TMNF Sub 50 Minutes Campaign,,Date: 17 May 2025,,,10,5,30 sec,,,Fabi,15,11.67,0:11.72,3
+,1000 TASes Completed,,Date: 9 July 2025,,,20,10,60 sec,,,Meable,13,10.33,4:46.11,5
+,TMNF 1 Hour Time Save,,Date: 10 May 2026,,,40,20,90 sec,,,Thoman,13,6.93,1:00.23,3
+,TMNF Sub 45 Minutes Campaign,,Date: 1 December 2026,,,60,40,2 min,,,angry_birds_45,13,10.83,0:14.11,3
 ,TMNF Sub 40 Minutes Campaign,,???,,,80,70,4 min,,,ezmTAS,12,5.85,0:55.34,3
-,United Movie,,???,,,100,100,6 min,,,angry_birds_45,11,9.83,0:10.90,2
+,United Movie,,???,,,100,100,6 min,,,Kim,12,11.00,0:14.11,3
 ,,,,,,,,,,,plastorex,11,7.33,0:10.65,2
-,,,,,,,,,,,threadd,10,6.17,1:12.89,3
+,,,,,,,,,,,threadd,9,5.83,0:55.20,3
 ,Nadeo Map,Savings (%),Author(s),,Theoretical time save,,Side notes,,,,Jsap,8,4.33,1:10.62,3
 80%,G-1,81.18,MidnightEuphoria,,TMUF,,* Hard to improve,,,,Miku,8,3.43,0:52.03,2
-70%,E02,78.15,Virtuoso,,White,,** Can be noseboosted,,,,CrizpyCheese,8,4.42,0:29.81,2
-,E04,73.11,charlie + faiby,,Green,,Maps ready : 113/147,,,,wildmagnusdk,8,6.33,0:08.73,2
-,D14,72.77,charlie + Miku + Kimura + Bice + TTR_Mc 77 + Thoman + Louis + BdcapTAS,,Blue,,Stadium 16/21,Coast 20/21,,,xnferno,7,5.20,1:43.98,3
-,D15,70.69,charlie + mufattmf,,Red,,Island 20/21,Snow 18/21,,,Rio,7,4.53,0:28.64,2
-60%,C14,69.41,xnferno,,Black,,Desert 11/21,,,,maB-TM,7,4.73,0:13.07,2
-,H-8,68.19,faiby,,TAS Status,,Rally 11/21,,,,Q0uut,7,7.00,0:00.75,2
-,C05,68.06,Meable,,TMNF Theoretical time save,,Bay 19/21,,,,cj5716,6,5.00,0:04.79,2
-,PlatformD4,68.01,Bice,,,,,,,,Virtuoso,5,3.25,2:52.35,3
-,PlatformE,66.00,charlie + mufattmf,,,,,,,,lukalyc,5,3.00,1:13.73,3
-,TMN Pro Race A-2,65.84,charlie,,,,,,,,Skycrafter,5,4.25,0:23.76,2
-,E05,65.38,mufattmf + igntuL + Vogtek + charlie + Jsap + Thoman,,,,,,,,VertexTM,5,4.50,0:08.12,2
-,C13,65.31,igntuL + charlie,,,,,,,,Shweetz,5,4.25,0:02.50,1
-,TMN Pro Race A-1,64.89,mufattmf + Bice,,,,,,,,trabadia,5,2.00,0:01.36,1
-,I-2,64.57,Meable,,,,,,,,yumisu,4,1.83,0:10.30,1
-,D10,64.50,charlie + Meable,,,,,,,,didiking,4,1.53,0:08.97,1
-,C14 - Prerelease,63.75,mufattmf + Stuntlover,,,,,,,,Qwerter25c,4,2.08,0:08.94,1
-,D06,63.61,GoldenOwl + Rio,,,,,,,,GorillaKing,4,1.27,0:07.25,1
-,Pro A-1,63.17,mufattmf + Bice,,,,,,,,Mizu,4,2.50,0:02.17,1
-,I-1,62.20,Meable,,,,,,,,kram,4,4.00,0:00.39,1
-,G-8,62.10,Bice,,,,,,,,Gl1tch3D,3,1.75,1:15.61,2
-,H-0,62.07,MidnightEuphoria,,,,,,,,Louis,3,0.96,0:31.84,1
-,StarStadiumE,61.88,Bice,,,,,,,,GoldenOwl,3,0.88,0:29.52,1
-,C06,61.79,Meable,,,,,,,,LittleD3m0,3,1.75,0:18.48,1
-,F-9,61.63,faiby + Meable,,,,,,,,Faasquit,3,0.87,0:18.18,1
-,I-5,60.94,faiby,,,,,,,,Don Johnson,3,3.00,0:14.23,1
-,D05,60.37,Meable,,,,,,,,Sneak,3,1.13,0:13.16,1
-,IslandE,60.15,Kimura,,,,,,,,Niro,3,1.50,0:05.29,1
-50%,D02,59.64,charlie,,,,,,,,callofwa,3,3.00,0:03.70,1
-,TMN Race F-9,59.40,faiby + Meable,,,,,,,,Kristiano,3,2.00,0:03.28,1
-,E01,58.53,threadd + Virtuoso,,,,,,,,HappyHunter,3,3.00,0:00.95,1
-,StarStadiumD5,58.21,mufattmf,,,,,,,,Stuntlover,2,0.60,0:37.18,1
-,TMN Race G-7,57.39,Bice + Alex,,,,,,,,exlpt,2,1.10,0:23.86,1
-,StadiumD5,57.13,charlie,,,,,,,,Thoz,2,1.00,0:15.29,1
+70%,E02,78.15,Virtuoso,,White,,** Can be noseboosted,,,,wildmagnusdk,8,6.33,0:08.73,2
+,E04,73.11,charlie + faiby,,Green,,Maps ready : 113/147,,,,xnferno,7,5.20,1:43.98,3
+,D14,72.77,charlie + Miku + Kimura + Bice + TTR_Mc 77 + Thoman + Louis + BdcapTAS,,Blue,,Stadium 16/21,Coast 20/21,,,Rio,7,4.53,0:28.64,2
+,E03,72.21,Gra,,Red,,Island 20/21,Snow 18/21,,,CrizpyCheese,7,4.17,0:21.58,2
+60%,D15,70.69,charlie + mufattmf,,Black,,Desert 11/21,,,,maB-TM,7,4.73,0:13.07,2
+,C14,69.41,xnferno,,TAS Status,,Rally 11/21,,,,Q0uut,7,7.00,0:00.75,2
+,H-8,68.19,faiby,,TMNF Theoretical time save,,Bay 19/21,,,,cj5716,6,5.00,0:04.79,2
+,C05,68.06,Meable,,,,,,,,Virtuoso,5,3.25,2:52.35,3
+,PlatformD4,68.01,Bice,,,,,,,,VertexTM,5,4.50,0:08.12,2
+,PlatformE,66.00,charlie + mufattmf,,,,,,,,Shweetz,5,4.25,0:02.50,1
+,TMN Pro Race A-2,65.84,charlie,,,,,,,,trabadia,5,2.00,0:01.36,1
+,D13,65.58,Bice,,,,,,,,lukalyc,4,2.00,0:37.67,2
+,E05,65.38,mufattmf + igntuL + Vogtek + charlie + Jsap + Thoman,,,,,,,,Skycrafter,4,4.00,0:22.06,2
+,C13,65.31,igntuL + charlie,,,,,,,,yumisu,4,1.83,0:10.30,1
+,TMN Pro Race A-1,64.89,mufattmf + Bice,,,,,,,,didiking,4,1.53,0:08.97,1
+,I-2,64.57,Meable,,,,,,,,Qwerter25c,4,2.08,0:08.94,1
+,D10,64.50,charlie + Meable,,,,,,,,GorillaKing,4,1.27,0:07.25,1
+,C14 - Prerelease,63.75,mufattmf + Stuntlover,,,,,,,,Mizu,4,2.50,0:02.17,1
+,D06,63.61,GoldenOwl + Rio,,,,,,,,kram,4,4.00,0:00.39,1
+,Pro A-1,63.17,mufattmf + Bice,,,,,,,,Gl1tch3D,3,1.75,1:15.61,2
+,I-1,62.20,Meable,,,,,,,,LittleD3m0,3,1.75,0:18.48,1
+,G-8,62.10,Bice,,,,,,,,Faasquit,3,0.87,0:18.18,1
+,H-0,62.07,MidnightEuphoria,,,,,,,,Don Johnson,3,3.00,0:14.23,1
+,StarStadiumE,61.88,Bice,,,,,,,,Sneak,3,1.13,0:13.16,1
+,C06,61.79,Meable,,,,,,,,Niro,3,1.50,0:05.29,1
+,F-9,61.63,faiby + Meable,,,,,,,,Kristiano,3,2.00,0:03.83,1
+,I-5,60.94,faiby,,,,,,,,callofwa,3,3.00,0:03.70,1
+50%,D05,60.37,Meable,,,,,,,,HappyHunter,3,3.00,0:00.95,1
+,IslandE,60.15,Kimura,,,,,,,,Gra,2,2.00,1:39.43,2
+,D02,59.64,charlie,,,,,,,,Stuntlover,2,0.60,0:37.18,1
+,TMN Race F-9,59.40,faiby + Meable,,,,,,,,exlpt,2,1.10,0:23.86,1
+,E01,58.53,threadd + Virtuoso,,,,,,,,aijundi,2,2.00,0:23.28,1
+,StarStadiumD5,58.21,mufattmf,,,,,,,,GoldenOwl,2,0.63,0:21.28,1
+,TMN Race G-7,57.39,Bice + Alex,,,,,,,,Thoz,2,1.00,0:15.29,1
+,StadiumD5,57.13,charlie,,,,,,,,Louis,2,0.63,0:14.15,1
 ,D07,57.04,charlie + maB-TM + Sneak + Sheezu + mufattmf + logout + BdcapTAS + GoldenOwl,,,,,,,,happyTAS,2,1.50,0:06.34,1
 ,B04,56.70,igntuL,,,,,,,,Schmaniol,2,2.00,0:04.73,1
 ,PlatformC4,55.33,Gl1tch3D,,,,,,,,Vlader,2,1.50,0:00.71,1
@@ -71,41 +73,39 @@
 ,B14,53.69,igntuL + faiby,,,,,,,,gbod,2,2.00,0:00.42,1
 ,TMN Race G-1,52.98,igntuL,,,,,,,,Linesight,2,2.00,0:00.33,1
 ,C08,52.87,Don Johnson,,,,,,,,Nersons,2,2.00,0:00.01,1
-,D13,52.68,Bice + CrizpyCheese + mufattmf + GoldenOwl,,,,,,,,LPNoNameGame,2,2.00,0:00.00,1
-,G-6,52.28,Thoz + LittleD3m0,,,,,,,,Speed,2,1.00,0:01.81,0
-,TMN Race I-2,52.08,Skycrafter,,,,,,,,Vogtek,1,0.17,0:18.03,1
-,C02,52.02,Bice + Sneak,,,,,,,,Phantinul,1,1.00,0:17.26,1
-,C11,51.53,Miku + charlie,,,,,,,,lettuce5909,1,1.00,0:10.55,0
-,BeautifulDay,51.10,Kimura,,,,,,,,Molosii,1,0.50,0:10.41,0
-,StadiumD4,51.00,charlie + mufattmf,,,,,,,,aijundi,1,1.00,0:08.03,0
-,B10,50.84,Meable,,Percentage Savings Leaderboard (No Uber/Noseboost/Backwards),,,,,, Bice,1,0.50,0:06.41,0
-,Pro A-8,50.79,Bice,,Nadeo Map,Savings (%),Author(s),,,,Bananaking,1,0.33,0:05.55,0
-,B08,50.73,Miku + mufattmf + Kimura + Thoman + xnferno,,B04,56.30,Thoman,,,,Romoki.23,1,0.33,0:05.55,0
-,E-7,50.60,caleb,,Platform B5,20.96,TTR_Mc 77,,,,KRONGTEKK,1,0.33,0:05.55,0
-,B13,50.58,xnferno + charlie,,C12,19.04,DELETE_CLUB,,,,gingerroar,1,1.00,0:05.16,0
-,Orbital,50.33,Kimura,,Platform C2,14.90,DELETE_CLUB,,,,Crayoon,1,0.50,0:04.75,0
-,A09,50.29,charlie + faiby + Qwerter25c + Alex,,Five Rows,14.09,DELETE_CLUB,,,,Sheezu,1,0.13,0:03.27,0
-,,,,,Platform B4,14.03,DELETE_CLUB,,,,logout,1,0.13,0:03.27,0
-,,,,,TMO Platform B3,13.76,DELETE_CLUB,,,,hhh,1,0.20,0:02.70,0
-,,,,,Platform B3,13.03,DELETE_CLUB,,,,lwcus,1,1.00,0:01.53,0
-,,,,,StarStadium E,12.94,Niro + Alex,,,,HbilTM,1,0.50,0:01.11,0
-,,,,,Platform D4,12.57,DELETE_CLUB,,,,Adrien,1,1.00,0:00.97,0
-,,,,,Platform D5,12.41,DELETE_CLUB,,,,casper,1,0.50,0:00.88,0
-,,,,,C09,12.33,DELETE_CLUB,,,,Versital,1,0.20,0:00.81,0
-,,,,,TMU Stadium A4,12.16,Winterly + Virtuoso,,,,Spuik,1,0.50,0:00.64,0
-,,,,,HappyBay,12.07,DELETE_CLUB,,,,Phip,1,1.00,0:00.52,0
-,,,,,Vertigo,11.21,DELETE_CLUB,,,,Gyrule,1,1.00,0:00.47,0
-,,,,,TMU Platform C5,11.11,DELETE_CLUB + Mizu,,,,Leva,1,0.50,0:00.14,0
-,,,,,TMN Race G-0,10.96,Kimura,,,,BugBear,1,0.50,0:00.14,0
-,,,,,Platform D3,10.71,Kimura,,,,Itamar67,1,1.00,0:00.14,0
-,,,,,E03,10.37,DELETE_CLUB + Alex + aestas,,,,DarkLink,1,0.50,0:00.12,0
-,,,,,Platform C4,10.27,DELETE_CLUB + Schmaniol,,,,Jiklim,1,0.33,0:00.11,0
-,,,,,C14,10.12,aestas,,,,Oogy749,1,0.25,0:00.09,0
-,,,,,H-7,10.09,angry_birds_45,,,,Lanz,1,0.33,0:00.09,0
-,,,,,A12,9.61,Virtuoso + trabadia,,,,Artemis,1,0.50,0:00.02,0
-,,,,,E-0,9.45,angry_birds_45,,,,Tortellini,1,1.00,0:00.01,0
-,,,,,Puzzle C5,9.09,DELETE_CLUB,,,,Akantor,1,0.50,0:00.00,0
-,,,,,Platform A4,8.25,DELETE_CLUB + plastorex,,,,,,,,
+,G-6,52.28,Thoz + LittleD3m0,,,,,,,,LPNoNameGame,2,2.00,0:00.00,1
+,TMN Race I-2,52.08,Skycrafter,,,,,,,,Speed,2,1.00,0:01.81,0
+,C02,52.02,Bice + Sneak,,,,,,,,Vogtek,1,0.17,0:18.03,1
+,C11,51.53,Miku + charlie,,,,,,,,Phantinul,1,1.00,0:17.26,1
+,B11,51.49,aijundi,,,,,,,,lettuce5909,1,1.00,0:10.55,0
+,BeautifulDay,51.10,Kimura,,Percentage Savings Leaderboard (No Uber/Noseboost/Backwards),,,,,,Molosii,1,0.50,0:10.41,0
+,StadiumD4,51.00,charlie + mufattmf,,Nadeo Map,Savings (%),Author(s),,,, Bice,1,0.50,0:06.41,0
+,B10,50.84,Meable,,B04,56.30,Thoman,,,,Bananaking,1,0.33,0:05.55,0
+,Pro A-8,50.79,Bice,,Platform B5,20.96,TTR_Mc 77,,,,Romoki.23,1,0.33,0:05.55,0
+,B08,50.73,Miku + mufattmf + Kimura + Thoman + xnferno,,C12,19.04,DELETE_CLUB,,,,KRONGTEKK,1,0.33,0:05.55,0
+,E-7,50.60,caleb,,Platform C2,14.90,DELETE_CLUB,,,,gingerroar,1,1.00,0:05.16,0
+,B13,50.58,xnferno + charlie,,Five Rows,14.09,DELETE_CLUB,,,,Crayoon,1,0.50,0:04.75,0
+,Orbital,50.33,Kimura,,Platform B4,14.03,DELETE_CLUB,,,,Sheezu,1,0.13,0:03.27,0
+,A09,50.29,charlie + faiby + Qwerter25c + Alex,,TMO Platform B3,13.76,DELETE_CLUB,,,,logout,1,0.13,0:03.27,0
+,,,,,Platform B3,13.03,DELETE_CLUB,,,,hhh,1,0.20,0:02.70,0
+,,,,,StarStadium E,12.94,Niro + Alex,,,,lwcus,1,1.00,0:01.53,0
+,,,,,Platform D4,12.57,DELETE_CLUB,,,,HbilTM,1,0.50,0:01.11,0
+,,,,,Platform D5,12.41,DELETE_CLUB,,,,Adrien,1,1.00,0:00.97,0
+,,,,,C09,12.33,DELETE_CLUB,,,,casper,1,0.50,0:00.88,0
+,,,,,TMU Stadium A4,12.16,Winterly + Virtuoso,,,,Versital,1,0.20,0:00.81,0
+,,,,,HappyBay,12.07,DELETE_CLUB,,,,Spuik,1,0.50,0:00.64,0
+,,,,,Vertigo,11.21,DELETE_CLUB,,,,Phip,1,1.00,0:00.52,0
+,,,,,TMU Platform C5,11.11,DELETE_CLUB + Mizu,,,,Gyrule,1,1.00,0:00.47,0
+,,,,,TMN Race G-0,10.96,Kimura,,,,Leva,1,0.50,0:00.14,0
+,,,,,Platform D3,10.71,Kimura,,,,BugBear,1,0.50,0:00.14,0
+,,,,,E03,10.37,DELETE_CLUB + Alex + aestas,,,,Itamar67,1,1.00,0:00.14,0
+,,,,,Platform C4,10.27,DELETE_CLUB + Schmaniol,,,,DarkLink,1,0.50,0:00.12,0
+,,,,,C14,10.12,aestas,,,,Jiklim,1,0.33,0:00.11,0
+,,,,,H-7,10.09,angry_birds_45,,,,Oogy749,1,0.25,0:00.09,0
+,,,,,A12,9.61,Virtuoso + trabadia,,,,Lanz,1,0.33,0:00.09,0
+,,,,,E-0,9.45,angry_birds_45,,,,Artemis,1,0.50,0:00.02,0
+,,,,,Puzzle C5,9.09,DELETE_CLUB,,,,Tortellini,1,1.00,0:00.01,0
+,,,,,Platform A4,8.25,DELETE_CLUB + plastorex,,,,Akantor,1,0.50,0:00.00,0
 ,,,,,A06,8.24,simo_900 + plastorex,,,,,,,,
 ,,,,,D07,7.56,Alex + MasnySunshine,,,,,,,,
 ,,,,,Desert E,7.19,DELETE_CLUB,,,,,,,,
