@@ -32,6 +32,9 @@
 "https://discord.com/channels/847108820479770686/1353792521779806341/1587574571014422618": {
 "skip": true
 },
+"https://discord.com/channels/847108820479770686/1353792521779806341/1588115649803067465": {
+"skip": true
+},
 "https://discord.com/channels/847108820479770686/1586842611250102407/1586843783029457097": {
 "skip": true
 },
@@ -1500,6 +1503,10 @@
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
 },
+"https://drive.google.com/file/d/1HH2IX3xNvul7UGZ-36beZEEGGtqZ_12N/view?usp=drive_link": {
+"bytes": 17366,
+"path": "files/replays/d8de5f83d536477a.gbx"
+},
 "https://drive.google.com/file/d/1HQuTdJv-K1WGxqILtQF98hQvz4oWCDmv/view?usp=drive_link": {
 "failed": 1796432136,
 "why": "HTTP Error 404: Not Found"
@@ -1783,6 +1790,10 @@
 "https://drive.google.com/file/d/1Kw4vE9KMn9G_h5IS0PvvaNBFFLb0uuun/view?usp=drive_link": {
 "bytes": 37154,
 "path": "files/replays/c89f261c4178a0c6.gbx"
+},
+"https://drive.google.com/file/d/1KwpdMXZFqVVB7kQu7247bgDF1XrbdrPA/view?usp=drive_link": {
+"bytes": 26748,
+"path": "files/replays/79a5fa9f1cc612fb.gbx"
 },
 "https://drive.google.com/file/d/1Kx8PWX0heJ6-2BawrUYrEGJi8-a4J5Ig/view?usp=drive_link": {
 "bytes": 20977,
@@ -2355,6 +2366,10 @@
 "https://drive.google.com/file/d/1Sr1hKLtHcCeF4FpIQ7ckMpF4YOM9QVc3/view?usp=share_link": {
 "failed": 1796429813,
 "why": "HTTP Error 404: Not Found"
+},
+"https://drive.google.com/file/d/1Sv4X4Q9BhZXp6Um6Tp0rFGNmLIxM0CBa/view?usp=drive_link": {
+"bytes": 12501,
+"path": "files/replays/8bac2f6ab4fcc63c.gbx"
 },
 "https://drive.google.com/file/d/1SwZr4fHVJxDq8RynzXeBI1VjfMH_FDC0/view?usp=drive_link": {
 "bytes": 25918,
@@ -4299,6 +4314,10 @@
 "https://drive.google.com/file/d/1pQpIo6IGyd9SMjVHD29Lwdh5N0G6Vpz2/view?usp=drive_link": {
 "bytes": 35790,
 "path": "files/replays/d24e2185f7e7f2a8.gbx"
+},
+"https://drive.google.com/file/d/1pWP2Jy_wYzjfQK2eQgioh_riNs05TlOI/view?usp=drive_link": {
+"bytes": 15418,
+"path": "files/replays/797bc1caef4d2dc8.gbx"
 },
 "https://drive.google.com/file/d/1pZkChgQ8R9APGK7lPYkvuQ1E6Mn61PmI/view?usp=drive_link": {
 "failed": 1796433225,

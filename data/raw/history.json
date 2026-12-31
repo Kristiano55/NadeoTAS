@@ -1653,5 +1653,83 @@
 "replay": "https://drive.google.com/file/d/18DclIKA7f6F3V8b1KbesGNSGgXkAecc-/view?usp=drive_link"
 },
 "beatenOn": "2026-12-31"
+},
+{
+"id": "tmnf/a13",
+"cat": "Standard",
+"v": 16430,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-11-23",
+"links": {
+"video": "https://youtu.be/jSMcxJqpkoE",
+"replay": "https://drive.google.com/file/d/1yxpATR7t2rQ3eflPcdOdBQUWB7VG9guW/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1yxpATR7t2rQ3eflPcdOdBQUWB7VG9guW"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "tmnf/e05",
+"cat": "Standard",
+"v": 1109590,
+"by": [
+"mufattmf",
+"igntuL",
+"Vogtek",
+"charlie",
+"Jsap",
+"Thoman"
+],
+"date": "2025-05-17",
+"links": {
+"video": "https://discord.com/channels/847108820479770686/1359248872467333151/1373418594603372575",
+"replay": "https://drive.google.com/file/d/1_Ov-c5RETtnfMDd3W48FZFesxytYOD_9/view?usp=drive_link",
+"inputs": "https://pastebin.com/MdVWmRLf",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1_Ov-c5RETtnfMDd3W48FZFesxytYOD_9"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "eswc/b-1",
+"cat": "Standard",
+"v": 9100,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-12-30",
+"links": {
+"video": "https://medal.tv/games/trackmania-nations-forever/clips/1C4jF7kg5EjEMFOGlQi",
+"replay": "https://drive.google.com/file/d/1TSPowmXMwSEHy3vMQ4b8lvpSE7ab8RV-/view?usp=drive_link"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "remakes/tmn-race-b-1",
+"cat": "Standard",
+"v": 9100,
+"by": [
+"MidnightEuphoria"
+],
+"date": "2026-12-30",
+"links": {
+"video": "https://medal.tv/games/trackmania-nations-forever/clips/1C4jF7kg5EjEMFOGlQi",
+"replay": "https://drive.google.com/file/d/1u157rezfeQeZ-MEZTh3PBKP1TtDrDmiQ/view?usp=drive_link"
+},
+"beatenOn": "2026-12-31"
+},
+{
+"id": "tmuf/tmu-stadiuma1",
+"cat": "Standard",
+"v": 9340,
+"by": [
+"BdcapTAS"
+],
+"date": "2026-12-28",
+"links": {
+"video": "https://youtu.be/l9WB30bOMpU",
+"replay": "https://drive.google.com/file/d/1XfaR-YVS6MrAkfNgd3f-NbtGHlSCJSiv/view?usp=drive_link"
+},
+"beatenOn": "2026-12-31"
 }
 ]
