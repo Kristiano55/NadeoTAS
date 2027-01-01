@@ -1731,5 +1731,92 @@
 "replay": "https://drive.google.com/file/d/1XfaR-YVS6MrAkfNgd3f-NbtGHlSCJSiv/view?usp=drive_link"
 },
 "beatenOn": "2026-12-31"
+},
+{
+"id": "tmnf/a13",
+"cat": "Standard",
+"v": 15870,
+"by": [
+"MidnightEuphoria",
+"Kristiano"
+],
+"date": "2026-12-31",
+"links": {
+"video": "https://streamable.com/37ep1r",
+"replay": "https://drive.google.com/file/d/1KwpdMXZFqVVB7kQu7247bgDF1XrbdrPA/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1KwpdMXZFqVVB7kQu7247bgDF1XrbdrPA"
+},
+"beatenOn": "2027-01-01"
+},
+{
+"id": "startrack/starrallyb4",
+"cat": "Standard",
+"v": 25620,
+"by": [
+"XvX"
+],
+"date": "2023-03-12",
+"links": {
+"video": "https://youtu.be/2lDXfYWin_s",
+"replay": "https://drive.google.com/file/d/1jM5z1Hbzft_yFyKky_1a_9Nvf5NZMsTT/view?usp=share_link",
+"inputs": "https://pastebin.com/dQe2gKWZ"
+},
+"beatenOn": "2027-01-01"
+},
+{
+"id": "startrack/starcoastc1",
+"cat": "Standard",
+"v": 34150,
+"by": [
+"BdcapTAS"
+],
+"date": "2025-11-23",
+"links": {
+"video": "https://youtu.be/vyO3y2oZRBU",
+"replay": "https://drive.google.com/file/d/140tnKGJVe5VgzQGxSwfylPyZci8AJJrq/view?usp=drive_link"
+},
+"beatenOn": "2027-01-01"
+},
+{
+"id": "startrack/starcoastc2",
+"cat": "Standard",
+"v": 32380,
+"by": [
+"DELETE_CLUB"
+],
+"date": "2022-05-30",
+"links": {
+"video": "https://www.youtube.com/watch?v=fPAPGt0DXKM",
+"replay": "https://drive.google.com/file/d/12BjEUzr-z-RO1zqsNwHDoUOAsa9knvAZ/view?usp=share_link",
+"inputs": "https://pastebin.com/DEaUV0La"
+},
+"beatenOn": "2027-01-01"
+},
+{
+"id": "startrack/starcoastc3",
+"cat": "Standard",
+"v": 35300,
+"by": [
+"BdcapTAS"
+],
+"date": "2025-12-06",
+"links": {
+"video": "https://youtu.be/ucY2PBSKCqw&t=99",
+"replay": "https://drive.google.com/file/d/1Ab610JDIVGZcMK1mcQk17NNi0VC6_4J4/view?usp=drive_link"
+},
+"beatenOn": "2027-01-01"
+},
+{
+"id": "startrack/starcoastc4",
+"cat": "Standard",
+"v": 35300,
+"by": [
+"BdcapTAS"
+],
+"date": "2026-07-10",
+"links": {
+"video": "https://youtu.be/eCV5An3tDP8?t=153"
+},
+"beatenOn": "2027-01-01"
 }
 ]
