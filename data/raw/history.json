@@ -1818,5 +1818,20 @@
 "video": "https://youtu.be/eCV5An3tDP8?t=153"
 },
 "beatenOn": "2027-01-01"
+},
+{
+"id": "startrack/starrallyb1",
+"cat": "Standard",
+"v": 20070,
+"by": [
+"XvX"
+],
+"date": "2022-11-25",
+"links": {
+"video": "https://www.youtube.com/watch?v=UMXtBy4IWG0",
+"replay": "https://drive.google.com/file/d/1Eeerjs9CgVN_peI9yB5nvUvnVx96biZ7/view?usp=share_link",
+"inputs": "https://pastebin.com/0EZK21F0"
+},
+"beatenOn": "2027-01-01"
 }
 ]
