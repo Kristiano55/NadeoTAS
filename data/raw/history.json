@@ -1833,5 +1833,65 @@
 "inputs": "https://pastebin.com/0EZK21F0"
 },
 "beatenOn": "2027-01-01"
+},
+{
+"id": "tmnf/a04",
+"cat": "Standard",
+"v": 5500,
+"by": [
+"Leva",
+"igntuL"
+],
+"date": "2026-05-26",
+"links": {
+"video": "https://youtu.be/VmGz2S2w8C0",
+"replay": "https://drive.google.com/file/d/1-u_SBCqTudzmU-_snS70s6ZISIkZHVn_/view?usp=drive_link",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1-u_SBCqTudzmU-_snS70s6ZISIkZHVn_"
+},
+"beatenOn": "2027-01-01"
+},
+{
+"id": "tmnf/a07",
+"cat": "Standard",
+"v": 19390,
+"by": [
+"igntuL"
+],
+"date": "2026-12-06",
+"links": {
+"video": "https://youtu.be/BqlLfSxq-X8",
+"replay": "https://drive.google.com/file/d/1t4EBOZOf81SrJ5pWU0xKY84z0Og8gNQA/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/kGveTcvF",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1t4EBOZOf81SrJ5pWU0xKY84z0Og8gNQA"
+},
+"beatenOn": "2027-01-01"
+},
+{
+"id": "tmuf/snowc3",
+"cat": "Standard",
+"v": 28000,
+"by": [
+"Kimura"
+],
+"date": "2025-05-04",
+"links": {
+"video": "https://youtu.be/usxBGv70g68?si=xL75NSPVElWfrXdJ",
+"replay": "https://drive.google.com/file/d/1Y835VQXJaC2MhB3DtfrAt6svRHtmRszA/view?usp=drive_link"
+},
+"beatenOn": "2027-01-01"
+},
+{
+"id": "tmuf/tmu-stadiuma1",
+"cat": "Standard",
+"v": 9230,
+"by": [
+"BdcapTAS",
+"Kristiano"
+],
+"date": "2026-12-31",
+"links": {
+"replay": "https://drive.google.com/file/d/1HH2IX3xNvul7UGZ-36beZEEGGtqZ_12N/view?usp=drive_link"
+},
+"beatenOn": "2027-01-01"
 }
 ]
