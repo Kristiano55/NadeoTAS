@@ -1941,5 +1941,47 @@
 "inputs": "https://pastebin.com/raw/NXSW1An3"
 },
 "beatenOn": "2027-01-02"
+},
+{
+"id": "eswc/bonus-a-0",
+"cat": "Standard",
+"v": 21790,
+"by": [
+"BdcapTAS"
+],
+"date": "2025-08-30",
+"links": {
+"video": "https://discord.com/channels/847108820479770686/847113079577903118/1411454620282261646",
+"replay": "https://drive.google.com/file/d/1bGSKppACI2XCtOlrArrvv1Z1hFNCc8Ui/view?usp=drive_link"
+},
+"beatenOn": "2027-01-02"
+},
+{
+"id": "remakes/tmn-bonus-a-0",
+"cat": "Standard",
+"v": 21790,
+"by": [
+"BdcapTAS"
+],
+"date": "2025-08-30",
+"links": {
+"video": "https://discord.com/channels/847108820479770686/847113079577903118/1411454620282261646",
+"replay": "https://drive.google.com/file/d/1c3ACXw_gl_lgE7tyN58aNEURGYQ9fGFC/view?usp=drive_link"
+},
+"beatenOn": "2027-01-02"
+},
+{
+"id": "startrack/starcoastc4",
+"cat": "Standard",
+"v": 35220,
+"by": [
+"charlie"
+],
+"date": "2026-12-31",
+"links": {
+"video": "https://youtu.be/FBOHGtOcwxc?t=613",
+"replay": "https://drive.google.com/file/d/1ijgR8tpFe4hpuV5_3S8HjNkt0h0ooh2T/view?usp=drive_link"
+},
+"beatenOn": "2027-01-02"
 }
 ]
