@@ -1893,5 +1893,53 @@
 "replay": "https://drive.google.com/file/d/1HH2IX3xNvul7UGZ-36beZEEGGtqZ_12N/view?usp=drive_link"
 },
 "beatenOn": "2027-01-01"
+},
+{
+"id": "tmnf/a11",
+"cat": "Standard",
+"v": 17130,
+"by": [
+"CrizpyCheese",
+"Alex"
+],
+"date": "2026-12-06",
+"links": {
+"video": "https://youtu.be/R9BRR2Yxjrs",
+"replay": "https://drive.google.com/file/d/1WVyQi2xpQxOXO6-6vdZI642nQmJY0tO2/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/LpuJ1Kva",
+"viewer": "https://3d.gbx.tools/view/replay?gd=1WVyQi2xpQxOXO6-6vdZI642nQmJY0tO2"
+},
+"beatenOn": "2027-01-02"
+},
+{
+"id": "remakes/tmn-race-c-9",
+"cat": "Standard",
+"v": 17230,
+"by": [
+"Skycrafter"
+],
+"date": "2024-03-27",
+"links": {
+"video": "https://youtu.be/bWjW-8Qj0Eo",
+"replay": "https://drive.google.com/file/d/10k5eFuHnbnac1pLpNYQO9tvOfOVgjF7k/view?usp=drive_link"
+},
+"beatenOn": "2027-01-02"
+},
+{
+"id": "remakes/tmn-race-d-7",
+"cat": "Standard",
+"v": 21080,
+"by": [
+"caleb",
+"Alex",
+"MidnightEuphoria"
+],
+"date": "2026-12-14",
+"links": {
+"video": "https://youtu.be/93W2zl-Jfmw",
+"replay": "https://drive.google.com/file/d/1aVQkJtvlsCkJd4uCfE3lpFcu0jKI48-d/view?usp=drive_link",
+"inputs": "https://pastebin.com/raw/NXSW1An3"
+},
+"beatenOn": "2027-01-02"
 }
 ]
